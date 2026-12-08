@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# env — shob secret ekhane thake, kokhono commit hobe na
+.env
+.env.*
+!.env.example
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# build output
+dist/
+build/
+
+# logs & tooling
+*.log
+npm-debug.log*
+.DS_Store
+coverage/
+*.tsbuildinfo
+
+# editors
+.vscode/
+.idea/

@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* Global base styles — A1 skeleton only, A8 te design tokens add hobe. */
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
