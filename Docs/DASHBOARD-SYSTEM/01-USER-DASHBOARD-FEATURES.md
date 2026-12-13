@@ -1,4 +1,4 @@
-# 01 — User Dashboard Features
+# 01 — Passenger Dashboard Features
 
 ## Feature overview
 A concise, responsive user workspace for journeys, bookings, payments, saved travel and support. Sidebar: Dashboard, My Bookings, Travel Planner, Support. Topbar: Notifications, Messages, Wishlist, Profile dropdown (My Profile, Account Settings, Security Settings, Logout).

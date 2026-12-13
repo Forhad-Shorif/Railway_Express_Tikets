@@ -4,7 +4,6 @@ node_modules/
 # env — shob secret ekhane thake, kokhono commit hobe na
 .env
 .env.*
-!.env.example
 
 # next.js
 .next/
@@ -25,3 +24,4 @@ coverage/
 # editors
 .vscode/
 .idea/
+Figma-Design

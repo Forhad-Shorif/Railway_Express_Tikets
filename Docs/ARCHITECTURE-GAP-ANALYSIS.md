@@ -30,7 +30,7 @@ The original A1–A10 sequence remains authoritative for implementation order an
 |---|---|
 | Database library | Use **Mongoose only**. Do not add a second ODM or mix direct-driver model patterns into app modules. |
 | Better Auth records | Better Auth owns its native user/session/account/verification storage. Do not create duplicate custom auth collections. Extend its schema only through the installed version's supported configuration. |
-| Roles | `USER`, `OPERATOR`, `ADMIN`. Public registration cannot set role. Server middleware enforces permissions; frontend guards are UX only. |
+| Roles | `Passenger`, `OPERATOR`, `ADMIN`. Public registration cannot set role. Server middleware enforces permissions; frontend guards are UX only. |
 | Profile/passengers | `userProfiles` and optional `passengerProfiles` are app-owned. Booking passenger snapshots are immutable and remain valid if a saved profile later changes. |
 | Train vs schedule | Train/coach/seat layout is master data; dated `schedules` and schedule coach inventory represent a specific service. Do not store changing date-specific state on the train master record. |
 | Availability | Segment allocations are authoritative. Same seat can be reused on non-overlapping route segments; overlapping segments conflict. A simple total-seat minus booking-count formula is insufficient. |

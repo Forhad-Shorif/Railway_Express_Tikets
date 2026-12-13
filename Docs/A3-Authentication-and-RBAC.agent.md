@@ -3,7 +3,7 @@
 Read architecture and maintenance docs. Inspect the current installed Better Auth documentation/version before coding.
 
 ## Goal
-Implement email/password sign-up, sign-in, sign-out, session retrieval and secure roles: `USER`, `OPERATOR`, `ADMIN`.
+Implement email/password sign-up, sign-in, sign-out, session retrieval and secure roles: `PASSENGER`, `OPERATOR`, `ADMIN`.
 
 ## Tasks
 1. Configure Better Auth with MongoDB adapter using the project's shared MongoClient/database.

@@ -1,10 +1,319 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 /* Global base styles — A1 skeleton only, A8 te design tokens add hobe. */
 :root {
   color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
 
 body {
   margin: 0;
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ==========================================================================
+   Figma design tokens — Figma-Design/*_world_railway/code.html er inline
+   tailwind-config take exactly port kora. Ei tokens charle Figma markup er
+   bg-dark-*, text-title-md, font-body, duration-state-change class gula
+   kaj korbe na. Notun kono token add/alter korle ekhane + Figma config — dui
+   jaygay update rakhte hobe.
+   ========================================================================== */
+@theme {
+  /* --- Brand / accent ---------------------------------------------------- */
+  --color-emerald: #10b981;
+  --color-on-emerald: #0b0f19;
+  --color-emerald-container: #064e3b;
+  --color-on-emerald-container: #a7f3d0;
+  --color-amber: #ffb957;
+  --color-on-amber: #0b0f19;
+  --color-amber-container: #451a03;
+  --color-on-amber-container: #fde68a;
+
+  /* --- Light theme ------------------------------------------------------- */
+  --color-light-primary: #0891b2;
+  --color-light-on-primary: #1e1e1e;
+  --color-light-primary-container: #cffafe;
+  --color-light-on-primary-container: #164e63;
+  --color-light-secondary: #475569;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #f1f5f9;
+  --color-light-on-secondary-container: #1e293b;
+  --color-light-error: #dc2626;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #fee2e2;
+  --color-light-on-error-container: #991b1b;
+  --color-light-background: #f8fafc;
+  --color-light-on-background: #0f172a;
+  --color-light-surface: #ffffff;
+  --color-light-surface-dim: #f1f5f9;
+  --color-light-surface-bright: #ffffff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f8fafc;
+  --color-light-surface-container: #f1f5f9;
+  --color-light-surface-container-high: #e2e8f0;
+  --color-light-surface-container-highest: #cbd5e1;
+  --color-light-on-surface: #0f172a;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #64748b;
+  --color-light-outline-variant: #e2e8f0;
+
+  /* --- Dark theme (Figma auth pages ei use kore) ------------------------- */
+  --color-dark-primary: #22d3ee;
+  --color-dark-on-primary: #0b0f19;
+  --color-dark-primary-container: #164e63;
+  --color-dark-on-primary-container: #cffafe;
+  --color-dark-secondary: #94a3b8;
+  --color-dark-on-secondary: #0b0f19;
+  --color-dark-secondary-container: #1e293b;
+  --color-dark-on-secondary-container: #e2e8f0;
+  --color-dark-error: #f87171;
+  --color-dark-on-error: #0b0f19;
+  --color-dark-error-container: #450a0a;
+  --color-dark-on-error-container: #fecaca;
+  --color-dark-background: #0b0f19;
+  --color-dark-on-background: #f1f5f9;
+  --color-dark-surface: #171b26;
+  --color-dark-surface-dim: #0b0f19;
+  --color-dark-surface-bright: #1e2433;
+  --color-dark-surface-container-lowest: #0b0f19;
+  --color-dark-surface-container-low: #111622;
+  --color-dark-surface-container: #171b26;
+  --color-dark-surface-container-high: #1e2433;
+  --color-dark-surface-container-highest: #2c364a;
+  --color-dark-on-surface: #f1f5f9;
+  --color-dark-on-surface-variant: #94a3b8;
+  --color-dark-outline: #64748b;
+  --color-dark-outline-variant: #2c364a;
+
+  /* --- Typography -------------------------------------------------------- */
+  --font-headline: var(--font-inter);
+  --font-title: var(--font-inter);
+  --font-body: var(--font-inter);
+  --font-label: var(--font-inter);
+  --font-mono: var(--font-source-code-pro);
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.1px;
+  --text-label-md--font-weight: 500;
+  --text-mono-lg: 18px;
+  --text-mono-lg--line-height: 24px;
+  --text-mono-lg--font-weight: 600;
+  --text-mono-md: 14px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--font-weight: 600;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--font-weight: 500;
+
+  /* --- Radius (Figma scale) --------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* --- Motion ------------------------------------------------------------ */
+  --duration-state-change: 100ms;
+  --duration-surface-enter: 200ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ==========================================================================
+   Theme-aware auth pages — light mode e glassy look, dark mode e Figma exact.
+   Why: Figma markup e class name "dark-*" (bg-dark-surface, text-dark-on-surface)
+   fixed, kintu value gula CSS variable. Tai variable gula light-mode e override
+   korlei puro page (markup na chhere) theme pay — dark class thakle base Figma
+   dark palette apply hoy.
+   ========================================================================== */
+:root:not(.dark) {
+  --color-dark-background: #eef2f7;
+  --color-dark-on-background: #0f172a;
+
+  /* Frosted glass surfaces — backdrop blur rule niche, opacity layered */
+  --color-dark-surface: rgba(255, 255, 255, 0.72);
+  --color-dark-surface-dim: #e2e8f0;
+  --color-dark-surface-bright: #ffffff;
+  --color-dark-surface-container-lowest: #ffffff;
+  --color-dark-surface-container-low: rgba(248, 250, 252, 0.85);
+  --color-dark-surface-container: rgba(255, 255, 255, 0.78);
+  --color-dark-surface-container-high: rgba(241, 245, 249, 0.9);
+  --color-dark-surface-container-highest: #e2e8f0;
+
+  --color-dark-on-surface: #0f172a;
+  --color-dark-on-surface-variant: #475569;
+  --color-dark-outline: #94a3b8;
+  --color-dark-outline-variant: #e2e8f0;
+
+  --color-dark-primary: #0891b2;
+  --color-dark-on-primary: #ffffff;
+  --color-dark-primary-container: #cffafe;
+  --color-dark-on-primary-container: #164e63;
+
+  --color-dark-secondary: #64748b;
+  --color-dark-on-secondary: #ffffff;
+  --color-dark-secondary-container: #f1f5f9;
+  --color-dark-on-secondary-container: #1e293b;
+
+  --color-dark-error: #dc2626;
+  --color-dark-on-error: #ffffff;
+  --color-dark-error-container: #fee2e2;
+  --color-dark-on-error-container: #991b1b;
+}
+
+/* Light mode glass effect — shob surface card/panel gula frosted blur.
+   class* selector tai opacity variant (bg-dark-surface/80) o cover kore. */
+:root:not(.dark) [class*="bg-dark-surface"] {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
