@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowDown01Icon,
@@ -12,7 +11,7 @@ import {
 } from "@hugeicons/core-free-icons";
 
 import { authClient } from "@/lib/auth-client";
-import { showToast } from "@/lib/utils/toast";
+import { SignOutButton } from "@/components/Authentication/Sign-Out";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -86,7 +85,7 @@ const GuestAuthNav = () => {
       <div className="hidden items-center gap-2 sm:flex">
         <Link
           href="/sign-in"
-          className="rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-300"
+          className="rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition hover:text-teal-700 dark:text-slate-200 dark:hover:text-teal-300"
         >
           Sign In
         </Link>
@@ -138,8 +137,9 @@ const GuestAuthNav = () => {
 
 // হিন্ট: লগইন অবস্থায় মোবাইলে ক্লিক করলে ছোট ও পরিপাটি প্রোফাইল ড্রপডাউন খোলে।
 const ProfileMenu = () => {
-  const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
+  // Dropdown state — Sign out e click korle menu ta age bondho hoy.
+  const [menuOpen, setMenuOpen] = useState(false);
   const user = session?.user as
     | { name?: string; email?: string; role?: string; image?: string | null }
     | undefined;
@@ -162,19 +162,8 @@ const ProfileMenu = () => {
   const roleLabel = normalizedRole ? ROLE_LABEL[normalizedRole] : "Member";
   const dashboardHref = getDashboardHref(user.role);
 
-  const handleSignOut = async () => {
-    const { error } = await authClient.signOut();
-    if (error) {
-      showToast.error("Sign out failed. Please try again.");
-      return;
-    }
-    showToast.success("Signed out successfully!");
-    router.push("/");
-    router.refresh();
-  };
-
   return (
-    <DropdownMenu>
+    <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
       <DropdownMenuTrigger
         render={
           <button
@@ -234,6 +223,7 @@ const ProfileMenu = () => {
 
           <DropdownMenuItem
             render={<Link href="/profile" />}
+            onClick={() => setMenuOpen(false)}
             className="rounded-xl px-2.5 py-2 text-xs font-semibold"
           >
             <HugeiconsIcon icon={UserCircleIcon} size={17} strokeWidth={1.8} />
@@ -242,6 +232,7 @@ const ProfileMenu = () => {
 
           <DropdownMenuItem
             render={<Link href={dashboardHref} />}
+            onClick={() => setMenuOpen(false)}
             className="rounded-xl px-2.5 py-2 text-xs font-semibold"
           >
             <HugeiconsIcon
@@ -255,14 +246,13 @@ const ProfileMenu = () => {
 
         <DropdownMenuSeparator />
 
-        <DropdownMenuItem
-          variant="destructive"
-          onClick={handleSignOut}
+        <SignOutButton
+          onRequested={() => setMenuOpen(false)}
           className="rounded-xl px-2.5 py-2 text-xs font-semibold"
         >
           <HugeiconsIcon icon={Logout01Icon} size={17} strokeWidth={1.8} />
           Sign Out
-        </DropdownMenuItem>
+        </SignOutButton>
       </DropdownMenuContent>
     </DropdownMenu>
   );
