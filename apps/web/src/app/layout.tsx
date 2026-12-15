@@ -3,6 +3,7 @@ import "./globals.css";
 import { Geist, Inter, Source_Code_Pro } from "next/font/google";
 import { ToastContainer } from "react-toastify";
 import { cn } from "@/lib/utils";
+import { SignOutProvider } from "@/components/Authentication/Sign-Out";
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -43,7 +44,9 @@ export default function RootLayout({
         sourceCodePro.variable,
       )}
     >
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+      {/* Dark theme e body background Figma token — na dile navbar-er pashe
+          white strip theke jay ar dark surface er sathe mesh kore na. */}
+      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-dark-background dark:text-dark-on-background">
         {/* Material Symbols stylesheet — React 19 eta head-e hoist kore. */}
         <link rel="stylesheet" href={MATERIAL_SYMBOLS_HREF} />
         {/* Theme persist — reload e dark class na hore jay (ThemeToggle same
@@ -61,10 +64,12 @@ export default function RootLayout({
         `,
           }}
         />
-        {children}
-        {/* App-wide toast host — lib/utils/toast er showToast(.error/.success)
-            ekhanei render hoy (auth + dashboard sob page-e). */}
-        <ToastContainer />
+        <SignOutProvider>
+          {children}
+          {/* App-wide toast host — lib/utils/toast er showToast(.error/.success)
+              ekhanei render hoy (auth + dashboard sob page-e). */}
+          <ToastContainer />
+        </SignOutProvider>
       </body>
     </html>
   );
