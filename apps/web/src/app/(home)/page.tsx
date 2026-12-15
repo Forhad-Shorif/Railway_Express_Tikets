@@ -7,14 +7,15 @@ import PopularDestinations from "@/components/Home/Section/Popular-Destinations"
 
 // Home page — A1 placeholder: project name + search panel stub (real search A6 te).
 export default function HomePage() {
-  return (
-     <div>
-        <HeroBanner />
-        <SearchForm />
-        <HeritageSection />
-        <HowBooking />
-        <PopularDestinations />
-        <PopularRoutes />
-     </div>
-  );
+   return (
+      <div>
+         <HeroBanner />
+         <SearchForm />
+         <PopularDestinations />
+         <PopularRoutes />
+         <HowBooking />
+         <HeritageSection />
+
+      </div>
+   );
 }

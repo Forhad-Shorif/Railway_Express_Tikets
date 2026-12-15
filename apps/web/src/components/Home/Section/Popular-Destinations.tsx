@@ -1,6 +1,5 @@
-"use client";
-
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, TrainFront, Sparkles } from "lucide-react";
 
@@ -10,10 +9,11 @@ interface DestinationCardData {
   hubCode: string;
   description: string;
   href: string;
-  lightGradient: string;
-  darkAccent: string;
+  image: string;
+  alt: string;
 }
 
+// Public/ er real photo — age gradient block chilo, ekhon asol chhobi.
 const DESTINATIONS: DestinationCardData[] = [
   {
     id: "coxs-bazar",
@@ -22,8 +22,8 @@ const DESTINATIONS: DestinationCardData[] = [
     description:
       "Direct rail access to the world's longest natural sea beach and coastal hills.",
     href: "/routes?to=coxs-bazar",
-    lightGradient: "from-sky-900 via-teal-800 to-emerald-900",
-    darkAccent: "dark:from-emerald-950 dark:via-teal-950/90 dark:to-slate-900",
+    image: "/destination_cox_s_bazar.jpeg",
+    alt: "Railway station architecture at Cox's Bazar at sunset",
   },
   {
     id: "sylhet",
@@ -32,8 +32,8 @@ const DESTINATIONS: DestinationCardData[] = [
     description:
       "Emerald tea gardens, haor wetlands, and serene northeastern valleys.",
     href: "/routes?to=sylhet",
-    lightGradient: "from-emerald-900 via-green-800 to-teal-900",
-    darkAccent: "dark:from-emerald-950 dark:via-green-950/90 dark:to-slate-900",
+    image: "/Image/route_visual_sylhet_tea_valley/screen.jpeg",
+    alt: "Passenger train crossing misty emerald tea gardens in Sylhet",
   },
   {
     id: "chattogram",
@@ -42,8 +42,8 @@ const DESTINATIONS: DestinationCardData[] = [
     description:
       "Bangladesh's vibrant port city surrounded by lush hills and Patenga coast.",
     href: "/routes?to=chattogram",
-    lightGradient: "from-[#071938] via-blue-900 to-emerald-900",
-    darkAccent: "dark:from-slate-950 dark:via-emerald-950/80 dark:to-slate-900",
+    image: "/Image/route_visual_chattogram_coast/screen.jpeg",
+    alt: "Intercity train curving along coastal hills near Chattogram at dusk",
   },
   {
     id: "rajshahi",
@@ -52,8 +52,8 @@ const DESTINATIONS: DestinationCardData[] = [
     description:
       "Historic Padma riverfront, silk heritage, and ancient terracotta temples.",
     href: "/routes?to=rajshahi",
-    lightGradient: "from-amber-950 via-stone-800 to-emerald-950",
-    darkAccent: "dark:from-slate-950 dark:via-amber-950/40 dark:to-slate-900",
+    image: "/destination_rajshahi.jpeg",
+    alt: "Terracotta temples and boats on the Padma riverfront in Rajshahi",
   },
   {
     id: "khulna",
@@ -62,8 +62,8 @@ const DESTINATIONS: DestinationCardData[] = [
     description:
       "Gateway to the Sundarbans mangrove forest and Bagerhat's historic mosques.",
     href: "/routes?to=khulna",
-    lightGradient: "from-teal-950 via-emerald-900 to-slate-900",
-    darkAccent: "dark:from-emerald-950 dark:via-teal-950/85 dark:to-slate-900",
+    image: "/destination_khulna.jpeg",
+    alt: "Steel truss railway bridge over a southern Bangladesh river at sunset",
   },
   {
     id: "rangpur",
@@ -72,8 +72,8 @@ const DESTINATIONS: DestinationCardData[] = [
     description:
       "Northern cultural hub home to Tajhat Palace and expansive green plains.",
     href: "/routes?to=rangpur",
-    lightGradient: "from-indigo-950 via-slate-800 to-emerald-900",
-    darkAccent: "dark:from-slate-950 dark:via-emerald-950/75 dark:to-slate-900",
+    image: "/bangladesh_train.jpeg",
+    alt: "Train crossing green plains at sunrise in northern Bangladesh",
   },
   {
     id: "mymensingh",
@@ -82,8 +82,8 @@ const DESTINATIONS: DestinationCardData[] = [
     description:
       "Scenic Brahmaputra riverbanks, Shashi Lodge, and historic university town.",
     href: "/routes?to=mymensingh",
-    lightGradient: "from-cyan-950 via-emerald-900 to-slate-900",
-    darkAccent: "dark:from-teal-950 dark:via-emerald-950/80 dark:to-slate-900",
+    image: "/Image/forgot_password_visual_signal_viaduct/screen.jpeg",
+    alt: "Railway viaduct glowing across the river at night near Mymensingh",
   },
   {
     id: "srimangal",
@@ -92,14 +92,16 @@ const DESTINATIONS: DestinationCardData[] = [
     description:
       "Bangladesh's tea capital bordering Lawachara National Park's rainforest.",
     href: "/routes?to=srimangal",
-    lightGradient: "from-emerald-950 via-lime-900 to-slate-900",
-    darkAccent: "dark:from-emerald-950 dark:via-lime-950/50 dark:to-slate-900",
+    image: "/destination_srimangal.jpeg",
+    alt: "Train passing through tea gardens in Srimangal",
   },
 ];
 
-// What: Renders destination cards in 2-column rows on mobile and 4-column grid on desktop
-// Why: Keeps mobile scrolling short and scannable without crowded text or broken images
-// How: Uses grid-cols-2 with compact visual banner height, 2-line description clamp, and hover lighting
+// What: Popular destination cards — photo banner + hub code + description.
+// Why: Figma hero/corridor er moto image-first card, fake gradient er bodole
+//      asol destination photo.
+// How: Server component; 2-col mobile, 4-col desktop grid. Photo `fill` +
+//      bottom gradient (text readable), tarpor description + Explore link.
 export default function PopularDestinations() {
   return (
     <section
@@ -113,7 +115,8 @@ export default function PopularDestinations() {
               Popular Destinations in Bangladesh
             </h2>
             <p className="mt-1.5 text-xs text-slate-600 sm:mt-2 sm:text-base dark:text-slate-400">
-              Travel across coastal horizons, misty tea valleys, and historic river cities by rail.
+              Travel across coastal horizons, misty tea valleys, and historic
+              river cities by rail.
             </p>
           </div>
 
@@ -139,36 +142,38 @@ export default function PopularDestinations() {
               dark:hover:-translate-y-1.5 dark:hover:border-emerald-400/80 dark:hover:shadow-[0_14px_38px_rgba(0,0,0,0.7),0_0_26px_rgba(16,185,129,0.3)]"
             >
               <div className="min-w-0">
-                <div
-                  className={`relative flex h-32 w-full flex-col justify-between overflow-hidden bg-gradient-to-br ${item.lightGradient} ${item.darkAccent} p-3 text-white sm:h-52 sm:p-4`}
-                >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-15"
-                    style={{
-                      backgroundImage:
-                        "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.65) 1px, transparent 0)",
-                      backgroundSize: "18px 18px",
-                    }}
+                {/* Photo banner */}
+                <div className="relative h-32 w-full overflow-hidden bg-slate-900 sm:h-52">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 
-                  <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-400/20 blur-2xl transition-all duration-500 group-hover:scale-125 group-hover:bg-emerald-400/35 sm:h-32 sm:w-32" />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-slate-950/10"
+                  />
 
-                  <div className="relative z-10 flex items-center justify-between gap-1.5">
-                    <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-slate-950/35 px-2 py-0.5 text-[10px] font-medium tracking-wide text-emerald-200 backdrop-blur-xs sm:gap-1.5 sm:px-2.5 sm:py-1 sm:text-[11px] dark:border-emerald-400/35 dark:text-emerald-300">
-                      <TrainFront className="h-3 w-3 shrink-0 text-emerald-300 sm:h-3.5 sm:w-3.5" />
-                      <span>{item.hubCode}</span>
-                    </span>
-                    <Sparkles className="hidden h-4 w-4 shrink-0 text-white/60 transition-transform duration-300 group-hover:rotate-12 group-hover:text-emerald-300 sm:block" />
-                  </div>
+                  <div className="relative z-10 flex h-full flex-col justify-between p-3 text-white sm:p-4">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-slate-950/35 px-2 py-0.5 text-[10px] font-medium tracking-wide text-emerald-200 backdrop-blur-xs sm:gap-1.5 sm:px-2.5 sm:py-1 sm:text-[11px] dark:border-emerald-400/35 dark:text-emerald-300">
+                        <TrainFront className="h-3 w-3 shrink-0 text-emerald-300 sm:h-3.5 sm:w-3.5" />
+                        <span>{item.hubCode}</span>
+                      </span>
+                      <Sparkles className="hidden h-4 w-4 shrink-0 text-white/60 transition-transform duration-300 group-hover:rotate-12 group-hover:text-emerald-300 sm:block" />
+                    </div>
 
-                  <div className="relative z-10 min-w-0">
-                    <span className="text-[9.5px] font-semibold uppercase tracking-wider text-white/75 sm:text-[11px]">
-                      Rail Hub
-                    </span>
-                    <h3 className="truncate font-serif text-base font-bold tracking-tight text-white transition-transform duration-300 group-hover:translate-x-0.5 sm:text-2xl">
-                      {item.title}
-                    </h3>
+                    <div className="min-w-0">
+                      <span className="text-[9.5px] font-semibold tracking-wider text-white/75 uppercase sm:text-[11px]">
+                        Rail Hub
+                      </span>
+                      <h3 className="truncate font-serif text-base font-bold tracking-tight text-white transition-transform duration-300 group-hover:translate-x-0.5 sm:text-2xl">
+                        {item.title}
+                      </h3>
+                    </div>
                   </div>
                 </div>
 
@@ -179,7 +184,7 @@ export default function PopularDestinations() {
                 </div>
               </div>
 
-              <div className="px-3 pb-3 pt-1.5 sm:px-4 sm:pb-4 sm:pt-2">
+              <div className="px-3 pt-1.5 pb-3 sm:px-4 sm:pt-2 sm:pb-4">
                 <div className="border-t border-slate-100 pt-2 sm:pt-3 dark:border-emerald-500/15">
                   <Link
                     href={item.href}

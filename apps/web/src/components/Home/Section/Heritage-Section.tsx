@@ -1,8 +1,7 @@
-"use client";
-
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Compass, TrainFront } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 
 interface HeritageImage {
   id: string;
@@ -12,41 +11,35 @@ interface HeritageImage {
   isMain?: boolean;
 }
 
+// Real heritage photos (public/) — age broken /images/heritage/*.jpg path er bodole.
 const HERITAGE_IMAGES: HeritageImage[] = [
   {
     id: "hardinge-bridge",
-    src: "/images/heritage/hardinge-bridge.jpg",
+    src: "/experience_hardinge_bridge.jpeg",
     alt: "Historic Hardinge Railway Bridge spanning a wide river in Bangladesh at sunset",
     tag: "Hardinge Bridge · River Span",
     isMain: true,
   },
   {
     id: "srimangal-tea-train",
-    src: "/images/heritage/srimangal-train.jpg",
+    src: "/destination_srimangal.jpeg",
     alt: "Scenic train passing through Srimangal tea estates",
     tag: "Srimangal · Tea Estates",
   },
   {
-    id: "karnaphuli-rail-bridge",
-    src: "/images/heritage/karnaphuli-bridge.jpg",
-    alt: "Bangladesh railway bridge over Karnaphuli river",
-    tag: "Karnaphuli · Southern Link",
+    id: "padma-bridge",
+    src: "/Image/padma_bridge_hero_visual_world_railway/screen.jpeg",
+    alt: "Padma Bridge illuminated at night across the river",
+    tag: "Padma Bridge · Southern Link",
   },
 ];
 
-// What: Renders the Rail Heritage section with text/buttons on top for mobile/sm and right-aligned for md/lg
-// Why: Preserves the 1-large + 2-bottom image collage while placing copy above images on small screens and beside on desktop
-// How: Uses order classes and a 12-column responsive grid with fallback gradients and dark emerald hover lighting
+// What: Rail heritage collage — 1 large bridge photo + 2 smaller scenic photos.
+// Why: Figma hero image style follow kore, kintu asol chhobi diye section ta
+//      visual banano (age 3 ta broken image path chilo).
+// How: Server component; 12-col grid e collage left (7) + text/CTA right (5).
+//      Mobile e text age, collage niche.
 export default function HeritageSection() {
-  const [failedIds, setFailedIds] = React.useState<Record<string, boolean>>({});
-
-  // What: Marks an image slot as failed so a styled gradient fallback renders cleanly
-  // Why: Prevents broken image icons if local image assets are still being placed in public/images/heritage
-  // How: Stores the image id in component state when onError fires
-  const handleImageError = (id: string) => {
-    setFailedIds((prev) => ({ ...prev, [id]: true }));
-  };
-
   return (
     <section
       id="rail-heritage"
@@ -54,66 +47,59 @@ export default function HeritageSection() {
       className="w-full bg-slate-100/80 px-4 py-12 transition-colors duration-300 sm:px-6 sm:py-16 lg:px-8 dark:bg-slate-950"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 md:grid-cols-12 lg:gap-10">
-        {/* Image Collage: order-2 on mobile/sm (below text & buttons), order-1 md:order-1 on md/lg (left side) */}
+        {/* Image collage — mobile e text er niche */}
         <div className="order-2 grid min-w-0 grid-cols-2 gap-3.5 sm:gap-4 md:order-1 md:col-span-7">
-          {HERITAGE_IMAGES.map((img) => {
-            const hasFailed = failedIds[img.id];
-            return (
-              <figure
-                key={img.id}
-                className={`group relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-300
-                hover:border-emerald-600/45 hover:shadow-lg
-                dark:border-emerald-500/25 dark:bg-slate-900/90 dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)]
-                dark:hover:border-emerald-400/80 dark:hover:shadow-[0_14px_36px_rgba(0,0,0,0.7),0_0_24px_rgba(16,185,129,0.25)]
-                ${img.isMain ? "col-span-2 h-52 sm:h-72 lg:h-80" : "col-span-1 h-32 sm:h-44 lg:h-48"}`}
-              >
-                {!hasFailed ? (
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    onError={() => handleImageError(img.id)}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#071938] via-emerald-950 to-slate-900 p-3.5 text-white sm:p-5">
-                    <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 sm:text-xs">
-                      <TrainFront className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                      {img.tag}
-                    </span>
-                    <p className="break-words text-xs leading-snug text-slate-200 sm:text-sm">
-                      {img.alt}
-                    </p>
-                  </div>
-                )}
+          {HERITAGE_IMAGES.map((img) => (
+            <figure
+              key={img.id}
+              className={`group relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-900 shadow-xs transition-all duration-300
+              hover:border-emerald-600/45 hover:shadow-lg
+              dark:border-emerald-500/25 dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)]
+              dark:hover:border-emerald-400/80 dark:hover:shadow-[0_14px_36px_rgba(0,0,0,0.7),0_0_24px_rgba(16,185,129,0.25)]
+              ${img.isMain ? "col-span-2 h-52 sm:h-72 lg:h-80" : "col-span-1 h-32 sm:h-44 lg:h-48"}`}
+            >
+              <Image
+                src={img.src}
+                alt={img.alt}
+                fill
+                sizes={
+                  img.isMain
+                    ? "(max-width: 768px) 100vw, 58vw"
+                    : "(max-width: 768px) 50vw, 29vw"
+                }
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
 
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95"
-                />
+              {/* Text legibility er jonno niche dark gradient */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"
+              />
 
-                <figcaption className="relative z-10 flex items-center justify-between gap-2 px-3 py-2 text-[11px] font-medium text-slate-700 sm:text-xs dark:text-slate-300">
-                  <span className="break-words">{img.tag}</span>
-                </figcaption>
-              </figure>
-            );
-          })}
+              <figcaption className="absolute inset-x-0 bottom-0 z-10 px-3 py-2 text-[11px] font-medium text-white sm:text-xs">
+                {img.tag}
+              </figcaption>
+            </figure>
+          ))}
         </div>
 
-        {/* Text & Action Buttons: order-1 on mobile/sm (top), order-2 md:order-2 on md/lg (right side) */}
+        {/* Text + CTAs */}
         <div className="order-1 min-w-0 md:order-2 md:col-span-5">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700 sm:text-sm dark:text-emerald-400">
+          <p className="text-xs font-bold tracking-[0.14em] text-emerald-700 uppercase sm:text-sm dark:text-emerald-400">
             BANGLADESH RAIL HERITAGE
           </p>
 
           <h2
             id="rail-heritage-heading"
-            className="mt-2.5 break-words font-serif text-3xl font-bold leading-[1.15] tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] dark:text-white"
+            className="mt-2.5 font-serif text-3xl leading-[1.15] font-bold tracking-tight break-words text-slate-900 sm:text-4xl lg:text-[42px] dark:text-white"
           >
             Across Iconic River Bridges and Emerald Plains.
           </h2>
 
-          <p className="mt-4 break-words text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300/90">
-            From the historic steel spans of Hardinge Bridge to the coastal tracks reaching Cox&apos;s Bazar, rail travel connects every region of Bangladesh with comfort and scenic rhythm.
+          <p className="mt-4 text-sm leading-relaxed break-words text-slate-600 sm:text-base dark:text-slate-300/90">
+            From the historic steel spans of Hardinge Bridge to the coastal
+            tracks reaching Cox&apos;s Bazar, rail travel connects every region
+            of Bangladesh with comfort and scenic rhythm.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">

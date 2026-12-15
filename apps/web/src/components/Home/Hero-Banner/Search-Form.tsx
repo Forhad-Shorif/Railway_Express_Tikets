@@ -2,42 +2,49 @@
 
 import React, { useState } from "react";
 import {
-  TrainFront,
-  MapPin,
-  Calendar,
-  Users,
-  Armchair,
-  Search,
   ArrowLeftRight,
+  ChevronDown,
+  MapPin,
+  Search,
+  TrainFront,
 } from "lucide-react";
 
-const HUBS = [
-  "Dhaka",
-  "Dhaka Airport",
-  "Chattogram",
-  "Sylhet",
-  "Rajshahi",
-  "Cox's Bazar",
+import { cn } from "@/lib/utils";
+import { showToast } from "@/lib/utils/toast";
+
+// ---------------------------------------------------------------------------
+// ডেমো ডেটা — আপাতত hardcoded। পরে API থেকে আসবে (stations/schedules module)।
+// ---------------------------------------------------------------------------
+const STATIONS = [
+  { code: "DAC", name: "Dhaka" },
+  { code: "DA", name: "Airport" },
+  { code: "CGP", name: "Chattogram" },
+  { code: "SYL", name: "Sylhet" },
+  { code: "KHL", name: "Khulna" },
+  { code: "RJH", name: "Rajshahi" },
+  { code: "CXB", name: "Cox's Bazar" },
 ] as const;
 
-const PASSENGER_OPTIONS = [
-  "1 Adult",
-  "2 Adults",
-  "3 Adults",
-  "4 Passengers",
-] as const;
-
-const CLASS_OPTIONS = [
-  "Snigdha (AC Chair)",
-  "AC Berth",
+const COACH_CLASSES = [
+  "All classes",
+  "Snigdha",
   "AC Seat",
+  "AC Berth",
   "Shovon Chair",
   "First Class",
 ] as const;
 
-// What: সার্চ ফর্মের data shape — parent component এটা ধরে রাখে যাতে popular route click করলে From/To prefill হয়।
-// Why: controlled component হলে ফর্ম আর route cards একই state থেকে চলে, আলাদা duplicate state রাখতে হয় না।
-// How: value prop থেকে পাঁচটা field আসে; নিচের setXxx helper গুলো JSX-এর পুরনো নাম হুবহু রেখে শুধু source বদলায়।
+const SEAT_OPTIONS = ["1", "2", "3", "4", "5", "6", "7", "8"] as const;
+
+// Figma home page er "Quick routes" chips — click korle From/To auto set hoy.
+const QUICK_ROUTES = [
+  { from: "DAC", to: "CGP" },
+  { from: "DAC", to: "SYL" },
+  { from: "DAC", to: "KHL" },
+  { from: "DAC", to: "RJH" },
+] as const;
+
+// Form er data shape — page theke reuse korar jonno export kora (future API call).
 export interface TrainSearchValues {
   fromStation: string;
   toStation: string;
@@ -46,290 +53,288 @@ export interface TrainSearchValues {
   travelClass: string;
 }
 
-interface TrainSearchFormProps {
-  value: TrainSearchValues;
-  onChange: (value: TrainSearchValues) => void;
-}
+const INITIAL_SEARCH: TrainSearchValues = {
+  fromStation: "DAC",
+  toStation: "CGP",
+  journeyDate: "2026-12-18",
+  passengers: "2",
+  travelClass: "All classes",
+};
+
+// Code ("DAC") ke display label ("Dhaka (DAC)") e convert kore.
+const getStationLabel = (code: string) => {
+  const station = STATIONS.find((item) => item.code === code);
+  return station ? `${station.name} (${station.code})` : code;
+};
+
+// Shared field style — Figma token (dark-*) use koreche, tai light/dark dutotai match kore.
+const labelClass =
+  "font-label text-label-md text-dark-on-surface-variant";
+const controlClass =
+  "w-full rounded border border-dark-outline-variant bg-dark-surface-container-low py-2.5 pl-9 pr-9 font-body text-body-md text-dark-on-surface outline-none transition-colors duration-state-change focus:border-dark-primary focus:ring-2 focus:ring-dark-primary-container dark:[color-scheme:dark]";
 
 export default function SearchForm() {
-  // const { fromStation, toStation, journeyDate, passengers, travelClass } = value;
+  // Demo values diye form ready — user chaile pore API data diye replace hobe.
+  const [form, setForm] = useState<TrainSearchValues>(INITIAL_SEARCH);
+  const [directOnly, setDirectOnly] = useState(true);
 
-  // What: প্রতিটি input-এর জন্য ছোট setter — input/hub/summary সব কোড অপরিবর্তিত থাকে।
-  // Why: একটাই state source (parent) সত্য; প্রতিটি setter বাকি সব key spread করে শুধু নিজের key আপডেট করে।
-  // How: onChange-এ নতুন object পাঠানো হয়, parent সেটা state-এ বসায়।
-  // const setFromStation = (v: string) => onChange({ ...value, fromStation: v });
-  // const setToStation = (v: string) => onChange({ ...value, toStation: v });
-  // const setJourneyDate = (v: string) => onChange({ ...value, journeyDate: v });
-  // const setPassengers = (v: string) => onChange({ ...value, passengers: v });
-  // const setTravelClass = (v: string) => onChange({ ...value, travelClass: v });
-  const [summary, setSummary] = useState({
-    from: "Chattogram",
-    to: "Cox's Bazar",
-    date: "2026-12-18",
-    passengers: "2 Adults",
-    travelClass: "Snigdha",
-  });
+  // Ek station eke arek station select korle Figma er moto warning dekhai.
+  const sameStation = form.fromStation === form.toStation;
 
-  // What: Swaps From and To stations across any screen size
-  // Why: Makes reversing routes fast without re-typing station names
-  // How: Exchanges fromStation and toStation state values
+  // What: Ek field update kore baki value gula ager moto rakhe.
+  // Why: Single state object — field ekta change korle onno gula hariye jay na.
+  // How: Prev state spread kore shudhu target field er value overwrite kore.
+  const updateField = (field: keyof TrainSearchValues, value: string) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+  };
+
+  // What: From ar To station porospor bodol kore.
+  // Why: Return trip e abar station select korte na hoy.
+  // How: Ek setState-e dutoi value swap — alada setter dile ekta purono value dhore rakhto.
   const handleSwap = () => {
-    // একটাই onChange — দুই setter করলে দ্বিতীয়টা পুরনো value নিয়ে প্রথমটার আপডেট মুছে দিত
-    // onChange({ ...value, fromStation: toStation, toStation: fromStation });
+    setForm((prev) => ({
+      ...prev,
+      fromStation: prev.toStation,
+      toStation: prev.fromStation,
+    }));
   };
 
-  // What: Applies a quick hub station when clicked
-  // Why: Speeds up selecting major railway hubs
-  // How: Updates fromStation or toStation state on hub button click
-  // const handleHubSelect = (hub: string) => {
-    // if (fromStation !== hub) {
-  //     setFromStation(hub);
-  //   } else {
-  //     setToStation(hub === "Dhaka" ? "Chattogram" : "Dhaka");
-  //   }
-  // };
-
-  // What: Updates summary text when search form is submitted
-  // Why: Confirms selected stations, date, passenger count, and class
-  // How: Prevents page reload and stores active search details
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // setSummary({
-    //   from: fromStation,
-    //   to: toStation,
-    //   date: journeyDate,
-    //   passengers,
-    //   travelClass: travelClass.split(" (")[0] as string,
-    // });
+  // What: Quick route chip click e From/To set kore.
+  // Why: Common corridor ek click e select — typing lage na.
+  const handleQuickRoute = (from: string, to: string) => {
+    setForm((prev) => ({ ...prev, fromStation: from, toStation: to }));
   };
 
-  const fieldClass =
-    "h-11 w-full min-w-0 rounded-xl border border-slate-300/90 bg-slate-50/75 pl-10 pr-3 text-sm font-medium text-slate-900 outline-none transition-all duration-300 focus:border-emerald-600 focus:bg-white dark:border-emerald-500/40 dark:bg-slate-950/90 dark:text-slate-100 dark:hover:border-emerald-400 dark:hover:shadow-[0_0_18px_rgba(16,185,129,0.28)] dark:focus:border-emerald-300 dark:focus:ring-2 dark:focus:ring-emerald-400/25 dark:focus:shadow-[0_0_28px_rgba(16,185,129,0.5)]";
+  // What: Form submit handle kore.
+  // Why: Ekhono search API nei, tai demo confirmation dekhai.
+  // How: Same station hole error state already visible, tai return kore dei.
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (sameStation) return;
+
+    showToast.info(
+      `Demo search: ${getStationLabel(form.fromStation)} → ${getStationLabel(form.toStation)}`
+    );
+  };
 
   return (
-    <div
-      className="w-full rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_20px_50px_rgba(7,25,56,0.18)] transition-all duration-300 sm:p-5 lg:p-6
-      dark:border-emerald-500/35 dark:bg-slate-900/90 dark:shadow-[0_24px_60px_rgba(0,0,0,0.65),0_0_28px_rgba(16,185,129,0.14)]"
+    <section
+      id="train-search"
+      aria-label="Search Trains"
+      className="scroll-mt-24 border-b border-dark-outline-variant bg-dark-surface-container-low/40 py-8 sm:py-10"
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Top Row: Journey Date + Passengers */}
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-12 lg:gap-4">
-          <div className="hidden lg:col-span-6 lg:block" />
-
-          {/* Journey Date */}
-          <div className="min-w-0 sm:col-span-1 lg:col-span-3">
-            <label
-              htmlFor="journey-date"
-              className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
-            >
-              Journey Date
-            </label>
-            <div className="group relative rounded-xl transition-all duration-300 dark:focus-within:-translate-y-0.5">
-              <Calendar className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 transition-colors duration-300 group-focus-within:text-emerald-400 dark:text-emerald-400" />
-              <input
-                id="journey-date"
-                type="date"
-                // value={journeyDate}
-                // onChange={(e) => setJourneyDate(e.target.value)}
-                className={fieldClass}
-              />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col gap-5 rounded-lg border border-dark-outline-variant bg-dark-surface/80 p-5 shadow-2xl backdrop-blur-md sm:p-6"
+        >
+          {/* Card header */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <TrainFront className="h-5 w-5 text-dark-primary" />
+              <h2 className="font-title text-title-md text-dark-on-surface">
+                Find your train
+              </h2>
             </div>
-          </div>
-
-          {/* Passengers */}
-          <div className="min-w-0 sm:col-span-1 lg:col-span-3">
-            <label
-              htmlFor="passengers"
-              className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
-            >
-              Passengers
-            </label>
-            <div className="group relative rounded-xl transition-all duration-300 dark:focus-within:-translate-y-0.5">
-              <Users className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 transition-colors duration-300 group-focus-within:text-emerald-400 dark:text-emerald-400" />
-              <select
-                id="passengers"
-                // value={passengers}
-                // onChange={(e) => setPassengers(e.target.value)}
-                className={`${fieldClass} cursor-pointer appearance-none pr-9 dark:text-emerald-100`}
-              >
-                {PASSENGER_OPTIONS.map((opt) => (
-                  <option
-                    key={opt}
-                    value={opt}
-                    className="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100"
-                  >
-                    {opt}
-                  </option>
-                ))}
-              </select>
-              <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-500 transition-transform duration-200 group-focus-within:rotate-180 dark:text-emerald-400">
-                ▾
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Main Row: Clean 2-col on sm, balanced 12-col on lg+ */}
-        <div className="grid grid-cols-1 items-end gap-3.5 sm:grid-cols-2 lg:grid-cols-12 lg:gap-3">
-          {/* From Station + Swap together on sm so swap never leaves awkward blank space */}
-          <div className="min-w-0 sm:col-span-2 lg:col-span-7">
-            <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-[1fr_auto_1fr] lg:grid-cols-[1fr_auto_1fr]">
-              {/* From Station */}
-              <div className="min-w-0">
-                <label
-                  htmlFor="from-station"
-                  className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
-                >
-                  From Station
-                </label>
-                <div className="group relative rounded-xl transition-all duration-300 dark:focus-within:-translate-y-0.5">
-                  <TrainFront className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600 transition-colors duration-300 group-focus-within:text-emerald-400 dark:text-emerald-400" />
-                  <input
-                    id="from-station"
-                    type="text"
-                    // value={fromStation}
-                    // onChange={(e) => setFromStation(e.target.value)}
-                    placeholder="Departure station"
-                    className={fieldClass}
-                  />
-                </div>
-              </div>
-
-              {/* Swap Button */}
-              <div className="flex justify-center sm:pb-0.5">
-                <button
-                  type="button"
-                  onClick={handleSwap}
-                  aria-label="Swap stations"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-emerald-700 shadow-sm transition-all duration-300
-                  hover:scale-105 hover:border-emerald-600 hover:bg-emerald-50 active:scale-90
-                  dark:border-emerald-500/45 dark:bg-slate-900 dark:text-emerald-400
-                  dark:hover:rotate-180 dark:hover:border-emerald-300 dark:hover:shadow-[0_0_24px_rgba(16,185,129,0.55)]"
-                >
-                  <ArrowLeftRight className="h-4 w-4" />
-                </button>
-              </div>
-
-              {/* To Station */}
-              <div className="min-w-0">
-                <label
-                  htmlFor="to-station"
-                  className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
-                >
-                  To Station
-                </label>
-                <div className="group relative rounded-xl transition-all duration-300 dark:focus-within:-translate-y-0.5">
-                  <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-700 transition-colors duration-300 group-focus-within:text-emerald-400 dark:text-emerald-400" />
-                  <input
-                    id="to-station"
-                    type="text"
-                    // value={toStation}
-                    // onChange={(e) => setToStation(e.target.value)}
-                    placeholder="Destination station"
-                    className={fieldClass}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Travel Class */}
-          <div className="min-w-0 sm:col-span-1 lg:col-span-3">
-            <label
-              htmlFor="travel-class"
-              className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
-            >
-              Travel Class
-            </label>
-            <div className="group relative rounded-xl transition-all duration-300 dark:focus-within:-translate-y-0.5">
-              <Armchair className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600 transition-colors duration-300 group-focus-within:text-emerald-400 dark:text-emerald-400" />
-              <select
-                id="travel-class"
-                // value={travelClass}
-                // onChange={(e) => setTravelClass(e.target.value)}
-                className={`${fieldClass} cursor-pointer appearance-none pr-9 dark:text-emerald-100`}
-              >
-                {CLASS_OPTIONS.map((cls) => (
-                  <option
-                    key={cls}
-                    value={cls}
-                    className="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100"
-                  >
-                    {cls}
-                  </option>
-                ))}
-              </select>
-              <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-500 transition-transform duration-200 group-focus-within:rotate-180 dark:text-emerald-400">
-                ▾
-              </span>
-            </div>
-          </div>
-
-          {/* Search Button */}
-          <div className="min-w-0 sm:col-span-1 lg:col-span-2">
-            <button
-              type="submit"
-              className="group relative flex h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#0b5d3b] px-4 text-sm font-semibold text-white shadow-md transition-all duration-300
-              hover:bg-[#08492e] active:scale-[0.98]
-              dark:border dark:border-emerald-300/80 dark:bg-gradient-to-r dark:from-emerald-600 dark:to-teal-600 dark:text-white
-              dark:hover:-translate-y-0.5 dark:hover:border-emerald-200 dark:hover:shadow-[0_0_30px_rgba(16,185,129,0.7)]"
-            >
-              <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-              <Search className="relative h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110" />
-              <span className="relative whitespace-nowrap">Search Trains</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Popular Hubs */}
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Popular hubs:
-          </span>
-          {HUBS.map((hub) => {
-            // const active = fromStation === hub || toStation === hub;
-            return (
-              <button
-                key={hub}
-                type="button"
-                // onClick={() => handleHubSelect(hub)}
-                // className={`rounded-full border px-3 py-1 text-xs font-medium transition-all duration-200
-                //   ${
-                //     active
-                //       ? "border-emerald-600/40 bg-emerald-50 text-emerald-800 dark:border-emerald-400/75 dark:bg-emerald-500/20 dark:text-emerald-300 dark:shadow-[0_0_16px_rgba(16,185,129,0.35)]"
-                //       : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:-translate-y-0.5 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300 dark:hover:shadow-[0_0_14px_rgba(16,185,129,0.24)]"
-                //   }`}
-              >
-                {hub}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Summary Bar */}
-        <div className="flex flex-col justify-between gap-2 border-t border-slate-200/80 pt-3 text-xs text-slate-600 sm:flex-row sm:items-center dark:border-emerald-500/20 dark:text-slate-400">
-          <p>
-            Searching trains:{" "}
-            <span className="font-semibold text-slate-800 dark:text-slate-200">
-              {summary.from} → {summary.to}
-            </span>{" "}
-            on{" "}
-            <span className="font-medium text-slate-700 dark:text-slate-300">
-              {summary.date}
-            </span>{" "}
-            · {summary.passengers} ·{" "}
-            <span className="font-medium text-slate-700 dark:text-emerald-300">
-              {summary.travelClass}
+            <span className="font-mono text-mono-sm text-dark-on-surface-variant">
+              Asia/Dhaka (GMT+6) · Segment-verified seats
             </span>
-          </p>
-          <a
-            href="#routes"
-            className="font-semibold text-emerald-700 underline-offset-4 hover:underline dark:text-emerald-400 dark:hover:text-emerald-300 dark:hover:drop-shadow-[0_0_10px_rgba(52,211,153,0.6)]"
-          >
-            View matching routes
-          </a>
-        </div>
-      </form>
-    </div>
+          </div>
+
+          {/* Validation — duita station same hole */}
+          {sameStation && (
+            <p
+              role="alert"
+              className="rounded border border-dark-error/60 bg-dark-error-container/60 px-4 py-2.5 font-body text-body-sm text-dark-on-error-container"
+            >
+              Origin and destination stations must differ.
+            </p>
+          )}
+
+          {/* Main search fields */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
+            {/* From station */}
+            <label className="flex flex-col gap-1.5 md:col-span-3">
+              <span className={labelClass}>From station</span>
+              <span className="relative flex items-center">
+                <TrainFront className="pointer-events-none absolute left-3 h-4 w-4 text-dark-primary" />
+                <select
+                  value={form.fromStation}
+                  onChange={(event) =>
+                    updateField("fromStation", event.target.value)
+                  }
+                  className={cn(
+                    controlClass,
+                    "cursor-pointer appearance-none pr-9"
+                  )}
+                >
+                  {STATIONS.map((station) => (
+                    <option key={station.code} value={station.code}>
+                      {getStationLabel(station.code)}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 h-4 w-4 text-dark-on-surface-variant" />
+              </span>
+            </label>
+
+            {/* Swap stations */}
+            <div className="md:col-span-1">
+              <button
+                type="button"
+                onClick={handleSwap}
+                aria-label="Swap origin and destination"
+                className="grid h-[42px] w-full place-items-center rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-primary transition-colors duration-state-change hover:border-dark-primary hover:bg-dark-primary-container/40 md:w-10"
+              >
+                <ArrowLeftRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* To station */}
+            <label className="flex flex-col gap-1.5 md:col-span-3">
+              <span className={labelClass}>To station</span>
+              <span className="relative flex items-center">
+                <MapPin className="pointer-events-none absolute left-3 h-4 w-4 text-emerald" />
+                <select
+                  value={form.toStation}
+                  onChange={(event) =>
+                    updateField("toStation", event.target.value)
+                  }
+                  className={cn(
+                    controlClass,
+                    "cursor-pointer appearance-none pr-9"
+                  )}
+                >
+                  {STATIONS.map((station) => (
+                    <option key={station.code} value={station.code}>
+                      {getStationLabel(station.code)}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 h-4 w-4 text-dark-on-surface-variant" />
+              </span>
+            </label>
+
+            {/* Journey date */}
+            <label className="flex flex-col gap-1.5 md:col-span-2">
+              <span className={labelClass}>Journey date</span>
+              <span className="relative flex items-center">
+                <input
+                  type="date"
+                  value={form.journeyDate}
+                  onChange={(event) =>
+                    updateField("journeyDate", event.target.value)
+                  }
+                  className={cn(
+                    controlClass,
+                    "pr-2 pl-3 font-mono text-mono-md tabular-nums"
+                  )}
+                />
+              </span>
+            </label>
+
+            {/* Seats */}
+            <label className="flex flex-col gap-1.5 md:col-span-1">
+              <span className={labelClass}>Seats</span>
+              <span className="relative flex items-center">
+                <select
+                  value={form.passengers}
+                  onChange={(event) =>
+                    updateField("passengers", event.target.value)
+                  }
+                  className={cn(
+                    controlClass,
+                    "cursor-pointer appearance-none pr-6 pl-3 text-center font-mono text-mono-md tabular-nums"
+                  )}
+                >
+                  {SEAT_OPTIONS.map((seat) => (
+                    <option key={seat} value={seat}>
+                      {seat}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-1.5 h-4 w-4 text-dark-on-surface-variant" />
+              </span>
+            </label>
+
+            {/* Submit */}
+            <div className="md:col-span-2">
+              <button
+                type="submit"
+                disabled={sameStation}
+                className="inline-flex w-full items-center justify-center gap-2 rounded bg-dark-primary px-4 py-2.5 font-label text-label-lg whitespace-nowrap text-dark-on-primary shadow-sm transition-opacity duration-state-change hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 dark:shadow-[0_0_16px_rgba(34,211,238,0.28)]"
+              >
+                <Search className="h-4 w-4" />
+                Search Trains
+              </button>
+            </div>
+
+            {/* Secondary row — coach class, direct only, quick routes */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-dark-outline-variant pt-4 md:col-span-12">
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="inline-flex items-center gap-2">
+                  <span className={labelClass}>Coach class:</span>
+                  <span className="relative flex items-center">
+                    <select
+                      value={form.travelClass}
+                      onChange={(event) =>
+                        updateField("travelClass", event.target.value)
+                      }
+                      className="cursor-pointer appearance-none rounded border border-dark-outline-variant bg-dark-surface-container-low py-1.5 pr-8 pl-3 font-body text-body-sm text-dark-on-surface outline-none transition-colors duration-state-change focus:border-dark-primary focus:ring-2 focus:ring-dark-primary-container dark:[color-scheme:dark]"
+                    >
+                      {COACH_CLASSES.map((coachClass) => (
+                        <option key={coachClass} value={coachClass}>
+                          {coachClass}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-dark-on-surface-variant" />
+                  </span>
+                </label>
+
+                <label className="inline-flex cursor-pointer items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={directOnly}
+                    onChange={(event) => setDirectOnly(event.target.checked)}
+                    className="h-4 w-4 rounded border-dark-outline-variant accent-dark-primary"
+                  />
+                  <span className="font-body text-body-sm text-dark-on-surface-variant">
+                    Direct routes only
+                  </span>
+                </label>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-body text-body-sm text-dark-on-surface-variant">
+                  Quick routes:
+                </span>
+                {QUICK_ROUTES.map((route) => {
+                  const active =
+                    form.fromStation === route.from &&
+                    form.toStation === route.to;
+
+                  return (
+                    <button
+                      key={`${route.from}-${route.to}`}
+                      type="button"
+                      onClick={() => handleQuickRoute(route.from, route.to)}
+                      className={cn(
+                        "rounded-full border px-2.5 py-1 font-mono text-mono-sm transition-colors duration-state-change",
+                        active
+                          ? "border-dark-primary bg-dark-primary-container/60 text-dark-on-primary-container"
+                          : "border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:border-dark-primary hover:text-dark-primary"
+                      )}
+                    >
+                      {route.from} → {route.to}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
   );
 }

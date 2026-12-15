@@ -49,7 +49,7 @@ export default function HowBooking() {
     <section
       id="how-booking-works"
       aria-labelledby="how-booking-works-heading"
-      className="w-full bg-slate-50/75 px-3 py-10 transition-colors duration-300 sm:px-6 sm:py-16 lg:px-8 dark:bg-slate-950"
+      className="w-full bg-slate-50/75 px-3 py-6 transition-colors duration-300 sm:px-6 sm:py-10 lg:px-8 dark:bg-slate-950"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}

@@ -1,110 +1,146 @@
-"use client";
-
 import React from "react";
-import { ArrowRight, TrainFront } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-interface PopularRoute {
-  from: string;
-  to: string;
-  fare: number;
-  trains: number;
-}
-
-interface PopularRoutesProps {
-  onSelect?: (from: string, to: string) => void;
-}
-
-const POPULAR_ROUTES: PopularRoute[] = [
+// Figma home page er "Popular intercity corridors" — 4 ta route card.
+// Time/fare demo data; pore schedules API theke asbe.
+const CORRIDORS = [
   {
+    id: "dhaka-chattogram",
+    train: "TRAIN 701",
     from: "Dhaka",
     to: "Chattogram",
-    fare: 405,
-    trains: 6,
+    service: "Subarna Express · Non-Stop · 5h 15m",
+    departure: "07:00",
+    arrival: "12:15",
+    fare: "855",
+    image: "/Image/route_visual_chattogram_coast/screen.jpeg",
+    alt: "Intercity train curving along coastal hills near Chattogram at dusk",
   },
   {
+    id: "dhaka-sylhet",
+    train: "TRAIN 709",
     from: "Dhaka",
     to: "Sylhet",
-    fare: 375,
-    trains: 4,
+    service: "Parabat Express · Scenic Valley · 6h 40m",
+    departure: "06:20",
+    arrival: "13:00",
+    fare: "740",
+    image: "/Image/route_visual_sylhet_tea_valley/screen.jpeg",
+    alt: "Passenger train passing through misty emerald tea gardens in Sylhet",
   },
   {
+    id: "dhaka-khulna",
+    train: "TRAIN 725",
+    from: "Dhaka",
+    to: "Khulna",
+    service: "Sundarban Express · Via Padma Bridge",
+    departure: "08:15",
+    arrival: "14:40",
+    fare: "890",
+    image: "/Image/route_visual_khulna_rail_bridge/screen.jpeg",
+    alt: "Steel truss railway bridge illuminated over a southern Bangladesh river at dusk",
+  },
+  {
+    id: "dhaka-rajshahi",
+    train: "TRAIN 759",
     from: "Dhaka",
     to: "Rajshahi",
-    fare: 390,
-    trains: 5,
+    service: "Padma Express · Via Padma Bridge · 5h 40m",
+    departure: "07:45",
+    arrival: "13:25",
+    fare: "940",
+    image: "/destination_rajshahi.jpeg",
+    alt: "Terracotta temples and boats along the Padma riverfront in Rajshahi",
   },
-  {
-    from: "Dhaka",
-    to: "Cox's Bazar",
-    fare: 695,
-    trains: 2,
-  },
-];
+] as const;
 
-// What: Renders route cards where text wraps naturally onto new lines instead of clamping or truncating
-// Why: Ensures station names, fares, and train counts never cut off on narrower mobile or tablet columns
-// How: Removes line-clamp and truncate in favor of natural flex wrapping and word wrapping with hover lift + glow
-export default function PopularRoutes({ onSelect }: PopularRoutesProps) {
+// What: Popular intercity corridor cards (image + train + time + fare).
+// Why: Figma home er moto visual route discovery — user ek nojore timing ar
+//      starting fare dekhe seat select e jete pare.
+// How: Server component; mobile e 2 column (2 row), lg e 4 column. Card e
+//      image (aspect-video) + info + footer e departure → arrival ar fare.
+export default function PopularRoutes() {
   return (
     <section
-      aria-label="Popular Routes"
-      className="mt-6 min-w-0 sm:mt-8"
+      aria-labelledby="corridors-heading"
+      className="border-t border-dark-outline-variant py-9 sm:py-11 lg:py-12"
     >
-      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 sm:mb-4 sm:gap-3">
-        <h2 className="text-lg font-bold tracking-tight text-gray-900 dark:text-white sm:text-2xl">
-          Popular Routes
-        </h2>
-
-        <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
-          Tap to pre-fill search
-        </span>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
-        {POPULAR_ROUTES.map((route) => (
-          <button
-            key={`${route.from}-${route.to}`}
-            type="button"
-            onClick={() => onSelect?.(route.from, route.to)}
-            aria-label={`Search trains from ${route.from} to ${route.to}`}
-            className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-gray-200/90 bg-white/95 p-3.5 text-left shadow-xs transition-all duration-300
-            hover:-translate-y-1 hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-900/5
-            focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/20
-            sm:p-5
-            dark:border-emerald-500/20 dark:bg-slate-900/85
-            dark:hover:-translate-y-1.5 dark:hover:border-emerald-400/80 dark:hover:shadow-[0_12px_30px_rgba(0,0,0,0.65),0_0_22px_rgba(16,185,129,0.28)]
-            motion-reduce:transform-none"
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:gap-5 sm:px-6">
+        {/* Section header */}
+        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-4">
+          <div className="flex flex-col gap-1 sm:gap-1.5">
+            <h2
+              id="corridors-heading"
+              className="font-headline text-headline-lg text-dark-on-surface"
+            >
+              Popular intercity corridors
+            </h2>
+            <p className="font-body text-body-sm text-dark-on-surface-variant sm:text-body-md">
+              Direct non-stop and express services with live coach availability.
+            </p>
+          </div>
+          <Link
+            href="/#train-search"
+            className="inline-flex w-fit shrink-0 items-center gap-1.5 font-label text-label-md text-dark-primary transition-opacity duration-state-change hover:opacity-80 sm:text-label-lg"
           >
-            {/* Mobile: stacked From -> Train -> To | sm+: side-by-side From -> Train -> To */}
-            <div className="flex min-w-0 flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
-              <span className="break-words text-xs font-bold text-gray-900 sm:text-base dark:text-white">
-                {route.from}
-              </span>
-            
-              <span className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full border border-emerald-600/25 bg-emerald-50/90 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 transition-all duration-300 group-hover:border-emerald-500/50 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:group-hover:shadow-[0_0_12px_rgba(16,185,129,0.35)]">
-                <TrainFront className="h-3 w-3 shrink-0 text-emerald-700 dark:text-emerald-300" />
-                <ArrowRight className="h-3 w-3 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
-                <span className="inline-block rounded bg-emerald-50 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-                      To
-                    </span>
-              </span>
+            View all routes
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
 
-              <h3 className="break-words text-xs font-bold text-emerald-800 sm:text-base sm:text-gray-900 dark:text-emerald-300 sm:dark:text-white">
-                {route.to}
-              </h3>
-            </div>
+        {/* Corridor cards — mobile 2x2, desktop 4 in a row */}
+        <div className="grid grid-cols-2 items-stretch gap-3 sm:gap-5 lg:grid-cols-4">
+          {CORRIDORS.map((corridor) => (
+            <article
+              key={corridor.id}
+              className="flex h-full flex-col overflow-hidden rounded-lg border border-dark-outline-variant bg-dark-surface/80 backdrop-blur-md"
+            >
+              <div className="relative aspect-video overflow-hidden">
+                <Image
+                  src={corridor.image}
+                  alt={corridor.alt}
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  className="object-cover"
+                />
+                <span className="absolute top-2 left-2 rounded-full border border-dark-outline-variant bg-dark-background/80 px-2 py-0.5 font-mono text-[10px] text-dark-primary tabular-nums backdrop-blur-md sm:top-3 sm:left-3 sm:px-2.5 sm:py-1 sm:text-mono-sm">
+                  {corridor.train}
+                </span>
+              </div>
 
-            <div className="mt-3.5 sm:mt-4">
-              <p className="text-base font-bold text-emerald-700 sm:text-xl dark:text-emerald-400">
-                ৳{route.fare}
-              </p>
+              <div className="flex flex-1 flex-col justify-between gap-3 p-3 sm:gap-4 sm:p-5">
+                <div className="flex flex-col gap-1 sm:gap-1.5">
+                  <h3 className="font-title text-sm leading-snug break-words text-dark-on-surface sm:text-title-lg">
+                    {corridor.from} → {corridor.to}
+                  </h3>
+                  <p className="font-body text-[11px] leading-snug text-dark-on-surface-variant sm:text-body-sm">
+                    {corridor.service}
+                  </p>
+                </div>
 
-              <p className="mt-0.5 break-words text-[11px] leading-snug text-gray-500 sm:mt-1 sm:text-sm sm:leading-normal dark:text-slate-400">
-                {route.trains} daily express trains
-              </p>
-            </div>
-          </button>
-        ))}
+                <div className="flex flex-col gap-2 border-t border-dark-outline-variant pt-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-3">
+                  <div>
+                    <p className="font-mono text-[11px] text-dark-on-surface tabular-nums sm:text-mono-md">
+                      {corridor.departure} → {corridor.arrival}
+                    </p>
+                    <p className="font-mono text-[10px] text-emerald tabular-nums sm:text-mono-sm">
+                      From ৳ {corridor.fare}
+                    </p>
+                  </div>
+
+                  <Link
+                    href="/#train-search"
+                    className="rounded border border-dark-outline-variant bg-dark-surface-container-low px-2 py-1.5 text-center font-label text-[11px] text-dark-on-surface transition-colors duration-state-change hover:border-dark-primary hover:text-dark-primary sm:px-3.5 sm:py-2 sm:text-label-md"
+                  >
+                    Select seats
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
