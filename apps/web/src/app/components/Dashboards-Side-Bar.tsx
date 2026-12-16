@@ -1,8 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
-import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
+import { useEffect } from "react"
 import type { LucideIcon } from "lucide-react"
 import {
     BarChart3,
@@ -32,7 +32,7 @@ import {
 } from "@/components/ui/sidebar"
 
 import { authClient } from "@/lib/auth-client"
-import { showToast } from "@/lib/utils/toast"
+import { useSignOutConfirm } from "@/components/Authentication/Sign-Out"
 import { cn } from "@/lib/utils"
 
 type UserRole = "passengers" | "operators" | "admin"
@@ -117,11 +117,11 @@ const SECTIONS_BY_ROLE: Record<UserRole, NavSection[]> = {
 
 export function DashboardSidebar() {
     const pathname = usePathname()
-    const router = useRouter()
     const { isMobile, setOpenMobile } = useSidebar()
 
     const { data: session } = authClient.useSession()
-    const [isSigningOut, setIsSigningOut] = useState(false)
+    // Confirm dialog (page-er majhe) kholer hook — sign out ekhon direct hoy na.
+    const { requestSignOut } = useSignOutConfirm()
 
     const role = getRole(session?.user?.role)
     const sections = role ? SECTIONS_BY_ROLE[role] : []
@@ -134,28 +134,6 @@ export function DashboardSidebar() {
 
     const closeOnMobile = () => {
         if (isMobile) setOpenMobile(false)
-    }
-
-    // What: session sign-out + home redirect. Why: footer "Sign out" button.
-    // How: Better Auth signOut → toast → redirect; error generic toast.
-    async function handleSignOut() {
-        if (isSigningOut) return
-        setIsSigningOut(true)
-        try {
-            const { error } = await authClient.signOut()
-            if (error) {
-                showToast.error("Could not log out. Please try again.")
-                return
-            }
-            closeOnMobile()
-            showToast.success("Logged out successfully.")
-            router.push("/")
-            router.refresh()
-        } catch {
-            showToast.error("Something went wrong while logging out.")
-        } finally {
-            setIsSigningOut(false)
-        }
     }
 
     // What: Figma nav btn — active = cyan gradient + inset bar + glow.
@@ -234,11 +212,11 @@ export function DashboardSidebar() {
             <SidebarFooter className="mt-auto border-t border-slate-200/80 px-3 pb-3 pt-2.5 group-data-[collapsible=icon]:px-2 dark:border-white/[0.07]">
                 <SidebarMenu className="group-data-[collapsible=icon]:items-center">
                     <SidebarMenuItem>
+                        {/* Click e page-er majhe confirm dialog khole */}
                         <SidebarMenuButton
                             type="button"
                             tooltip="Sign out"
-                            disabled={isSigningOut}
-                            onClick={handleSignOut}
+                            onClick={requestSignOut}
                             className={cn(
                                 "h-10 rounded-xl border border-transparent px-3 md:h-11",
                                 "gap-2.5 font-label text-[13px] font-medium",
@@ -246,12 +224,11 @@ export function DashboardSidebar() {
                                 "text-slate-500 transition-all duration-200",
                                 "hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600",
                                 "dark:text-slate-400 dark:hover:border-rose-400/25 dark:hover:bg-rose-400/[0.07] dark:hover:text-rose-300",
-                                "disabled:cursor-not-allowed disabled:opacity-60",
                             )}
                         >
                             <LogOut className="size-4 shrink-0" />
                             <span className="min-w-0 flex-1 truncate group-data-[collapsible=icon]:hidden">
-                                {isSigningOut ? "Signing out..." : "Sign out"}
+                                Sign out
                             </span>
                         </SidebarMenuButton>
                     </SidebarMenuItem>

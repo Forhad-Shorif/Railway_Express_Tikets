@@ -2,56 +2,32 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { Bell, ChevronDown, LayoutDashboard, LogOut, Mail, TrainFront } from "lucide-react"
+import { Bell, ChevronDown, LogOut, Mail, TrainFront, UserCircle } from "lucide-react"
 
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { authClient } from "@/lib/auth-client"
-import { showToast } from "@/lib/utils/toast"
+import { SignOutButton } from "@/components/Authentication/Sign-Out"
 import ThemeToggle from "@/components/Sheare/ThemeToggle"
 
-// What: role → chip label + dashboard root. Why: Figma topbar-e role badge
-// + profile menu "Dashboard" link. How: DB role (passengers/operators/admin)
-// same value-e route match kore — security/consistency.
-const ROLE_MAP: Record<string, { label: string; href: string }> = {
-    passengers: { label: "Passenger", href: "/dashboard/passengers" },
-    operators: { label: "Operator", href: "/dashboard/operators" },
-    admin: { label: "Admin", href: "/dashboard/admin" },
+// What: role → topbar chip label. Why: Figma topbar-e role badge dekha jay.
+// How: DB role (passengers/operators/admin) key dhore label map kora — kono
+// unknown role hole chip render hoy na.
+const ROLE_MAP: Record<string, { label: string }> = {
+    passengers: { label: "Passenger" },
+    operators: { label: "Operator" },
+    admin: { label: "Admin" },
 }
 
 export function DashboardTopbar() {
-    const router = useRouter()
     const { data: session } = authClient.useSession()
     const user = session?.user
 
     const [menuOpen, setMenuOpen] = useState(false)
-    const [isSigningOut, setIsSigningOut] = useState(false)
 
     const roleKey = String(user?.role || "").toLowerCase()
     const role = ROLE_MAP[roleKey]
     const name = user?.name?.trim() || "User"
     const initial = name.charAt(0).toUpperCase()
-
-    // What: session sign-out + home redirect (topbar profile menu).
-    async function handleSignOut() {
-        if (isSigningOut) return
-        setIsSigningOut(true)
-        try {
-            const { error } = await authClient.signOut()
-            if (error) {
-                showToast.error("Could not log out. Please try again.")
-                return
-            }
-            setMenuOpen(false)
-            showToast.success("Logged out successfully.")
-            router.push("/")
-            router.refresh()
-        } catch {
-            showToast.error("Something went wrong while logging out.")
-        } finally {
-            setIsSigningOut(false)
-        }
-    }
 
     return (
         <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#14181d]/75">
@@ -107,7 +83,7 @@ export function DashboardTopbar() {
                     <div className="relative">
                         <button
                             type="button"
-                            onClick={() => setMenuOpen((v) => !v)}
+                            onClick={() => setMenuOpen((prev) => !prev)}
                             aria-expanded={menuOpen}
                             aria-haspopup="menu"
                             className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-1.5 pr-2 pl-1.5 transition-all duration-200 hover:border-cyan-500/50 sm:gap-2.5 dark:border-white/[0.08] dark:bg-white/[0.04]"
@@ -140,7 +116,7 @@ export function DashboardTopbar() {
                                 />
                                 <div
                                     role="menu"
-                                    className="absolute right-0 top-full z-50 mt-2 w-52 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-white/[0.1] dark:bg-[#14181d]"
+                                    className="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-white/[0.1] dark:bg-[#14181d]"
                                 >
                                     <div className="border-b border-slate-100 px-3 py-2 dark:border-white/[0.07]">
                                         <p className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">{name}</p>
@@ -148,27 +124,21 @@ export function DashboardTopbar() {
                                             {user?.email}
                                         </p>
                                     </div>
-
                                     <Link
-                                        href={role?.href || "/"}
+                                        href="/profile"
                                         onClick={() => setMenuOpen(false)}
                                         role="menuitem"
                                         className="mt-1 flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.06]"
                                     >
-                                        <LayoutDashboard className="size-4" />
-                                        Dashboard
+                                        <UserCircle className="size-4" />
+                                        Profile
                                     </Link>
 
-                                    <button
-                                        type="button"
-                                        role="menuitem"
-                                        onClick={handleSignOut}
-                                        disabled={isSigningOut}
-                                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-rose-600 transition-colors hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-60 dark:text-rose-300 dark:hover:bg-rose-400/[0.08]"
-                                    >
+                                    {/* Click -> page-er majhe confirm dialog */}
+                                    <SignOutButton onRequested={() => setMenuOpen(false)}>
                                         <LogOut className="size-4" />
-                                        {isSigningOut ? "Signing out..." : "Sign out"}
-                                    </button>
+                                        Sign out
+                                    </SignOutButton>
                                 </div>
                             </>
                         )}
