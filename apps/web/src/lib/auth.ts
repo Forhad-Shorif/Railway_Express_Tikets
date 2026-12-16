@@ -7,9 +7,11 @@ import dns from "node:dns"
 dns.setServers(["8.8.8.8", "8.8.4.4"])
 
 
-// .env: MONGODB_SECRET_URL_ID = MongoDB connection string
+// .env: MONGODB_CONNECTION_STRING = API-r sathe EKOI MongoDB connection string.
+// DB name o API-r moto hote hobe, nahole ei instance API-r session khuje pabe na
+// (Server-Side.tsx er ServerUser/Authoraization ei instance use kore).
 const client = new MongoClient(`${process.env.MONGODB_CONNECTION_STRING}`)
-const db = client.db("assignment-projects")
+const db = client.db("Raylway_Express")
 
 export const auth = betterAuth({
     emailAndPassword: {
@@ -34,7 +36,9 @@ export const auth = betterAuth({
                 type: "string",
                 defaultValue: "passengers",
                 required: true,
-                input: true,
+                // input: false -> client theke role pathale ignore (API config er moto).
+                // Public signup sob somoi "passengers"; admin role sudhu admin set korbe.
+                input: false,
             },
 
             // 🖼️ Cover Image Field

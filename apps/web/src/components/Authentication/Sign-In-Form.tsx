@@ -74,8 +74,8 @@ const SignInPage = () => {
 
     try {
       // 1) Password dry-check — session banay na, shudhu valid kina bolbe.
-      //    `${API_BASE}/verify-password` — base env (NEXT_PUBLIC_API_BASE_URL) theke.
-      const res = await fetch(`${API_BASE}/verify-password`, {
+      //    `${API_BASE}/api/v1/auth/verify-password` — base env (NEXT_PUBLIC_API_BASE_URL) theke.
+      const res = await fetch(`${API_BASE}/api/v1/auth/verify-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
