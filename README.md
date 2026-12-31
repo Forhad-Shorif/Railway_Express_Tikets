@@ -19,8 +19,9 @@
 Railway_Express/
   apps/
     web/     # Next.js UI        → http://localhost:3000
+      frontend/  # frontend implementation + reference docs
     api/     # Express REST API   → http://localhost:8000
-  Docs/      # architecture, prompts, specs
+      backend/   # backend implementation + reference docs
   package.json
   .env.example
 ```
@@ -57,14 +58,13 @@ npm run test        # tests (phase A2 theke add hobe)
 - Web: `http://localhost:3000`
 - API: `http://localhost:8000`
 
-## Known limitations (A1 phase)
+## Known limitations (current)
 
-- শুধু skeleton: auth, database, booking — কিছুই এখনো implement হয়নি।
-- ESLint config এখনো নেই; lint script later phase (A10) এ add হবে।
+- Authentication + session flow implemented (Better Auth on API, email OTP, password dry-check, web server session via `/api/v1/me`); booking, search, payment, operator/admin modules and application database models are still pending.
+- ESLint config এবং automated test suite এখনো নেই; lint script later phase (A10) এ add হবে।
 - `.env.example` placeholder only — real secret কখনো commit হবে না।
 
 ## Documentation
 
-- `Docs/ARCHITECTURE.md` — সামগ্রিক আর্কিটেকচার
-- `Docs/MAINTENANCE.md` — নিয়ম ও কনভেনশন
-- `Docs/PROMPT-RUN-ORDER.md` — কোন phase কখন
+- `apps/api/backend/` — backend implementation docs (01–10) + architecture/security, database and auth/RBAC references (11–13)
+- `apps/web/frontend/` — frontend implementation docs (01–25) + architecture/security and dashboard/role references (26–27)
