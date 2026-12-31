@@ -1,17 +1,15 @@
 # Frontend 07 — Operator Train Management
 
-> **Implementation status:** Not implemented yet. No operator train pages/APIs exist; only `/dashboard/operators` shell/guard/placeholder.
+**Status:** Not implemented. No operator train pages or APIs exist; `/dashboard/operators` shell placeholder only.
 
+**Figma:** `operator_train_management_world_railway`, `edit_posted_train_dialog_shadcn_world_railway`.
 
+**Target**
+- List/filter/paginate trains; create/edit bilingual names, train number/type, coach types/capacity; activate/deactivate.
+- Use the Figma train table + edit dialog patterns.
 
-## Stitch reference
-`operator_train_management_world_railway`, `edit_posted_train_dialog_shadcn_world_railway`.
+**Data:** `trains` (coach type/capacity fields); active `stations`/`districts` only if needed.
 
-## Data
-`trains` and coach type/capacity fields. Read active `stations` and `districts` only where needed for route selection.
-
-## Actions
-List/filter/paginate trains; create train; edit bilingual name, train number/type and coach types; activate/deactivate. Do not permit duplicate train number. Preserve historical references.
-
-## UI
-Use the Stitch train list/table and edit dialog patterns. Validate required fields, capacity integers and uniqueness conflicts. Disable submit while pending and display server validation errors inline.
+**Rules**
+- Unique train number; validate required fields, capacity integers and uniqueness conflicts inline.
+- Disable submit while pending; show server errors; archive/deactivate instead of breaking historical references.

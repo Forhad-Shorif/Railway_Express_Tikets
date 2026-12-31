@@ -1,19 +1,16 @@
-# Frontend 15 — Passenger Profile, Saved Passengers & Support
+# Frontend 15 — Passenger Profile, Saved Passengers, Payments & Support
 
-## Stitch references
-`user_profile_world_railway`, `saved_passengers_world_railway`, `passenger_support_world_railway`, `edit_profile_dialog_shadcn_world_railway`.
+**Status:** Not implemented. No profile/payments/saved-passenger/support pages or APIs exist. `/dashboard/passengers` is a placeholder shell; `GET /api/v1/me` returns safe session user only. Topbar profile dropdown/sign-out dialog are shell interactions.
 
-## Data
-Better Auth user safe profile; optional `savedPassengers` / `passengerProfiles`; optional `supportTickets`. These optional collections must be approved before implementation.
+**Figma:** `user_profile_world_railway`, `passenger_dashboard_world_railway`, `passenger_payments_world_railway`, `saved_passengers_world_railway`, `passenger_support_world_railway`, `edit_profile_dialog_shadcn_world_railway`.
 
-## Actions
-Edit allowlisted profile fields; create/edit/delete own saved passenger; create and track support request if backend module exists. Booking passenger snapshots remain immutable and independent from saved profiles.
+**Target**
+- Profile: edit allowlisted fields (`PATCH /api/v1/me` planned); profile cannot change role, verified email state or payment flag.
+- Saved passengers: owner CRUD only if module approved; booking passenger snapshots stay immutable and independent.
+- Payments: history/transaction detail labelled mock/manual; no real gateway claim.
+- Support: create/track own tickets/replies where backend module exists.
+- Dashboard overview: booking/upcoming-journey cards per Figma `passenger_dashboard_world_railway`.
 
-## Privacy
-Minimize identity data, mask sensitive values, owner-scope every API request and avoid logging full identity numbers.
+**Data:** safe Better Auth user profile; optional `passengerProfiles`/`savedPassengers`, `supportTickets`, `payments` after approval.
 
-## UX
-Use Stitch dialogs and forms with clear save/cancel actions, validation, confirmation for delete and success/error feedback.
-
-## Current implementation status
-**Not implemented yet.** No profile/saved passengers/support pages or APIs exist (`PATCH /api/v1/me`, `/me/passengers`, support tickets pending backend). Current `/dashboard/passengers` is a placeholder shell; `GET /api/v1/me` returns safe session user only (role/status/emailVerified etc.). Topbar profile dropdown/sign-out dialog exist as shell interactions.
+**Rules:** minimize/mask identity data, owner-scope every API request, no sensitive data in logs; follow Figma dialogs/forms with validation, delete confirmation and success/error feedback.

@@ -1,23 +1,19 @@
 # Frontend 03 — Admin Train, Station & Route Management
 
-## Stitch references
-`admin_train_route_management_world_railway`, `all_trains_world_railway`, `edit_posted_train_dialog_shadcn_world_railway`.
+**Status:** Not implemented. No admin master-data pages or APIs exist; admin shell placeholder only.
 
-## Screens
-- Train list with train number, bilingual name, type, coach classes, active status.
-- Create/edit train dialog.
-- Station and district master data panels.
-- Route editor with ordered stop rows, station selector, sequence, arrival/departure, day offset and distance.
-- Validation preview before save.
+**Figma:** `admin_train_route_management_world_railway`, `all_trains_world_railway`, `edit_posted_train_dialog_shadcn_world_railway`.
 
-## Collections
-`districts`, `stations`, `trains`, `routes`. Admin uses same domain services as operator where possible.
+**Target**
+- Train list: number, bilingual name, type, coach classes, active status; create/edit dialog.
+- Station/district master panels with searchable selectors.
+- Route editor: ordered stop rows, station combobox, sequence, arrival/departure, day offset, distance; validation preview before save.
 
-## Actions
-Create/update/deactivate train; maintain district/station; create/update route; inspect linked schedules. Do not delete records referenced by historical bookings; prefer deactivation/soft-delete policy.
+**Data:** `districts`, `stations`, `trains`, `routes`. Admin reuses the same domain services as operator.
 
-## UX constraints
-Use searchable station comboboxes, reorder controls with keyboard support, inline validation, confirmation for destructive changes and clear conflict messages. Do not allow free-text station names as route references.
+**Rules**
+- Never use free-text station names as route refs; validate unique increasing sequence, active stations and chronology.
+- Deactivate/archive referenced records; never delete records referenced by historical bookings.
+- Confirmation for destructive changes; inline field errors + clear conflict messages; keyboard-accessible reorder controls.
 
-## Current implementation status
-**Not implemented yet.** No admin train/station/route pages or API calls exist; admin shell/guard/placeholder only. Backend station/train/route models and endpoints are pending (Backend 03/04/12).
+**Backend:** Station/train/route models and endpoints pending (Backend 03/04/12).

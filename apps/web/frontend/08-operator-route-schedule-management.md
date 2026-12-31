@@ -1,24 +1,16 @@
 # Frontend 08 — Operator Route & Schedule Management
 
-> **Implementation status:** Not implemented yet. No operator route/schedule pages or APIs exist; only `/dashboard/operators` shell/guard/placeholder.
+**Status:** Not implemented. No operator route/schedule pages or APIs exist; `/dashboard/operators` shell placeholder only.
 
+**Figma:** `operator_schedule_management_world_railway`, `train_schedules_world_railway`, `edit_schedule_booking_dialog_shadcn_world_railway`.
 
+**Target**
+- Route editor with ordered active station stops, searchable station selector, reorder controls, stop times/day offsets.
+- Schedule create/edit linked to the correct train + route: service date, departure/arrival, fares, allowed status transitions.
+- Schedule detail with linked coach/seat inventory.
 
-## Stitch references
-`operator_schedule_management_world_railway`, `train_schedules_world_railway`, `edit_schedule_booking_dialog_shadcn_world_railway`.
+**Data:** `routes`, `stations`, `trains`, `schedules`, `seatInventories`.
 
-## Data
-`routes`, `stations`, `trains`, `schedules`, `seatInventories`.
-
-## Actions
-- Create/edit route with ordered active station stops.
-- Create schedule linked to the correct train and route.
-- Set service date, departure/arrival, day offsets, supported fares and status.
-- Update schedule status only through allowed transitions.
-- View schedule detail and linked inventory.
-
-## Validation
-Route belongs to selected train; stop sequence unique/increasing; chronology valid including overnight day offsets; service date valid. Do not overwrite reserved capacity when changing inventory.
-
-## UX
-Use searchable station selection, clear date/time fields, row reorder affordances, validation summary and save confirmation.
+**Rules**
+- Route belongs to selected train; stop sequence unique/increasing; chronology valid including overnight day offsets; both stations in forward order.
+- Never overwrite reserved/confirmed capacity when changing inventory; show validation summary + save confirmation; clear date/time fields on mobile.

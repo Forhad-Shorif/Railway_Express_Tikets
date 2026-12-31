@@ -1,16 +1,13 @@
 # Frontend 16 — Public Information, Rules & Legal Pages
 
-## Stitch references
-`terms_of_service_world_railway`, `privacy_center_world_railway`, `security_trust_world_railway`, `railway_rules_penalties_world_railway`, `help_support_world_railway`, `global_footer_world_railway`.
+**Status:** Placeholder pages only: `/terms`, `/support`, `/securtiy` under `(Service)` route group show stub text. The live path `securtiy` is a typo; fix only with an approved change and update links. No real legal/privacy/security/help content, footer links or last-updated metadata yet.
 
-## Content
-Explain project scope, privacy/data handling, security practices, demo-data limitations, project-defined booking/cancellation rules and support contact route. Clearly state this is not an official Bangladesh Railway service.
+**Figma:** `terms_of_service_world_railway`, `privacy_center_world_railway`, `security_trust_world_railway`, `railway_rules_penalties_world_railway`, `help_support_world_railway`, `global_footer_world_railway`.
 
-## Actions
-Navigate to help/support and relevant policies; link to booking help. No unsupported legal claims, certifications or official railway policy statements.
+**Target content**
+- Project scope, privacy/data handling, implemented security practices, demo-data limitations, project-defined booking/cancellation rules, support contact route.
+- State clearly this is **not** an official Bangladesh Railway service.
 
-## UX
-Readable typography, anchor navigation for long content, mobile-friendly footer, accessible contrast and clear last-updated metadata.
-
-## Current implementation status
-**Placeholder pages only.** `/terms`, `/support`, `/securtiy` exist under `(Service)` route group with placeholder text; actual legal/privacy/security/help content, footer links and last-updated metadata are not built. Note the live route path currently spells `securtiy` (typo) — keep/fix only with an approved change and update links accordingly. No official railway/certification claims should be added.
+**Rules**
+- No unsupported legal claims, certifications or official railway policy statements.
+- Readable typography, anchor nav for long content, accessible contrast, mobile-friendly footer, last-updated metadata.

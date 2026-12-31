@@ -1,25 +1,16 @@
 # Frontend 11 — Passenger Public Home & Train Search
 
-## Stitch references
-`home_page_world_railway`, `search_trains_world_railway`, `all_trains_world_railway`, `travel_planner_world_railway`.
+**Status:** Home page live at `/`; search flow not wired.
+- `app/(home)/page.tsx` inside `(home)/layout.tsx` (Navbar/Footer) renders `HeroBanner`, `SearchForm` (UI + form validation stub), `PopularDestinations`, `PopularRoutes`, `HowBooking`, `HeritageSection`.
+- Search submission makes no API call and has no results page. Navbar links to `/schedules` and `/dashboard/passengers/bookings` currently hit missing pages.
+- Not built: `/trains`, `/trains/search`, station/date data from API, results/sort/filter, empty/error/loading states. Backend has no district/station/search APIs yet. Never fabricate station/route data.
 
-## Routes
-`/`, `/trains`, `/trains/search` and any existing route convention. Preserve search state in query params so sign-in can return the passenger to the selected journey.
+**Figma:** `home_page_world_railway`, `home_hero_dhaka_terminal`, `padma_bridge_hero_visual_world_railway`, `route_visual_chattogram_coast`, `route_visual_khulna_rail_bridge`, `route_visual_sylhet_tea_valley`, `welcome_splash_1s_entry_world_railway`, `search_trains_world_railway`, `all_trains_world_railway`, `travel_planner_world_railway`.
 
-## Search inputs
-From station, to station, journey date, passenger count, optional coach type and optional district/division discovery filter. Station choices come from real station records, not generated district names.
+**Target**
+- Search inputs: from station, to station, journey date, passenger count, optional coach class/district filter; station options come from real station records.
+- Preserve search state in query params so sign-in can return to the selected journey; search direct trains only in MVP.
+- Actions: sort by departure/duration/fare, open schedule detail, change filters, start booking. Empty results suggest changing date/stations; never invent connections.
+- Data: public `districts`, `stations`, `trains`, `routes`, `schedules`, `seatInventories`.
 
-## Actions
-Search direct trains; sort by departure, duration or fare; open schedule detail; change filters; start booking. Empty results should suggest adjusting date/stations, not fabricate connections.
-
-## Data
-Public `districts`, `stations`, `trains`, `routes`, `schedules`, `seatInventories`.
-
-## Design
-Match Stitch home/search screens, including responsive hero/search panel, station selectors, date controls, result cards and compact mobile filter interaction. Keep the mobile booking path primary.
-
-## Current implementation status
-**Home page partly implemented; search flow not wired.**
-- Live at `/` (`app/(home)/page.tsx` inside `(home)/layout.tsx` with Navbar/Footer): `HeroBanner`, `SearchForm` (UI/form validation stub), `PopularDestinations`, `PopularRoutes`, `HowBooking`, `HeritageSection`.
-- Navbar links to `/schedules` and `/dashboard/passengers/bookings` do not have pages yet; search submission has no real API call/results page.
-- Not implemented yet: `/trains`, `/trains/search`, station/date data from API, result cards/sort/filter, empty/error/loading states, public district/station/train/schedule/inventory APIs (backend has no such endpoints). Do not fabricate station/route data. See Frontend 26 for architecture/security rules and Frontend 27 for dashboard features.
+**UX:** match Figma responsive hero/search panel, station selectors, date controls, compact mobile filters and result cards; mobile booking path is primary.

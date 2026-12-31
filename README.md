@@ -8,9 +8,9 @@
 |---|---|
 | Web | Next.js App Router + TypeScript + Tailwind CSS |
 | API | Node.js + Express + TypeScript |
-| Database | MongoDB + Mongoose |
+| Database | MongoDB (native driver now; Mongoose target for app models) |
 | Auth | Better Auth |
-| Validation | Zod |
+| Validation | Manual checks now; Zod target |
 | Package manager | npm workspaces |
 
 ## Project Structure

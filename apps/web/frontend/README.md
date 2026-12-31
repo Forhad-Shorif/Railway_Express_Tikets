@@ -1,25 +1,26 @@
-# Frontend documentation
+# Frontend Documentation
 
-Read in numeric order. Follow the approved shadcn implementation and preserve the supplied Stitch visual direction.
+Read in numeric order. Visual source of truth: `Figma_Design/` (70 folders mapped in doc 25). Follow approved shadcn/ui + Tailwind tokens; do not drift from the Figma visual language.
 
-## Implementation documents (01–25)
-- 01–05 Admin
-- 06–10 Operator
-- 11–15 Passenger
-- 16–25 Shared/public/platform concerns
+## Files
+- **01–05 Admin screens**
+- **06–10 Operator screens**
+- **11–17 Passenger & public screens**
+- **18–25 Shared/platform:** 18 design system, 19 forms/dialogs, 20 API/state, 21 routing/guards, 22 accessibility/responsive, 23 notifications/errors, 24 testing/QA, 25 Figma inventory + implementation map.
+- **26–27 References:** 26 architecture/security/conventions, 27 dashboard features/role access.
+- Docs 26–27 consolidate the essential legacy `Docs/` decisions so this folder is self-contained.
 
-## Reference documents (26–27)
-26. Architecture, security & conventions reference
-27. Dashboard feature & role access reference
-
-Docs 26–27 consolidate the essential content of the legacy `Docs/` pack (architecture, maintenance/security rules, gap-analysis decisions, role permission matrix, dashboard feature specs, wishlist/saved-search/travel-planner, notifications/reminders/support) so this folder is self-contained after `Docs/` removal.
-
-## Current implementation snapshot (as built)
-- **Auth screens live:** `/sign-in` (email+password dry-check → email OTP → session), `/sign-up` (→ email OTP verify → auto session), `/verify-email`, `/forgot-password`, `/reset-password`, sign-out confirm dialog (`SignOutProvider`/`SignOutButton`). Client uses `lib/auth-client.ts` → API Better Auth `/api/auth/*`; password check uses `POST ${API_BASE}/api/v1/auth/verify-password`. No credentials/OTP stored in browser storage.
-- **Server session/guards:** web has no direct MongoDB/Better Auth server instance. `lib/server-auth.ts` calls API `GET /api/v1/me` forwarding the cookie (`getServerUser`, `requireServerUser`, `requireServerRole`, `getRole`, `getDashboardPath`), fail-closed. `dashboard/layout.tsx` requires login; `/dashboard` redirects by role; role layouts guard `passengers`/`operators`/`admin`; `(authentication)/layout.tsx` redirects logged-in users to their dashboard.
-- **Home/public:** `/` home page with hero/search form/popular sections, Navbar/Footer; many links point to routes not yet created (`/schedules`, `/dashboard/passengers/bookings`, etc.). Placeholder pages `/terms`, `/support`, `/securtiy` (typo path currently live).
-- **Dashboard pages:** shell (sidebar/topbar) + role guards + placeholder page content only for `/dashboard/passengers`, `/dashboard/operators`, `/dashboard/admin`. Sidebar links to nested routes are not yet implemented (404 until pages are added). No dashboard/booking/operator/admin data APIs are wired.
-- **API client:** `lib/api.ts` (`API_BASE` from `NEXT_PUBLIC_API_BASE_URL`, `sendApi`), `lib/auth-client.ts` (Better Auth React client + `inferAdditionalFields` local user schema + `emailOTPClient`), `lib/server-auth.ts`. `lib/validators.ts` has email/BD phone/OTP/password helpers + `isSafeInternalPath` open-redirect guard.
-- **Branding/UI:** root layout Bengali-first metadata, fonts, theme persistence script, `ToastContainer` (react-toastify) + `showToast` helper, `SignOutProvider`. Shared shadcn/ui primitives in `components/ui/*`; `not-found.tsx` custom 404. No 403/500 pages, notifications, support, booking, operator/admin workflows yet.
+## Current snapshot (as built)
+- **Auth live:** `/sign-up` → `/verify-email` (auto-session after OTP) → dashboard; `/sign-in` email+password dry-check → email OTP → session; `/forgot-password` → `/reset-password`; sign-out confirm dialog. Client via `lib/auth-client.ts` → API `/api/auth/*`; dry-check `POST /api/v1/auth/verify-password`. No credentials/OTP in browser storage.
+- **Server session/guards live:** `lib/server-auth.ts` calls API `GET /api/v1/me` forwarding cookie (fail-closed). `dashboard/layout.tsx` requires login; `/dashboard` redirects by role; role layouts guard `/dashboard/passengers`, `/dashboard/operators`, `/dashboard/admin`; `(authentication)/layout.tsx` redirects logged-in users to their dashboard. Web has no MongoDB/Better Auth server code.
+- **Home/public:** `/` live with hero/search UI/popular sections + Navbar/Footer; search not wired. Missing links: `/schedules`, `/dashboard/passengers/bookings`. Placeholder pages: `/terms`, `/support`, `/securtiy` (typo path).
+- **Dashboards:** shared shell (sidebar/topbar) + role guards + placeholder page only for the three role routes. No dashboard data APIs, booking/payment/ticket/profile/operator/admin workflows yet; sidebar links to nested routes 404.
+- **Shared:** `lib/api.ts` (`API_BASE`, `sendApi`), `lib/validators.ts`, shadcn primitives in `components/ui/*`, one react-toastify toast host, theme toggle, custom 404. No 403/500 pages, real notifications, support or command palette.
 - **Headers:** `next.config.ts` disables `x-powered-by` and sets `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`.
-- **Known deviations/decisions:** actual role/DB values are lowercase `passengers`/`operators`/`admin` (web normalizes singular/plural); actual dashboard URLs are `/dashboard/passengers`, `/dashboard/operators`, `/dashboard/admin` (not `/dashboard/passenger/*` etc. in older docs); auth flow is password dry-check + email OTP; `apps/web/.env.example` no longer lists `MONGODB_CONNECTION_STRING`/`BETTER_AUTH_*` but still contains unused legacy keys (`NODE_ENV`, `NEXT_PUBLIC_APP_URL`, `RESEND_API_KEY`, `NEXT_PUBLIC_IMGBB_API_KEY`) alongside `NEXT_PUBLIC_API_BASE_URL`/`NEXT_PUBLIC_APP_BASE_URL`; `.env` never read.
+- **Env in use:** `NEXT_PUBLIC_API_BASE_URL` (web/API origin), `NEXT_PUBLIC_APP_BASE_URL` (web origin, also read by API CORS). `.env.example` still lists unused legacy keys `NODE_ENV`, `NEXT_PUBLIC_APP_URL`, `RESEND_API_KEY`, `NEXT_PUBLIC_IMGBB_API_KEY`. Never read/commit real `.env`.
+
+## Decisions / deviations to keep explicit
+- Roles: canonical docs `USER`/`OPERATOR`/`ADMIN`; current API DB/web values `passengers`/`operators`/`admin`; web normalizes singular/plural.
+- Dashboard URLs are plural `/dashboard/passengers`, `/dashboard/operators`, `/dashboard/admin` (not older `/dashboard/passenger/*`, `/dashboard/user`, `/operator`, `/admin` examples).
+- Auth flow is password dry-check + email OTP (not the older link-verification-only assumption).
+- Figma screens are UI references, not proof of backend capability; live status, real payments, automatic refunds, email/notifications, support, advanced seat maps stay hidden/labelled demo until APIs exist.

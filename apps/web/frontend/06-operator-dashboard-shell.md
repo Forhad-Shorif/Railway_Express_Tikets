@@ -1,19 +1,14 @@
-# Frontend 06 — Operator Dashboard Shell & Navigation
+# Frontend 06 — Operator Dashboard Shell
 
-## Stitch references
-`operator_dashboard_world_railway` and shared dashboard shell.
+**Status:** Guard + placeholder only. Actual route is `/dashboard/operators` (plural) with `operators/layout.tsx` (`requireServerRole("operators")` + shared `DashboardLayout`); page is a stub. No operator summary APIs/nested pages; sidebar links are missing routes. Admin is not implicitly included.
 
-## Access and routes
-`/dashboard/operator` with protected nested routes. Allow `OPERATOR` and optionally `ADMIN` according to route policy. Operator scope is enforced by API.
+**Figma:** `operator_dashboard_world_railway`.
 
-## Layout
-Match Stitch dashboard visual language: dark surface, cyan accents, compact metric cards, left navigation on desktop and mobile drawer. Use shared layout components with admin shell while keeping role-specific navigation.
+**Target**
+- Overview cards: assigned trains, upcoming schedules, booking summaries, pending tasks/alerts from operator summary API; scoped resources only.
+- Shared shell components with distinct operator navigation; desktop sidebar + mobile drawer.
 
-## Dashboard data
-Operational train count, upcoming schedules, booking summaries and alerts from operator summary API. Show only resources within operator scope. Do not invent real-time status.
-
-## States
-Loading skeleton, no assigned trains empty state, error/retry, mutation feedback and accessible navigation.
-
-## Current implementation status
-**Shell + guard only, not functionally built.** Actual route is `/dashboard/operators` (plural) with `operators/layout.tsx` calling `requireServerRole("operators")` and shared `DashboardLayout` (sidebar/topbar + `requireServerUser`). Page content is a placeholder; no operator summary/trains/schedules/bookings/passengers/support API calls or nested routes exist. Operator sidebar links point to routes not yet created. Current guard allows only `operators` (admin not implicitly included). See Frontend 27 for target operator features/API scope.
+**Rules**
+- Match Figma dashboard language (dark surface, cyan accents, compact metric cards).
+- API enforces operator scope; frontend only hides UI. Loading skeleton, no-assigned-trains empty state, retryable error, mutation feedback.
+- Never invent real-time/live status.

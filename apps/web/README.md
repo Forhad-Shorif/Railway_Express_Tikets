@@ -1,6 +1,6 @@
 # World Railway — Backend & Frontend Documentation Pack
 
-This pack contains **10 backend implementation MD files + 3 backend reference docs** (`apps/api/backend/`) and **25 frontend implementation MD files + 2 frontend reference docs** (`apps/web/frontend/`). It was prepared from the 14 supplied Markdown source files and the supplied Stitch design ZIP (59 screen folders with `code.html` and `screen.png` references). The legacy `Docs/` folder was consolidated into the reference docs (Backend 11–13, Frontend 26–27) and can be removed.
+This pack contains **10 backend implementation MD files + 3 backend reference docs** (`apps/api/backend/`) and **25 frontend implementation MD files + 2 frontend reference docs** (`apps/web/frontend/`). The legacy `Docs/` content was consolidated into the reference docs (Backend 11–13, Frontend 26–27); the supplied Stitch/Figma design has **70 screen folders** mapped in Frontend 25 (`code.html` + `screen.png` references).
 
 ## Source-of-truth notes
 - The architecture docs define the target roles as `USER`, `OPERATOR`, `ADMIN`; passenger is the UI label for `USER`.

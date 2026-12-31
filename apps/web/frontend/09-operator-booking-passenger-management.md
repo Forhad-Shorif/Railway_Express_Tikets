@@ -1,17 +1,15 @@
 # Frontend 09 — Operator Booking & Passenger Management
 
-> **Implementation status:** Not implemented yet. No operator booking/passenger pages or APIs exist; only `/dashboard/operators` shell/guard/placeholder.
+**Status:** Not implemented. No operator booking/passenger pages or APIs exist; `/dashboard/operators` shell placeholder only.
 
+**Figma:** `operator_booking_management_world_railway`, `operator_passenger_management_world_railway`.
 
+**Target**
+- Search/filter/paginate bookings; detail view; passenger manifest with only operationally needed fields.
+- Filter by schedule/date/status; any booking state change is a separately authorized API action with reason + audit.
 
-## Stitch references
-`operator_booking_management_world_railway`, `operator_passenger_management_world_railway`.
+**Data:** `bookings`, schedule/train refs, passenger snapshots; minimum necessary PII.
 
-## Data
-`bookings`, schedule/train references and passenger snapshots. Return only minimum operational personal data.
-
-## Actions
-Search/filter/paginate bookings; inspect booking detail; view passenger manifest fields needed for operations; filter by schedule/date/status. Any booking state mutation must be a separately authorized API action with reason and audit event.
-
-## UX
-Keep booking code prominent, status chips consistent, detail panel readable on mobile and tables transform into cards on narrow screens. Mask sensitive identifiers and never expose another operator's data.
+**Rules**
+- Booking code prominent; consistent status chips; tables become readable cards on narrow screens; mask sensitive identifiers.
+- Operator sees only assigned/scoped resources; never expose another operator's data.

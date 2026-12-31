@@ -1,58 +1,46 @@
-# Frontend 25 — Implementation Map & Stitch Screen Inventory
+# Frontend 25 — Figma Screen Inventory & Implementation Map
 
-## Screen inventory mapped to docs
-| Stitch screen folder | Frontend doc |
-|---|---|
-| Home, Search Trains, All Trains, Travel Planner | 11 |
-| Login, Sign Up, Verify Email, Forgot Password, Reset Password, Logout | 12 |
-| Select Seats, Booking & Passengers, Payment Status, edit passenger dialog | 13 |
-| My Bookings, View Ticket, booking/journey email previews | 14, 23 |
-| Profile, Saved Passengers, Passenger Support, edit profile dialog | 15 |
-| Admin Dashboard, Railway Operations Admin | 01 |
-| Admin User/Operator Management, edit user dialog | 02 |
-| Admin Train & Route Management, edit train dialog | 03 |
-| Admin Booking, Finance, Payments Summary, Refunds & Claims | 04 |
-| Admin Reports, System Settings, Security & Trust | 05 |
-| Operator Dashboard | 06 |
-| Operator Train Management, edit posted train dialog | 07 |
-| Operator Schedule Management, edit schedule/booking dialog, Train Schedules | 08 |
-| Operator Booking & Passenger Management | 09 |
-| Operator Support, Service Notices, Warning Advisory | 10, 17 |
-| Terms, Privacy, Security, Rules, Help, Footer | 16 |
-| Live Train Status | 17 (only with verified source) |
-| Global dialogs/components/command palette/notifications | 18, 19, 23 |
-| 403, 404, 500 | 23 |
+**Source:** `Figma_Design/` contains 70 screen folders (`code.html` + `screen.png`). Docs follow these exact folders; a Figma screen is a UI reference, **not proof of backend capability**.
 
-## Implementation sequence
-1. Design tokens and shared shell/components (18).
-2. API client and routing/session guards (20–21).
-3. Public home/search and auth (11–12).
-4. Passenger booking, bookings/ticket/profile (13–15).
-5. Operator workflows (06–10).
-6. Admin workflows (01–05).
-7. Public information and optional status/support surfaces (16–17, 23).
-8. Responsive/accessibility/performance and tests (22, 24).
+## Figma folder map (all 70 folders)
+- **01 Admin shell:** `admin_dashboard_world_railway`, `railway_operations_admin_world_railway`
+- **02 Admin users/operators:** `admin_user_management_world_railway`, `admin_operator_management_world_railway`, `edit_user_train_pnr_dialog_shadcn_world_railway`
+- **03 Admin trains/routes:** `admin_train_route_management_world_railway`, `all_trains_world_railway`, `edit_posted_train_dialog_shadcn_world_railway`
+- **04 Admin booking/finance:** `admin_booking_management_world_railway`, `admin_finance_world_railway`, `admin_payments_summary_world_railway`, `refunds_claims_world_railway`
+- **05 Admin reports/settings:** `admin_reports_world_railway`, `admin_system_settings_world_railway`, `security_trust_world_railway`
+- **06 Operator shell:** `operator_dashboard_world_railway`
+- **07 Operator trains:** `operator_train_management_world_railway`
+- **08 Operator route/schedule:** `operator_schedule_management_world_railway`, `train_schedules_world_railway`, `edit_schedule_booking_dialog_shadcn_world_railway`
+- **09 Operator bookings/passengers:** `operator_booking_management_world_railway`, `operator_passenger_management_world_railway`
+- **10 Operator support/notices:** `operator_support_world_railway`, `service_notices_alerts_world_railway`, `warning_state_world_railway`
+- **11 Public home/search:** `home_page_world_railway`, `home_hero_dhaka_terminal`, `padma_bridge_hero_visual_world_railway`, `route_visual_chattogram_coast`, `route_visual_khulna_rail_bridge`, `route_visual_sylhet_tea_valley`, `welcome_splash_1s_entry_world_railway`, `search_trains_world_railway`, `travel_planner_world_railway`
+- **12 Auth:** `login_world_railway`, `login_visual_express_night_terminal`, `sign_up_world_railway`, `sign_up_visual_first_class_cabin`, `verify_email_sign_up_world_railway`, `verify_visual_smart_boarding_gates`, `forgot_password_world_railway`, `forgot_password_visual_signal_viaduct`, `reset_password_world_railway`, `reset_password_visual_high_speed_tunnel`, `logout_world_railway`, `logout_visual_night_platform`
+- **13 Booking/checkout:** `select_seats_world_railway`, `booking_passengers_world_railway`, `edit_passenger_dialog_shadcn_world_railway`, `payment_status_world_railway`
+- **14 Bookings/ticket:** `my_bookings_world_railway`, `view_ticket_world_railway`, `booking_confirmation_email_world_railway`, `journey_reminder_email_world_railway`
+- **15 Profile/passenger extras:** `user_profile_world_railway`, `passenger_dashboard_world_railway`, `passenger_payments_world_railway`, `saved_passengers_world_railway`, `passenger_support_world_railway`, `edit_profile_dialog_shadcn_world_railway`
+- **16 Public information:** `terms_of_service_world_railway`, `privacy_center_world_railway`, `railway_rules_penalties_world_railway`, `help_support_world_railway`, `global_footer_world_railway`
+- **17 Schedules/status:** `live_train_status_world_railway`
+- **23 Error/notification surfaces:** `403_unauthorized_world_railway`, `404_not_found_world_railway`, `500_system_error_world_railway`, `global_command_palette_k_notifications_modal_world_railway`
 
-## Explicit feature boundary
-A Stitch screen is a UI reference, not proof of backend capability. Live train status, real payment, automatic refund, email delivery, notifications, command palette, support tickets and advanced seat maps must be hidden, marked demo, or separately approved until their APIs/data sources exist.
+Cross-cutting: edit dialogs listed above are specified in 19; email previews in 14/23; `admin_payments...`/`refunds...` in 04; `all_trains...`/`train_schedules...` also inform public search/schedules. `Figma_Design` includes visual assets (hero/visual/welcome folders) grouped with their screens.
 
-## Current implementation status (mapped to this inventory)
-| Area | Doc | State |
+## Current implementation state
+| Area | Docs | State |
 |---|---|---|
-| Design tokens, shared shell/components, toast, theme, 404 | 18, 23, 22 | Foundation/partial: root layout/fonts/theme, shadcn primitives, Navbar/Footer, dashboard shell, toast, custom 404 |
-| Home public page | 11 | Implemented static/home UI (`/`) with hero/search form/popular sections; search results/routes not wired |
-| Auth (Login, Sign Up, Verify Email, Forgot/Reset, Logout) | 12 | Implemented (password dry-check + email OTP sign-in; signup OTP verify auto-session; no password storage; sessions via API `/api/v1/me`) |
-| Dashboard routing/RBAC/layouts | 21, 26, 27 | Implemented server guards + `/dashboard` role redirect + role layouts/shells; pages placeholders |
-| Passenger booking/seats/payment/tickets/profile/support | 13, 14, 15 | Not started (no APIs/pages; sidebar/navbar links to some missing routes) |
-| Operator dashboard and workflows | 06–10 | Shell/guard + placeholder page only at `/dashboard/operators`; no operator pages/APIs |
-| Admin dashboard and workflows | 01–05 | Shell/guard + placeholder page only at `/dashboard/admin`; no admin pages/APIs |
-| Public info (Terms/Privacy/Security/Rules/Help) & footer pages | 16 | Placeholder pages `/terms`, `/support`, `/securtiy` only |
-| Schedules/status/notices | 17 | Not started (Navbar `/schedules` link currently missing page) |
-| Notifications/email previews/command palette/support | 23, 27 | Not started (topbar icons static, no API/provider integration) |
-| Booking/ticket/reminder email templates | 14, 23 | Design references only |
-| Forms/validation/dialogs | 19 | Auth forms + sign-out confirm dialog done; booking/admin/operator forms pending |
-| API client/data fetching | 20 | `lib/api.ts`, `lib/auth-client.ts`, `lib/server-auth.ts` implemented; no dashboard data calls yet |
-| Testing/QA | 24 | Typecheck/build + mock-API guard smoke done; unit/E2E/accessibility/real-API tests pending |
-| Wishlist/saved search/travel planner/notifications/support backend features | 27 | Not started (backend collections/APIs pending) |
+| Design foundation, shell, toast, theme, 404 | 18, 22, 23 | Partial: root layout/fonts/theme, shadcn primitives, Navbar/Footer, dashboard shell, toast, custom 404 |
+| Home public page | 11 | Static UI only at `/`; search not wired; missing links `/schedules`, `/dashboard/passengers/bookings` |
+| Auth screens + sign-out | 12 | Implemented: password dry-check + email OTP sign-in; signup OTP verify auto-session; no browser credential storage |
+| Server session/guards/layouts | 20, 21 | Implemented: `/api/v1/me` helper, `/dashboard` role redirect, 3 role guards; pages placeholder |
+| Passenger booking/seats/payment/tickets/profile/support | 13–15 | Not started (no APIs/pages) |
+| Operator workflows | 06–10 | `/dashboard/operators` shell/guard placeholder only |
+| Admin workflows | 01–05 | `/dashboard/admin` shell/guard placeholder only |
+| Public info pages | 16 | Placeholder `/terms`, `/support`, `/securtiy` only |
+| Schedules/status/notices | 17 | Not started |
+| Notifications/email/command palette/support/planner extras | 23, 27 | Not started; topbar icons static |
+| Forms/validation/dialogs | 19 | Auth forms + sign-out dialog done; others pending |
+| API client/data fetching | 20 | Helpers live; no dashboard data calls |
+| Tests/QA | 24 | Typecheck/build + mock-role smoke done; unit/E2E/real-API/a11y pending |
 
-Cross-cutting decisions and rules consolidated from legacy docs are in Frontend 26 (architecture/security/UX/invariants/feature boundaries) and Frontend 27 (dashboard/wishlist/notifications/support specs).
+**Suggested order:** design foundation (18) → API/routing guards (20–21) → home/search + auth (11–12) → passenger booking/bookings/profile (13–15) → operator (06–10) → admin (01–05) → info/status/notifications (16–17, 23) → a11y/performance/tests (22, 24).
+
+**Feature boundary:** hide, label demo, or separately approve live train status, real payments, automatic refunds, email delivery, notifications, command palette, support tickets and advanced seat maps until their APIs/data sources exist.
