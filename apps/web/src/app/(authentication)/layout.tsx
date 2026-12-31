@@ -1,15 +1,14 @@
 // Authentication layout — sign-in / sign-up / verify / reset page gula
-// ekta shared wrapper-e rakhe (future-e global loader ya redirect guard thakle
+// ekta shared wrapper-e rakhe. Login kora user already thakle tar role
+// dashboard-e redirect — duplicate login page dekhay na.
 
-import { Authoraization, ServerUser } from "@/lib/Server-Side";
+import { redirect } from "next/navigation";
 
-// ekhanei lagbe). Ekhon shudhu children pass-through.
+import { getDashboardPath, getServerUser } from "@/lib/server-auth";
+
 const AuthLayout = async ({ children }: { children: React.ReactNode }) => {
-
-  const user = await ServerUser()
-  if(user){
-    await Authoraization(user?.id)
-  }
+  const user = await getServerUser();
+  if (user) redirect(getDashboardPath(user.role));
 
   return <>{children}</>;
 };

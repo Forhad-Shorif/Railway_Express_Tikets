@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import { authClient, API_BASE } from "@/lib/auth-client";
+import { isSafeInternalPath } from "@/lib/validators";
 import { showToast } from "@/lib/utils/toast";
 
 // Figma login page (`Figma-Design/login_world_railway/code.html`) theke
@@ -139,12 +140,13 @@ const SignInPage = () => {
         return;
       }
 
-      // Success → dashboard; callbackUrl guard step-1 er moton (XSS-safe).
+      // Success → /dashboard (role onujayi redirect hobe); callbackUrl
+      // shudhu safe internal path hole use hobe (open redirect block).
       const callbackUrl = searchParams.get("callbackUrl");
       const nextPath =
-        callbackUrl && callbackUrl.startsWith("/")
+        callbackUrl && isSafeInternalPath(callbackUrl)
           ? callbackUrl
-          : "/dashboard/passengers";
+          : "/dashboard";
       router.push(nextPath);
       router.refresh();
     } catch {

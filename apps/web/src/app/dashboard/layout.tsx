@@ -1,6 +1,7 @@
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { DashboardSidebar } from "../components/Dashboards-Side-Bar"
 import { DashboardTopbar } from "../components/Dashboard-Top-Bar"
+import { requireServerUser } from "@/lib/server-auth"
 
 
 // ------------------------------------------------------------------
@@ -9,7 +10,10 @@ import { DashboardTopbar } from "../components/Dashboard-Top-Bar"
 // বাম দিকে sidebar, ডান দিকে top bar + page content।
 // Content ekta single scroll area — page gulote আর আলাদা <main>/min-h-screen
 // lagbe na, tai chhoto screen e double padding/extra scroll hoy na.
-const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
+// Login chara dashboard render hobe na — server-side auth guard ekhanei.
+const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
+    await requireServerUser()
+
     return (
         <SidebarProvider>
             <DashboardSidebar />

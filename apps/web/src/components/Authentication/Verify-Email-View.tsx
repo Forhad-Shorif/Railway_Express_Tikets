@@ -69,29 +69,10 @@ const VerifyEmailView = () => {
       // Figma script: badge Pending → Verified, input + actions row hide.
       setVerified(true);
 
-      // Tumar flow: signup verification SESH → sora sori dashboard (sign-in
-      // page na). Signup-e stored short-lived credential diye auto-login;
-      // creds na thakle (notun tab-e link khola) fallback = normal sign-in.
-      try {
-        const raw = sessionStorage.getItem("rw_signup_auth");
-        sessionStorage.removeItem("rw_signup_auth");
-        const creds = raw ? (JSON.parse(raw) as { email?: string; password?: string }) : null;
-
-        if (creds?.email === email && creds.password) {
-          const { error: loginError } = await authClient.signIn.email({
-            email: creds.email,
-            password: creds.password,
-          });
-          if (!loginError) {
-            router.push("/dashboard/passengers");
-            router.refresh();
-            return;
-          }
-        }
-      } catch {
-        // Corrupt/absent store → niche fallback path.
-      }
-      router.push("/sign-in");
+      // API verify-email response-ei session cookie set kore
+      // (autoSignInAfterVerification), tai extra password/sign-in lage na.
+      router.push("/dashboard");
+      router.refresh();
     } catch {
       showToast.error("Something went wrong. Please try again.");
     } finally {

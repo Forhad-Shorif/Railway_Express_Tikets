@@ -1,6 +1,5 @@
 import { createAuthClient } from "better-auth/react"
 import { emailOTPClient, inferAdditionalFields } from "better-auth/client/plugins"
-import type { auth } from "@/lib/auth"
 import { API_BASE } from "@/lib/api"
 
 // Better Auth client — Express API (`/api/auth/*`) ke call kore.
@@ -17,8 +16,32 @@ export const authClient = createAuthClient({
     credentials: "include",
   },
   plugins: [
-    // Server er additionalFields (role/status/...) client type-e anbe.
-    inferAdditionalFields<typeof auth>(),
+    // Server (apps/api/src/config/auth.ts) er additionalFields schema —
+    // type-only, web-e alada DB/auth instance chara.
+    inferAdditionalFields({
+      user: {
+        phone: { type: "string", required: false, input: true },
+        role: {
+          type: "string",
+          defaultValue: "passengers",
+          required: true,
+          input: false,
+        },
+        coverImage: { type: "string", required: false, input: false },
+        status: {
+          type: "string",
+          defaultValue: "active",
+          required: false,
+          input: false,
+        },
+        payment: {
+          type: "boolean",
+          defaultValue: false,
+          required: false,
+          input: false,
+        },
+      },
+    }),
     // OTP endpoints: sendVerificationOtp / verifyEmail / resetPassword.
     emailOTPClient(),
   ],

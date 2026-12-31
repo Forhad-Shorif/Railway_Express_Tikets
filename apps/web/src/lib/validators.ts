@@ -25,3 +25,15 @@ export function isValidOtp(value: string): boolean {
 export function isPasswordMatch(password: string, confirmPassword: string): boolean {
   return password.length >= 8 && password === confirmPassword;
 }
+
+// Internal redirect path safe kina — `//evil.com` ba backslash open redirect block kore.
+export function isSafeInternalPath(value: string): boolean {
+  if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
+    return false;
+  }
+  try {
+    return new URL(value, "http://localhost").origin === "http://localhost";
+  } catch {
+    return false;
+  }
+}

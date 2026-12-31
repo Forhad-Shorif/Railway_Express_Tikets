@@ -83,14 +83,8 @@ export function SignUpForm() {
         return;
       }
 
-      // Success → verify-email page-e email nia jao. Shathe short-lived
-      // credential store: verify-er POR direct auto-login (dashboard) jate
-      // hoy — sessionStorage = tab bondho hole noiye jay, verify success-e
-      // nijei remove hoy, fallback (creds na thakle) normal sign-in e jay.
-      sessionStorage.setItem(
-        "rw_signup_auth",
-        JSON.stringify({ email, password }),
-      );
+      // Success → verify-email page. Password browser-e store kori na —
+      // verify hole API nijei session cookie set kore (autoSignInAfterVerification).
       router.push(`/verify-email?email=${encodeURIComponent(email)}`);
     } catch (err) {
       // Network/fatal error-o same toast-e dekhabe.
