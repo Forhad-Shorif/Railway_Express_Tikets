@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import { fromNodeHeaders } from "better-auth/node";
 
-import { auth } from "../config/auth.js";
-import { sendError } from "../utils/response.js";
+import { auth } from "../../config/auth.js";
+import { sendError } from "../../utils/response.js";
 
 /**
  * Session check middleware — Better Auth er signed cookie check kore.
@@ -23,6 +23,12 @@ export async function requireAuth(
 
     if (!session?.user) {
       sendError(res, "Authentication required", 401);
+      return;
+    }
+
+    // Suspended account — session thakleo protected route block.
+    if (session.user.status === "suspended") {
+      sendError(res, "Your account has been suspended", 403);
       return;
     }
 

@@ -1,8 +1,12 @@
 import { Router } from "express";
 
-import { requireAuth } from "../../middleware/require-auth.js";
+import { requireAuth } from "../../middleware/authentication/require-auth.js";
 import { sendOk } from "../../utils/response.js";
 
+// What: session identity endpoint — `/api/v1/me`.
+// Why: login kora user ke web-side profile/role janate hoy, ar session thik
+//      ache kina protected route diye prove korte hoy.
+// How: routes/index.ts e `/me` e mount; requireAuth session user req.user e boshay.
 export const meRouter = Router();
 
 /**

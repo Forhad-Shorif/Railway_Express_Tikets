@@ -1,5 +1,7 @@
 import nodemailer from "nodemailer";
 
+import { env } from "./env.js";
+
 // What: OTP email pathaNar jonne SMTP transporter (docs spec: Nodemailer + SMTP).
 // Why: Better Auth nijei OTP toiri kore, pathabe amader kaj — ei module-tai
 //      sei "email service" layer. SMTP env (.env) set na hole transporter null
@@ -23,22 +25,20 @@ const SUBJECT: Record<OtpType, string> = {
   "sign-in": "Your sign-in code — Railway E-Ticketing",
 };
 
-// Env theke SMTP settings nilo; incomplete hole transporter = null (console mode).
-const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
-const SMTP_FROM =
-  process.env.SMTP_FROM ||
-  (process.env.SMTP_USER ? `Railway E-Ticketing <${process.env.SMTP_USER}>` : "");
+// env.smtp (config/env.ts) theke settings — incomplete hole transporter = null.
+const { host: SMTP_HOST, port: SMTP_PORT, user: SMTP_USER, pass: SMTP_PASS } = env.smtp;
+const SMTP_FROM = env.smtp.from || (SMTP_USER ? `Railway E-Ticketing <${SMTP_USER}>` : "");
 
 const transporter =
-  process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
+  SMTP_HOST && SMTP_USER && SMTP_PASS
     ? nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
+        host: SMTP_HOST,
         port: SMTP_PORT,
         // Port 465 = implicit TLS (SMTPS), baki (587) = STARTTLS.
         secure: SMTP_PORT === 465,
         auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
+          user: SMTP_USER,
+          pass: SMTP_PASS,
         },
       })
     : null;
@@ -47,33 +47,38 @@ const transporter =
 // .env SMTP fill + API restart hoyeche kina (env change por restart lagay).
 console.log(
   transporter
-    ? `[auth] email: SMTP configured → ${process.env.SMTP_HOST}:${SMTP_PORT}`
-    : "[auth] email: SMTP NOT configured → OTP will print to console (fill src/.env + restart API)",
+    ? `[auth] email: SMTP configured → ${SMTP_HOST}:${SMTP_PORT}`
+    : env.isProduction
+      ? "[auth] email: SMTP NOT configured — production-e OTP pathano fail hobe"
+      : "[auth] email: SMTP NOT configured — dev-e OTP console-e print hobe",
 );
 
-// What: OTP toiri kore email-e pathay. Failure-e throw NA kore console fallback.
-// Why: email provider down/typo holeo user signup/reset atke na — Better Auth
-//      request error dite pare, sei jonno sob try/catch.
-// How: transporter na thakle (SMTP env unfilled) shudhu console-e print;
-//      thakle sendMail, catch hole error log + OTP abar console-e print.
+// What: OTP toiri kore email-e pathay; production-e fail hole throw kore.
+// Why: production-e OTP console/log-e gele credential leak hoy, tai SMTP
+//      missing/fail hole silently success na dekhiye error deya safer.
+// How: dev-e transporter na thakle/ fail korle console-e OTP print (testing);
+//      production-e transporter chara throw, sendMail fail korleo throw.
 export async function sendOTPEmail(
   email: string,
   otp: string,
   type: OtpType,
 ): Promise<void> {
-  console.log(`[auth] sendOTPEmail entry (${type}) → ${email}`);
   const subject = SUBJECT[type] ?? SUBJECT["email-verification"];
   const text = [
     "Hello,",
     "",
     `Your verification code is: ${otp}`,
     "",
-    "This code expires in 10 minutes. If you did not request this, ignore this email.",
+    "This code expires in 5 minutes. If you did not request this, ignore this email.",
     "",
     "— Railway E-Ticketing",
   ].join("\n");
 
   if (!transporter) {
+    // Production-e SMTP chara auth flow cholbe na — fail fast, OTP log na.
+    if (env.isProduction) {
+      throw new Error("[auth] SMTP is not configured");
+    }
     // Dev fallback — SMTP env set hole ei branch cholbe na.
     console.log(`[auth] OTP (${type}) → ${email} : ${otp}`);
     return;
@@ -81,7 +86,7 @@ export async function sendOTPEmail(
 
   try {
     await transporter.sendMail({
-      from: SMTP_FROM || process.env.SMTP_USER,
+      from: SMTP_FROM || SMTP_USER,
       to: email,
       subject,
       text,
@@ -90,16 +95,20 @@ export async function sendOTPEmail(
           <h2 style="margin:0 0 8px;color:#0f172a">Railway E-Ticketing</h2>
           <p style="color:#475569;margin:0 0 16px">${subject}</p>
           <p style="font-size:32px;font-weight:700;letter-spacing:6px;color:#0891b2;margin:16px 0">${otp}</p>
-          <p style="color:#64748b;font-size:13px">This code expires in 10 minutes. If you did not request this, ignore this email.</p>
+          <p style="color:#64748b;font-size:13px">This code expires in 5 minutes. If you did not request this, ignore this email.</p>
         </div>`,
     });
-    console.log(`[auth] OTP emailed (${type}) → ${email}`);
+    console.log(`[auth] OTP emailed (${type})`);
   } catch (err) {
-    // Email fail holeo auth flow chalte hobe — OTP console-e fallback.
+    // Error log-e PII/OTP nei; production-e throw jate client fail dekhay.
     console.error(
-      `[auth] OTP email FAILED (${type}) → ${email}:`,
-      err instanceof Error ? err.message : err,
+      `[auth] OTP email failed (${type}):`,
+      err instanceof Error ? err.message : "unknown error",
     );
+    if (env.isProduction) {
+      throw new Error(`[auth] Could not send ${type} OTP email`);
+    }
+    // Dev fallback — SMTP fail korleo local testing cholbe.
     console.log(`[auth] OTP (${type}) → ${email} : ${otp}`);
   }
 }

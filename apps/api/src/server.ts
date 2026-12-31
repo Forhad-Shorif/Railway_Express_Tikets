@@ -1,14 +1,10 @@
 import { createApp } from "./app.js";
 import { connectToMongoDB } from "./config/db.js";
+import { env } from "./config/env.js";
 
-// Server entry — PORT env theke port nibe, na thakle 8000 default.
-// Why separate: app.ts test-able, server.ts shudhu listen kore.
-const port = Number(process.env.PORT) || 8000;
-
-// Startup-e DB connect check — route call er agei connection status bujhte parbo.
-// connectToMongoDB nijei try/catch kore, tai eta call safe.
+// Server entry — env theke port/DB nai, app.ts shudhu listen kore.
 void connectToMongoDB();
 
-createApp().listen(port, () => {
-  console.log(`[api] listening on http://localhost:${port}`);
+createApp().listen(env.port, () => {
+  console.log(`[api] listening on http://localhost:${env.port}`);
 });
