@@ -14,4 +14,4 @@
 - Figma dialog pattern: clear title/description, logical tab order, focus trap, Escape handling, footer actions, destructive confirmation; avoid nested dialogs.
 - Disable duplicate submits, preserve input on recoverable failure, no optimistic success for booking/payment/admin actions, use idempotency keys where supported.
 
-**Pending:** Zod schemas on client, generic `EditDialog`/`ConfirmDialog`, profile/train/route/schedule/booking/support/settings forms, idempotency-key handling. Backend validation is manual for now (Backend 07).
+**Pending:** Zod schemas on client, generic `EditDialog`/`ConfirmDialog`, profile/train/route/schedule/booking/support/settings forms, idempotency-key handling. Backend Zod validation currently covers admin master data; other modules remain manual/pending (Backend 07).

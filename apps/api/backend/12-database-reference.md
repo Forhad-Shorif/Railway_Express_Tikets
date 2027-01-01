@@ -5,7 +5,7 @@
 ## 1. Current state
 - Native `mongodb` driver (`config/db.ts`): shared `MongoClient`, `db = client.db(env.mongoDbName)` (code fallback `Railway_Express`). Better Auth `mongodbAdapter(db, { transaction: false })` owns `user`, `session`, `account`, `verification` + indexes.
 - Live `user` extensions: `phone` (optional), `role` (`"passengers"`, input disabled), `coverImage`, `status` (`"active"`), `payment` (boolean, default `false`).
-- **Phase 1 MVP Mongoose models exist** in `src/models/` (districts, stations, trains, routes, schedules, seatInventories, bookings, tickets, auditLogs) via `config/mongoose.ts`. Below also lists extended/V2 target collections not modeled yet. Never duplicate/bypass Better Auth storage. App refs use Better Auth's user ID type; timestamps UTC.
+- **Phase 1 MVP Mongoose models exist** in `src/models/` (districts, stations, trains, routes, schedules, seatInventories, bookings, tickets, auditLogs) via `config/mongoose.ts`. ADMIN master-data CRUD for districts/stations/trains is live and appends `auditLogs`. Below also lists extended/V2 target collections not modeled yet. Never duplicate/bypass Better Auth storage. App refs use Better Auth's user ID type; timestamps UTC.
 
 ## 2. Target collections
 ### Account & profile

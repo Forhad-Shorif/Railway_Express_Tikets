@@ -10,7 +10,7 @@
 - Helmet uses `crossOriginResourcePolicy: "cross-origin"` for the separate web origin.
 - Success envelope `{ success: true, data }`; error `{ success: false, error: { message } }`.
 - Malformed JSON → `400`, body > 100kb → `413`, unknown errors → generic `500` (server log only).
-- Planned request flow adds request ID, Zod validation, service layer, transactions and audit events for staff mutations.
+- Current admin master-data flow adds Zod validation (`utils/validation.ts`), service layer and audit writes for districts/stations/trains. Planned flow adds request IDs, transactions and remaining module validation/audit.
 
 ## Request flow (target modules)
 Route → controller (HTTP mapping) → service (business rules/state/transactions) → model/repository (Mongoose) → MongoDB. REST routes stay thin; services own invariants; staff mutations append `auditLogs`.
@@ -60,17 +60,21 @@ apps/api/
     modules/authentication/
       auth.route.ts   # POST /api/v1/auth/verify-password
       me.route.ts     # GET /api/v1/me
-    routes/index.ts   # mounts /auth, /me under /api/v1
+    modules/master-data/
+      master-data.route.ts    # ADMIN districts/stations/trains routes
+      master-data.schema.ts   # strict Zod schemas
+      master-data.service.ts  # CRUD + audit log writes
+    routes/index.ts   # mounts /auth, /me, /admin under /api/v1
     types/express.d.ts
-    utils/{constants,http-error,response}.ts
+    utils/{constants,http-error,response,validation}.ts
   backend/            # these docs
 ```
-Planned but not created: domain modules (`users`, `districts`, `stations`, `trains`, `routes`, `schedules`, `inventory`, `bookings`, `tickets`, `admin`, `operator`, `audit`), `validate-request.ts`, `request-id.ts`, `tests/`. Schema models live in `src/models/` for now; future modules import them from there.
+Planned but not created: domain modules (`users`, `routes`, `schedules`, `inventory`, `bookings`, `tickets`, remaining `admin`, `operator`, `audit`), schemas for other modules, `request-id.ts`, `tests/`. Schema models live in `src/models/` for now; domain modules import them from there.
 
 ## Actual packages & scripts
-- Runtime: `express ^5.3.0`, `better-auth ^1.7.30`, `@better-auth/mongo-adapter ^1.7.30`, `mongodb ^7.10.0`, `mongoose ^9.14.2`, `nodemailer ^10.6.6`, `helmet ^9.0.0`, `cors ^2.8.6`.
+- Runtime: `express ^5.3.0`, `better-auth ^1.7.30`, `@better-auth/mongo-adapter ^1.7.30`, `mongodb ^7.10.0`, `mongoose ^9.14.2`, `nodemailer ^10.6.6`, `helmet ^9.0.0`, `cors ^2.8.6`, `zod ^4.6.7`.
 - Dev: `typescript ^7.0.2`, `tsx ^4.23.15`, `@types/{express,cors,nodemailer,node}`.
-- Not installed yet: `zod`, `express-rate-limit`, `vitest`/`supertest`.
+- Not installed yet: `express-rate-limit`, `vitest`/`supertest`.
 - Scripts: `dev` (tsx watch + env file), `build` (tsc), `start` (node dist/server.js), `typecheck` (tsc --noEmit).
 
 ## Actual env keys

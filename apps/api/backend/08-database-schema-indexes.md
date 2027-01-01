@@ -1,6 +1,6 @@
 # Backend 08 — Database Schema & Index Plan
 
-**Status:** Phase 1 MVP Mongoose schema implemented (`src/models/*.model.ts`, `src/config/mongoose.ts`). Routes/services/Zod and extended/V2 collections are pending. Better Auth still uses the native `mongodb` driver (`config/db.ts`).
+**Status:** Phase 1 MVP Mongoose schema implemented (`src/models/*.model.ts`, `src/config/mongoose.ts`). ADMIN master-data routes/services + Zod schemas are live for districts/stations/trains (audit writes included); other routes/services and extended/V2 collections are pending. Better Auth still uses the native `mongodb` driver (`config/db.ts`).
 
 ## Current database layer
 - Native `MongoClient` + `db = client.db(env.mongoDbName)`; code fallback DB name `Railway_Express` (override via `MONGODB_DB_NAME`).

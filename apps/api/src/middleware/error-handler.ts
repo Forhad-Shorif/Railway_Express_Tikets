@@ -30,6 +30,16 @@ function getClientErrorStatus(err: unknown): 400 | 413 | null {
   return null;
 }
 
+// Mongo unique index duplicate (code 11000) — safe 409, raw key/value leak na.
+function isDuplicateKeyError(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  const candidate = err as {
+    code?: unknown;
+    errorResponse?: { code?: unknown };
+  };
+  return candidate.code === 11000 || candidate.errorResponse?.code === 11000;
+}
+
 export function errorHandler(
   err: unknown,
   _req: Request,
@@ -42,6 +52,12 @@ export function errorHandler(
       console.error("[api] error:", err.message);
     }
     sendError(res, err.message, err.status);
+    return;
+  }
+
+  // Duplicate unique value — client conflict, detail server log-e na.
+  if (isDuplicateKeyError(err)) {
+    sendError(res, "A record with this value already exists", 409);
     return;
   }
 

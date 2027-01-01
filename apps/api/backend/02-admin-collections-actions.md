@@ -1,6 +1,6 @@
 # Backend 02 — Admin Collections, Queries & Actions
 
-**Status:** Not implemented. Phase 1 Mongoose models exist (`src/models/`), but no admin routes/services or seeded application data/APIs exist yet; Better Auth adapter records are live.
+**Status:** Partial. ADMIN-only districts/stations/trains read/create/update is live via `/api/v1/admin`; mutations append `auditLogs`. Other admin actions and seeded application data are pending; Better Auth adapter records are live.
 
 ## Collection ownership
 | Collection | Admin read | Admin write | Key fields |

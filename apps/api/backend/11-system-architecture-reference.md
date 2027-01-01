@@ -23,7 +23,7 @@ flowchart LR
 | Runtime | Express 5 `^5.3.0`, TS `^7.0.2`, `tsx` | Same |
 | Auth | Better Auth `^1.7.30` + `@better-auth/mongo-adapter` | Same |
 | Database | Native `mongodb ^7.10.0` (Better Auth) + Mongoose `^9.14.2` (MVP app models) | Mongoose for app models; never mix both in one domain |
-| Validation | Manual checks (`env.ts`, `auth.route.ts`) | Zod schemas + validation middleware |
+| Validation | Zod `^4.6.7` for admin master data; manual checks (`env.ts`, `auth.route.ts`) | Zod schemas + shared helper for all inputs |
 | Security | Helmet `^9`, CORS `^2.8.6`, in-memory rate limiter | Shared limiter store, request IDs |
 | Email | Nodemailer `^10.6.6` SMTP | Same |
 | Tests | Not set up | Vitest + Supertest + replica-set integration |
@@ -32,7 +32,7 @@ flowchart LR
 - Flow: `x-powered-by` off → Helmet (`crossOriginResourcePolicy: "cross-origin"`) → exact CORS with credentials → Better Auth raw `/api/auth/*` → `express.json({ limit: "100kb" })` → `GET /health` → `/api/v1` router → JSON 404 → error handler.
 - Env read by API: `MONGODB_CONNECTION_STRING` (required), `MONGODB_DB_NAME` (code fallback `Railway_Express`), `PORT` (default 8000), `BETTER_AUTH_SECRET` (required, ≥32 chars), `BETTER_AUTH_URL` + `NEXT_PUBLIC_APP_BASE_URL` (exact `http(s)` origins, no path/query/hash/wildcard), `SMTP_HOST/PORT/USER/PASS/FROM` (optional, 587). `NEXT_PUBLIC_API_BASE_URL` is web-only. Never read/commit real `.env`.
 - CORS and Better Auth `trustedOrigins` share exact `env.webOrigin`.
-- Live routes: `GET /health`, `/api/auth/*`, `POST /api/v1/auth/verify-password`, `GET /api/v1/me`.
+- Live routes: `GET /health`, `/api/auth/*`, `POST /api/v1/auth/verify-password`, `GET /api/v1/me`, ADMIN `GET/POST/PATCH /api/v1/admin/{districts,stations,trains}` (+ `/:id` detail/PATCH).
 - Envelopes: success `{ success: true, data }`; error `{ success: false, error: { message } }` (`code`/`details`/`meta` planned).
 - Codes: `400` validation/malformed JSON, `401` unauthenticated, `403` forbidden/suspended, `404` missing, `409` conflict, `413` too large, `429` rate limited (`Retry-After`), `500` unexpected. Never leak stack traces/DB errors.
 - Never log secrets, tokens, OTPs or full identity data. Dev OTP console fallback only when `NODE_ENV !== "production"`; production SMTP failure throws without OTP/PII logs.

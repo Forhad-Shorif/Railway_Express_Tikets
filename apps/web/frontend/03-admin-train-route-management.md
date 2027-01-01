@@ -1,6 +1,6 @@
 # Frontend 03 — Admin Train, Station & Route Management
 
-**Status:** Not implemented. No admin master-data pages or APIs exist; admin shell placeholder only.
+**Status:** Partial backend. ADMIN master-data APIs for districts/stations/trains are live (Backend 01/02); no admin master-data pages yet, admin shell placeholder only.
 
 **Figma:** `admin_train_route_management_world_railway`, `all_trains_world_railway`, `edit_posted_train_dialog_shadcn_world_railway`.
 

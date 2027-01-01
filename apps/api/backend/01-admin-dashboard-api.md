@@ -1,6 +1,6 @@
 # Backend 01 — Admin Dashboard API
 
-**Status:** Not implemented (target spec). Only `/health`, `/api/auth/*`, `POST /api/v1/auth/verify-password` and `GET /api/v1/me` are live.
+**Status:** Partial. ADMIN-only master data for districts, stations and trains is live under `/api/v1/admin` (list/detail/create/update); other admin sections are planned.
 
 ## Access
 ADMIN only (`ROLES.ADMIN = "admin"`). Every endpoint needs a Better Auth session check plus server-side role authorization.
@@ -17,8 +17,8 @@ ADMIN only (`ROLES.ADMIN = "admin"`). Every endpoint needs a Better Auth session
 | Users | `GET /api/v1/admin/users` |
 | Change role | `PATCH /api/v1/admin/users/:id/role` |
 | Operators | `GET/POST/PATCH /api/v1/admin/operators` |
-| Stations / districts | `/api/v1/admin/stations`, `/districts` |
-| Trains / routes / schedules | `/api/v1/admin/*` |
+| Stations / districts | `GET/POST /api/v1/admin/districts`, `/stations`; `GET/PATCH /:id` — live |
+| Trains / routes / schedules | `GET/POST/PATCH /api/v1/admin/trains` live; routes/schedules pending |
 | Bookings / audit | `GET /api/v1/admin/bookings`, `/audit-logs` |
 | Settings | `GET/PATCH /api/v1/admin/settings` |
 
