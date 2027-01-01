@@ -60,7 +60,7 @@ export default function PopularRoutes() {
   return (
     <section
       aria-labelledby="corridors-heading"
-      className="border-t border-dark-outline-variant bg-dark-background py-8 sm:py-10"
+      className="border-t border-dark-outline-variant bg-gradient-to-b from-dark-surface-container-low/50 via-dark-background to-dark-background py-8 sm:py-10"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -88,15 +88,23 @@ export default function PopularRoutes() {
           {CORRIDORS.map((corridor) => (
             <article
               key={corridor.id}
-              className="flex h-full flex-col overflow-hidden rounded-lg border border-dark-outline-variant bg-dark-surface/80 backdrop-blur-md transition-colors duration-state-change hover:border-dark-primary/50"
+              className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-dark-outline-variant/90 bg-gradient-to-b from-dark-surface to-dark-surface-container-low shadow-[var(--surface-card-shadow)] backdrop-blur-md transition-all duration-surface-enter hover:-translate-y-0.5 hover:border-dark-primary/60 hover:shadow-[var(--surface-card-shadow-hover)]"
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 top-0 z-10 h-px bg-gradient-to-r from-transparent via-dark-primary/55 to-transparent"
+              />
               <div className="relative aspect-video overflow-hidden bg-dark-surface-container-high">
                 <Image
                   src={corridor.image}
                   alt={corridor.alt}
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-background/40 via-transparent to-transparent"
                 />
                 <span className="absolute top-2 left-2 rounded-full border border-dark-outline-variant bg-dark-background/80 px-2 py-0.5 font-mono text-[10px] text-dark-primary tabular-nums backdrop-blur-md sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:py-1 sm:text-mono-sm">
                   {corridor.train}
@@ -125,7 +133,7 @@ export default function PopularRoutes() {
 
                   <Link
                     href="/#train-search"
-                    className="w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-low px-2.5 py-1.5 text-center font-label text-label-md text-dark-on-surface transition-colors duration-state-change hover:border-dark-primary hover:text-dark-primary sm:w-auto"
+                    className="w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-low px-2.5 py-1.5 text-center font-label text-label-md text-dark-on-surface transition-colors duration-state-change hover:border-dark-primary/70 hover:bg-dark-primary-container/40 hover:text-dark-primary sm:w-auto"
                   >
                     Select seats
                   </Link>
