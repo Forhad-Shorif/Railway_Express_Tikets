@@ -6,14 +6,9 @@ import { Moon02Icon, Sun01Icon } from "@hugeicons/core-free-icons";
 
 import { Button } from "@/components/ui/button";
 
-// Chhoto theme toggle: html tag e "dark" class add/remove kore, ar choice
-// localStorage e rakhe. React state na rekhe CSS (dark:hidden) diye icon
-// change korchi, tai hydration mismatch hoy na.
-//
-// NOTE: page reload er por theme apply hoy src/app/layout.tsx er inline
-// script diye, tai dashboard/auth page (navbar chara) o thik theme pay.
+// Applies the saved theme on mount and toggles the `dark` class on <html>.
+// Icon visibility is CSS-driven to avoid hydration mismatches.
 const ThemeToggle = () => {
-  // Prothom load e user-er age selected theme apply kori (safety).
   useEffect(() => {
     if (localStorage.getItem("theme") === "dark") {
       document.documentElement.classList.add("dark");
@@ -33,20 +28,10 @@ const ThemeToggle = () => {
       size="icon"
       onClick={toggleTheme}
       aria-label="Toggle theme"
-      className="rounded-full border-teal-100 bg-white text-teal-600 shadow-sm hover:bg-teal-50 dark:border-white/10 dark:bg-white/5 dark:text-teal-300 dark:hover:bg-white/10"
+      className="h-9 w-9 rounded-lg border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface shadow-none transition-colors duration-state-change hover:border-dark-primary/60 hover:bg-dark-surface-container-high hover:text-dark-primary sm:h-10 sm:w-10"
     >
-      <HugeiconsIcon
-        icon={Sun01Icon}
-        size={18}
-        strokeWidth={1.8}
-        className="dark:hidden"
-      />
-      <HugeiconsIcon
-        icon={Moon02Icon}
-        size={18}
-        strokeWidth={1.8}
-        className="hidden dark:block"
-      />
+      <HugeiconsIcon icon={Sun01Icon} size={18} strokeWidth={1.8} className="dark:hidden" />
+      <HugeiconsIcon icon={Moon02Icon} size={18} strokeWidth={1.8} className="hidden dark:block" />
     </Button>
   );
 };
