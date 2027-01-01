@@ -11,7 +11,6 @@ interface HeritageImage {
   isMain?: boolean;
 }
 
-// Real heritage photos (public/) — age broken /images/heritage/*.jpg path er bodole.
 const HERITAGE_IMAGES: HeritageImage[] = [
   {
     id: "hardinge-bridge",
@@ -34,29 +33,24 @@ const HERITAGE_IMAGES: HeritageImage[] = [
   },
 ];
 
-// What: Rail heritage collage — 1 large bridge photo + 2 smaller scenic photos.
-// Why: Figma hero image style follow kore, kintu asol chhobi diye section ta
-//      visual banano (age 3 ta broken image path chilo).
-// How: Server component; 12-col grid e collage left (7) + text/CTA right (5).
-//      Mobile e text age, collage niche.
+// Rail heritage collage: stacked on mobile, 7/5 split from tablet up.
 export default function HeritageSection() {
   return (
     <section
       id="rail-heritage"
       aria-labelledby="rail-heritage-heading"
-      className="w-full bg-slate-100/80 px-4 py-12 transition-colors duration-300 sm:px-6 sm:py-16 lg:px-8 dark:bg-slate-950"
+      className="border-t border-dark-outline-variant bg-dark-surface-container-low/40 py-8 sm:py-10"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 md:grid-cols-12 lg:gap-10">
-        {/* Image collage — mobile e text er niche */}
-        <div className="order-2 grid min-w-0 grid-cols-2 gap-3.5 sm:gap-4 md:order-1 md:col-span-7">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 sm:px-6 md:grid-cols-12 lg:gap-8">
+        <div className="order-2 grid min-w-0 grid-cols-2 gap-2.5 sm:gap-3 md:order-1 md:col-span-7">
           {HERITAGE_IMAGES.map((img) => (
             <figure
               key={img.id}
-              className={`group relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-900 shadow-xs transition-all duration-300
-              hover:border-emerald-600/45 hover:shadow-lg
-              dark:border-emerald-500/25 dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)]
-              dark:hover:border-emerald-400/80 dark:hover:shadow-[0_14px_36px_rgba(0,0,0,0.7),0_0_24px_rgba(16,185,129,0.25)]
-              ${img.isMain ? "col-span-2 h-52 sm:h-72 lg:h-80" : "col-span-1 h-32 sm:h-44 lg:h-48"}`}
+              className={`group relative overflow-hidden rounded-lg border border-dark-outline-variant bg-dark-surface-container-high transition-colors duration-state-change hover:border-dark-primary/50 ${
+                img.isMain
+                  ? "col-span-2 h-44 sm:h-56 lg:h-64"
+                  : "col-span-1 h-24 sm:h-32 lg:h-36"
+              }`}
             >
               <Image
                 src={img.src}
@@ -69,58 +63,50 @@ export default function HeritageSection() {
                 }
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
-
-              {/* Text legibility er jonno niche dark gradient */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-background/85 via-dark-background/20 to-transparent"
               />
-
-              <figcaption className="absolute inset-x-0 bottom-0 z-10 px-3 py-2 text-[11px] font-medium text-white sm:text-xs">
+              <figcaption className="absolute inset-x-0 bottom-0 z-10 px-2.5 py-2 font-body text-body-sm text-white sm:px-3">
                 {img.tag}
               </figcaption>
             </figure>
           ))}
         </div>
 
-        {/* Text + CTAs */}
         <div className="order-1 min-w-0 md:order-2 md:col-span-5">
-          <p className="text-xs font-bold tracking-[0.14em] text-emerald-700 uppercase sm:text-sm dark:text-emerald-400">
-            BANGLADESH RAIL HERITAGE
+          <p className="font-mono text-mono-sm tracking-wider text-emerald uppercase">
+            Bangladesh Rail Heritage
           </p>
 
           <h2
             id="rail-heritage-heading"
-            className="mt-2.5 font-serif text-3xl leading-[1.15] font-bold tracking-tight break-words text-slate-900 sm:text-4xl lg:text-[42px] dark:text-white"
+            className="mt-2 font-headline text-headline-md text-dark-on-surface sm:text-headline-lg"
           >
-            Across Iconic River Bridges and Emerald Plains.
+            Across iconic river bridges and emerald plains.
           </h2>
 
-          <p className="mt-4 text-sm leading-relaxed break-words text-slate-600 sm:text-base dark:text-slate-300/90">
-            From the historic steel spans of Hardinge Bridge to the coastal
-            tracks reaching Cox&apos;s Bazar, rail travel connects every region
-            of Bangladesh with comfort and scenic rhythm.
+          <p className="mt-3 font-body text-body-sm leading-relaxed text-dark-on-surface-variant sm:text-body-md">
+            From the historic steel spans of Hardinge Bridge to the coastal tracks
+            reaching Cox&apos;s Bazar, rail travel connects every region of Bangladesh
+            with comfort and scenic rhythm.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-2.5">
             <Link
               href="/trains"
-              className="group inline-flex items-center gap-2 rounded-xl bg-[#071938] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300
-              hover:-translate-y-0.5 hover:bg-[#0d2754] hover:shadow-md
-              dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 dark:hover:shadow-[0_0_24px_rgba(16,185,129,0.5)]"
+              className="inline-flex h-10 items-center gap-2 rounded-md bg-dark-primary px-4 font-label text-label-lg text-dark-on-primary shadow-sm transition-opacity duration-state-change hover:opacity-90 dark:shadow-[0_0_18px_rgba(34,211,238,0.28)]"
             >
-              <span>Plan Your Journey</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              Plan your journey
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
 
             <Link
               href="/routes"
-              className="group inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-all duration-300
-              hover:-translate-y-0.5 hover:border-emerald-600/50 hover:text-emerald-700
-              dark:border-emerald-500/35 dark:bg-slate-900 dark:text-emerald-300 dark:hover:border-emerald-400 dark:hover:shadow-[0_0_18px_rgba(16,185,129,0.3)]"
+              className="inline-flex h-10 items-center gap-2 rounded-md border border-dark-outline-variant bg-dark-surface-container-low px-4 font-label text-label-lg text-dark-on-surface transition-colors duration-state-change hover:border-dark-primary/60 hover:text-dark-primary"
             >
-              <Compass className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
-              <span>Explore Destinations</span>
+              <Compass className="h-4 w-4 text-dark-primary" aria-hidden="true" />
+              Explore destinations
             </Link>
           </div>
         </div>

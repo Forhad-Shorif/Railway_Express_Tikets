@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-// Figma home page er "Popular intercity corridors" — 4 ta route card.
-// Time/fare demo data; pore schedules API theke asbe.
+// Demo corridor data — replace with schedules API when available.
 const CORRIDORS = [
   {
     id: "dhaka-chattogram",
@@ -56,24 +55,19 @@ const CORRIDORS = [
   },
 ] as const;
 
-// What: Popular intercity corridor cards (image + train + time + fare).
-// Why: Figma home er moto visual route discovery — user ek nojore timing ar
-//      starting fare dekhe seat select e jete pare.
-// How: Server component; mobile e 2 column (2 row), lg e 4 column. Card e
-//      image (aspect-video) + info + footer e departure → arrival ar fare.
+// Popular corridor cards: 2-up on mobile/tablet, 4-up on desktop within the shared max width.
 export default function PopularRoutes() {
   return (
     <section
       aria-labelledby="corridors-heading"
-      className="border-t border-dark-outline-variant py-9 sm:py-11 lg:py-12"
+      className="border-t border-dark-outline-variant bg-dark-background py-8 sm:py-10"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:gap-5 sm:px-6">
-        {/* Section header */}
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-4">
-          <div className="flex flex-col gap-1 sm:gap-1.5">
+      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="flex flex-col gap-1.5">
             <h2
               id="corridors-heading"
-              className="font-headline text-headline-lg text-dark-on-surface"
+              className="font-headline text-headline-md text-dark-on-surface sm:text-headline-lg"
             >
               Popular intercity corridors
             </h2>
@@ -82,22 +76,21 @@ export default function PopularRoutes() {
             </p>
           </div>
           <Link
-            href="/#train-search"
-            className="inline-flex w-fit shrink-0 items-center gap-1.5 font-label text-label-md text-dark-primary transition-opacity duration-state-change hover:opacity-80 sm:text-label-lg"
+            href="/routes"
+            className="inline-flex h-9 w-fit shrink-0 items-center gap-1.5 rounded-md border border-dark-outline-variant bg-dark-surface-container-low px-3 font-label text-label-md text-dark-primary transition-colors duration-state-change hover:border-dark-primary/60"
           >
             View all routes
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
 
-        {/* Corridor cards — mobile 2x2, desktop 4 in a row */}
-        <div className="grid grid-cols-2 items-stretch gap-3 sm:gap-5 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {CORRIDORS.map((corridor) => (
             <article
               key={corridor.id}
-              className="flex h-full flex-col overflow-hidden rounded-lg border border-dark-outline-variant bg-dark-surface/80 backdrop-blur-md"
+              className="flex h-full flex-col overflow-hidden rounded-lg border border-dark-outline-variant bg-dark-surface/80 backdrop-blur-md transition-colors duration-state-change hover:border-dark-primary/50"
             >
-              <div className="relative aspect-video overflow-hidden">
+              <div className="relative aspect-video overflow-hidden bg-dark-surface-container-high">
                 <Image
                   src={corridor.image}
                   alt={corridor.alt}
@@ -105,34 +98,34 @@ export default function PopularRoutes() {
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover"
                 />
-                <span className="absolute top-2 left-2 rounded-full border border-dark-outline-variant bg-dark-background/80 px-2 py-0.5 font-mono text-[10px] text-dark-primary tabular-nums backdrop-blur-md sm:top-3 sm:left-3 sm:px-2.5 sm:py-1 sm:text-mono-sm">
+                <span className="absolute top-2 left-2 rounded-full border border-dark-outline-variant bg-dark-background/80 px-2 py-0.5 font-mono text-[10px] text-dark-primary tabular-nums backdrop-blur-md sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:py-1 sm:text-mono-sm">
                   {corridor.train}
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between gap-3 p-3 sm:gap-4 sm:p-5">
-                <div className="flex flex-col gap-1 sm:gap-1.5">
-                  <h3 className="font-title text-sm leading-snug break-words text-dark-on-surface sm:text-title-lg">
+              <div className="flex flex-1 flex-col justify-between gap-3 p-3 sm:p-4">
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-title text-title-md leading-snug text-dark-on-surface">
                     {corridor.from} → {corridor.to}
                   </h3>
-                  <p className="font-body text-[11px] leading-snug text-dark-on-surface-variant sm:text-body-sm">
+                  <p className="font-body text-body-sm leading-snug text-dark-on-surface-variant">
                     {corridor.service}
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-2 border-t border-dark-outline-variant pt-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-3">
+                <div className="flex flex-col gap-2 border-t border-dark-outline-variant pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                   <div>
-                    <p className="font-mono text-[11px] text-dark-on-surface tabular-nums sm:text-mono-md">
+                    <p className="font-mono text-mono-sm text-dark-on-surface tabular-nums sm:text-mono-md">
                       {corridor.departure} → {corridor.arrival}
                     </p>
-                    <p className="font-mono text-[10px] text-emerald tabular-nums sm:text-mono-sm">
+                    <p className="font-mono text-mono-sm text-emerald tabular-nums">
                       From ৳ {corridor.fare}
                     </p>
                   </div>
 
                   <Link
                     href="/#train-search"
-                    className="rounded border border-dark-outline-variant bg-dark-surface-container-low px-2 py-1.5 text-center font-label text-[11px] text-dark-on-surface transition-colors duration-state-change hover:border-dark-primary hover:text-dark-primary sm:px-3.5 sm:py-2 sm:text-label-md"
+                    className="w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-low px-2.5 py-1.5 text-center font-label text-label-md text-dark-on-surface transition-colors duration-state-change hover:border-dark-primary hover:text-dark-primary sm:w-auto"
                   >
                     Select seats
                   </Link>
