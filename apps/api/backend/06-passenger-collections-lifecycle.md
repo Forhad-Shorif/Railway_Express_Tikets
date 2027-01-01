@@ -1,6 +1,6 @@
 # Backend 06 — Passenger Data, Booking Lifecycle & Ownership
 
-**Status:** Not implemented. No `bookings`, `tickets`, `seatInventories` or `savedPassengers` models/collections exist; only Better Auth's adapter data is live.
+**Status:** Models only. Phase 1 `bookings`, `tickets`, `seatInventories` Mongoose models exist in `src/models/`; no booking lifecycle services/routes or `savedPassengers` model exist, and only Better Auth's adapter data is live.
 
 ## Collections
 ### `bookings`

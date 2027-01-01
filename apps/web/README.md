@@ -7,7 +7,7 @@ This pack contains **10 backend implementation MD files + 3 backend reference do
 - The legacy email-OTP + password dry-check flow is now the implemented auth flow (see Backend 13, Frontend 12); role names remain a documented discrepancy: canonical target is `USER`/`OPERATOR`/`ADMIN`, current code/DB uses lowercase `passengers`/`operators`/`admin` (see Backend 10/11/13, Frontend 21/26).
 - MVP payment is mock/manual only. Stitch payment/finance screens do not imply a live gateway.
 - Live train status, refunds, notifications, email delivery, support and advanced seat allocation are conditional features until their backend data/API integrations are approved.
-- Mongoose is the target ODM for application models per architecture; it is not installed yet — current DB usage is native `mongodb` driver for Better Auth's adapter only. Better Auth owns its own auth storage.
+- Mongoose is installed for Phase 1 application models (`apps/api/src/models/`); Better Auth still uses its native `mongodb` adapter and owns its own auth storage.
 - No `.env` file or secret values are included.
 
 ## Counts
@@ -16,5 +16,6 @@ This pack contains **10 backend implementation MD files + 3 backend reference do
 
 ## Current implementation snapshot
 - **Implemented:** API foundation (Express 5, Helmet, exact CORS, 100kb JSON limit, error/404 handling, env validation, MongoDB native client), Better Auth auth + email OTP hardening, rate limits, `POST /api/v1/auth/verify-password`, `GET /api/v1/me`, `requireAuth`/`requireRole`; web auth screens, server session helper via API `/api/v1/me`, dashboard role guards/redirects, sign-out confirm, home page UI, security headers, custom 404.
-- **Not implemented yet:** application Mongo models (Mongoose), Zod schemas, booking/ticket/payment/refund/support/notification modules, search/schedules, operator/admin/passenger dashboard pages beyond placeholders, tests/lint/OpenAPI.
+- **Schema implemented:** Mongoose connection + 9 MVP models (`districts`, `stations`, `trains`, `routes`, `schedules`, `seatInventories`, `bookings`, `tickets`, `auditLogs`) with indexes/validators.
+- **Not implemented yet:** Zod schemas, booking/ticket/payment/refund/support/notification modules, search/schedules, operator/admin/passenger dashboard pages beyond placeholders, tests/lint/OpenAPI.
 - See `apps/api/backend/README.md` and `apps/web/frontend/README.md` for detailed status notes.

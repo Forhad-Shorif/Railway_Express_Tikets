@@ -1,6 +1,6 @@
 # Backend 04 — Operator Collections, Queries & State Changes
 
-**Status:** Not implemented. Only `ROLES` exists in `src/utils/constants.ts`; no operator models/services/indexes.
+**Status:** Not implemented. Phase 1 models/indexes and status constants exist, but no operator routes/services or V2 coach/seat models exist.
 
 ## Collection contract
 | Collection | Operator actions | Key fields |

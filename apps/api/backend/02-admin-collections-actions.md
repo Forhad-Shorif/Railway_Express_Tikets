@@ -1,6 +1,6 @@
 # Backend 02 — Admin Collections, Queries & Actions
 
-**Status:** Not implemented. No application collections exist; only Better Auth's adapter records are live.
+**Status:** Not implemented. Phase 1 Mongoose models exist (`src/models/`), but no admin routes/services or seeded application data/APIs exist yet; Better Auth adapter records are live.
 
 ## Collection ownership
 | Collection | Admin read | Admin write | Key fields |

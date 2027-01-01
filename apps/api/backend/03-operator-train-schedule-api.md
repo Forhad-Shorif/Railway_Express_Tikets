@@ -1,6 +1,6 @@
 # Backend 03 — Operator Dashboard & Train Operations API
 
-**Status:** Not implemented. `requireAuth` + `requireRole` are ready; no operator routes/models exist.
+**Status:** Not implemented. `requireAuth` + `requireRole` and Phase 1 train/route/schedule/inventory models are ready; no operator routes/services exist.
 
 ## Access
 `OPERATOR` and `ADMIN`. Operator actions must be limited to assigned/permitted resources; no cross-operator mutation until scope validation exists.

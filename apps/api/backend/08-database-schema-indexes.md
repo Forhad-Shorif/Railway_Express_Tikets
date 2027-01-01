@@ -1,17 +1,18 @@
 # Backend 08 — Database Schema & Index Plan
 
-**Status:** No Mongoose models or application collections yet. Better Auth uses the native `mongodb` driver (`config/db.ts`).
+**Status:** Phase 1 MVP Mongoose schema implemented (`src/models/*.model.ts`, `src/config/mongoose.ts`). Routes/services/Zod and extended/V2 collections are pending. Better Auth still uses the native `mongodb` driver (`config/db.ts`).
 
 ## Current database layer
-- Shared `MongoClient` + `db = client.db(env.mongoDbName)`; default DB name `Raylway_Express`.
+- Native `MongoClient` + `db = client.db(env.mongoDbName)`; code fallback DB name `Railway_Express` (override via `MONGODB_DB_NAME`).
 - `connectToMongoDB()` runs at startup; failure logs and returns so `/health` can respond.
+- `connectMongoose()` (`config/mongoose.ts`) opens the Mongoose connection at startup with same URI/DB name; app models use this connection only.
 - Better Auth `mongodbAdapter(db, { transaction: false })` owns `user`/`session`/`account`/`verification` and their indexes.
 - Live `user` extensions: `phone` (optional), `role` (default `"passengers"`, input disabled), `coverImage` (optional), `status` (default `"active"`), `payment` (boolean, default `false`).
 
 ## Database decision
-Target architecture uses **Mongoose only** for application models; do not mix native-driver and Mongoose access for the same domain. Better Auth owns its auth schema via the adapter — never recreate its collections.
+Use **Mongoose only** for application models; do not mix native-driver and Mongoose access for the same domain. Better Auth owns its auth schema via the adapter — never recreate its collections.
 
-## MVP collections (target)
+## MVP collections (implemented in `src/models/`)
 | Collection | Key fields | Purpose |
 |---|---|---|
 | `districts` | `nameBn`, `nameEn`, `division`, `isActive` | District reference |
@@ -27,14 +28,12 @@ Target architecture uses **Mongoose only** for application models; do not mix na
 V2 only after approval: `passengerProfiles`/`savedPassengers`, `trainCoaches`, `coachSeats`, `seatAllocations`, `payments`, `refunds`, `notifications`, `supportTickets`, `systemSettings`.
 
 ## Index plan (MVP)
-- `stations.stationCode` unique.
-- `trains.trainNumber` unique.
-- `routes.trainId`.
-- `schedules.serviceDate + trainId`.
+- `stations.stationCode` unique + `isActive + districtId + nameEn`; `trains.trainNumber` unique + `isActive + trainType`.
+- `routes.trainId`; `schedules.serviceDate + trainId` + `routeId + serviceDate + status`.
 - `seatInventories.scheduleId + coachType` unique.
-- `bookings.bookingCode` unique; `bookings.userId + createdAt`.
-- `tickets.ticketNumber` unique.
-- `auditLogs.createdAt` + actor/entity filters as needed.
+- `bookings.bookingCode` unique; `userId + createdAt`; `scheduleId + fromStationId + toStationId + status`; `userId + idempotencyKey` unique.
+- `tickets.ticketNumber` unique; `bookingId` indexed.
+- `auditLogs` `entityType + entityId + createdAt desc` + `actorUserId + createdAt desc`.
 
 ## Consistency
 - Persist UTC; render `Asia/Dhaka`; keep route `dayOffset` for overnight journeys.

@@ -1,6 +1,6 @@
 # Backend 05 — Passenger Booking, Ticket & Profile API
 
-**Status:** Partially implemented — only `GET /api/v1/me` and auth endpoints are live. No booking, ticket, payment, saved-passenger or support collections/routes exist.
+**Status:** Partially implemented — only `GET /api/v1/me` and auth endpoints are live. Phase 1 booking/ticket/inventory Mongoose models exist, but no booking/ticket/payment/saved-passenger/support services or routes exist.
 
 ## Access
 Authenticated passenger (`USER`; DB value currently `passengers`). Users can read/update only their own profile, bookings, tickets and saved records.

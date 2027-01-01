@@ -11,3 +11,34 @@ export const ROLES = {
 } as const;
 
 export type Role = (typeof ROLES)[keyof typeof ROLES];
+
+// Booking/schedule states — docs Backend 11/12 er canonical values.
+export const SCHEDULE_STATUSES = [
+  "SCHEDULED",
+  "DELAYED",
+  "CANCELLED",
+  "COMPLETED",
+] as const;
+
+export const BOOKING_STATUSES = [
+  "PENDING_PAYMENT",
+  "CONFIRMED",
+  "CANCELLED",
+  "EXPIRED",
+  "FAILED",
+] as const;
+
+export const PAYMENT_STATUSES = [
+  "NOT_REQUIRED",
+  "PENDING",
+  "PAID",
+  "FAILED",
+  "REFUNDED",
+] as const;
+
+export const TICKET_STATUSES = ["ISSUED", "CANCELLED"] as const;
+
+export type ScheduleStatus = (typeof SCHEDULE_STATUSES)[number];
+export type BookingStatus = (typeof BOOKING_STATUSES)[number];
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
+export type TicketStatus = (typeof TICKET_STATUSES)[number];

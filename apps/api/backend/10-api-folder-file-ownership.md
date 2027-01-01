@@ -27,18 +27,20 @@
 | `middleware/error-handler.ts` | `AppError` → status; JSON parse → `400`; too large → `413`; unknown → `500` |
 | `middleware/not-found.ts` | JSON `404` |
 | `utils/response.ts` / `http-error.ts` | Envelope + `AppError` |
-| `utils/constants.ts` | `ROLES = { PASSENGER: "passengers", OPERATOR: "operators", ADMIN: "admin" }` + `Role` |
+| `utils/constants.ts` | `ROLES`, schedule/booking/payment/ticket status enums + types |
 | `types/express.d.ts` | `Express.Request.user` |
 | `config/auth.ts` | Better Auth: secret/baseURL/trustedOrigins, email verification required, auto sign-in, rate limits, user fields, emailOTP, MongoDB adapter (`transaction: false`); exports `SessionUser` |
 | `config/email.ts` | SMTP; dev console fallback; production missing/failed SMTP throws without OTP/PII logs |
 | `config/env.ts` | Fail-fast env validation + exact origin normalization |
 | `config/db.ts` | Native MongoDB shared client/db handle |
+| `config/mongoose.ts` | Mongoose connection for app models (`connectMongoose`, called at startup) |
+| `models/*.model.ts` + `models/index.ts` | Phase 1 Mongoose schemas/validators/indexes: districts, stations, trains, routes, schedules, seatInventories, bookings, tickets, auditLogs |
 
 ## Planned ownership
-`modules/*/*.controller.ts` (HTTP mapping), `*.service.ts` (rules/state), `*.model.ts` (Mongoose), `*.schema.ts` (Zod), `modules/audit/*`, `utils/pagination.ts`, `middleware/request-id.ts`. Public: districts/stations/train search/schedules. `USER`: profile/bookings/tickets. `OPERATOR`: scoped train/route/schedule/inventory/operational bookings. `ADMIN`: role governance, master data, reports, audit.
+`modules/*/*.controller.ts` (HTTP mapping), `*.service.ts` (rules/state), `*.schema.ts` (Zod), `modules/audit/*`, `utils/pagination.ts`, `middleware/request-id.ts`. Mongoose models already exist in `src/models/`. Public: districts/stations/train search/schedules. `USER`: profile/bookings/tickets. `OPERATOR`: scoped train/route/schedule/inventory/operational bookings. `ADMIN`: role governance, master data, reports, audit.
 
 ## Implementation progress
 - Done: A1 foundation + A4 REST foundation (app factory, middleware, env, errors/404/response, rate limiter; request ID/OpenAPI/tests pending).
-- Partial: A2 DB (connection + Better Auth adapter; Mongoose/models pending); A3 auth/RBAC (Better Auth + OTP, dry-check, `/me`, `requireAuth`, `requireRole`; pending role admin/audit, security events, sessions/recovery, tests).
+- Partial: A2 DB (native + Mongoose connections, Better Auth adapter, MVP 9 models/indexes/validators; pending DB integration/index tests, extended/V2 models); A3 auth/RBAC (Better Auth + OTP, dry-check, `/me`, `requireAuth`, `requireRole`; pending role admin/audit, security events, sessions/recovery, tests).
 - Not started: A5–A10 (operator master data, search, booking/ticketing, dashboards, QA).
 - Decisions: DB values/web use lowercase `passengers`/`operators`/`admin` (canonical docs label `USER`/`OPERATOR`/`ADMIN`; explicit migration not approved). Auth flow is implemented: password dry-check → sign-in email OTP; signup email OTP → auto session. Passenger cap 1–8 reference; payment mock/manual; Stitch live/finance/refund/support screens are not MVP backend features by default.
