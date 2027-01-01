@@ -155,6 +155,8 @@ body {
   --color-on-amber: #0b0f19;
   --color-amber-container: #451a03;
   --color-on-amber-container: #fde68a;
+  /* Photo scrim stays dark in both themes so images are never washed out. */
+  --color-image-scrim: #0b0f19;
 
   /* --- Light theme ------------------------------------------------------- */
   --color-light-primary: #0891b2;

@@ -53,7 +53,7 @@ export default function PopularDestinations() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-background/90 via-dark-background/25 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-image-scrim/85 via-image-scrim/20 to-transparent"
                 />
                 <span className="absolute top-2 left-2 rounded-full border border-dark-outline-variant bg-dark-background/70 px-2 py-0.5 font-mono text-[10px] text-dark-primary backdrop-blur-md sm:top-2.5 sm:left-2.5 sm:text-mono-sm">
                   {item.hubCode}

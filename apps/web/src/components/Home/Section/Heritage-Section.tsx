@@ -65,7 +65,7 @@ export default function HeritageSection() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-background/85 via-dark-background/20 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-image-scrim/80 via-image-scrim/20 to-transparent"
               />
               <figcaption className="absolute inset-x-0 bottom-0 z-10 px-2.5 py-2 font-body text-body-sm text-white sm:px-3">
                 {img.tag}

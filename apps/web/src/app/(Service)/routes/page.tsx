@@ -211,7 +211,7 @@ export default async function RoutesPage({
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-background/90 via-dark-background/20 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-image-scrim/75 via-image-scrim/15 to-transparent"
                 />
                 <span className="absolute top-2.5 left-2.5 rounded-full border border-dark-outline-variant/80 bg-dark-background/70 px-2 py-0.5 font-mono text-mono-sm text-dark-primary backdrop-blur-md">
                   {destination.hubCode}

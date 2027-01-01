@@ -104,7 +104,7 @@ export default function PopularRoutes() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-background/40 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-image-scrim/45 via-image-scrim/5 to-transparent"
                 />
                 <span className="absolute top-2 left-2 rounded-full border border-dark-outline-variant bg-dark-background/80 px-2 py-0.5 font-mono text-[10px] text-dark-primary tabular-nums backdrop-blur-md sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:py-1 sm:text-mono-sm">
                   {corridor.train}
