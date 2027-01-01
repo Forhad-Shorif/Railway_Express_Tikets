@@ -386,3 +386,239 @@ export const SERVICE_NOTICES: ServiceNotice[] = [
     actions: [{ label: "Check live status", href: "/train-status" }],
   },
 ];
+
+export interface Destination {
+  id: string;
+  title: string;
+  hubCode: string;
+  description: string;
+  href: string;
+  image: string;
+  alt: string;
+  highlights: string[];
+  railNote: string;
+  relatedScheduleIds: string[];
+}
+
+export const DESTINATIONS: Destination[] = [
+  {
+    id: "coxs-bazar",
+    title: "Cox's Bazar",
+    hubCode: "CXB",
+    description:
+      "Direct rail access to the world's longest natural sea beach and coastal hills.",
+    href: "/routes?to=coxs-bazar",
+    image: "/destination_cox_s_bazar.jpeg",
+    alt: "Railway station architecture at Cox's Bazar at sunset",
+    highlights: ["Coastal rail gateway", "Beach and hill day trips"],
+    railNote: "Cox's Bazar services are not loaded in the sample timetable yet.",
+    relatedScheduleIds: [],
+  },
+  {
+    id: "sylhet",
+    title: "Sylhet",
+    hubCode: "ZYL",
+    description: "Emerald tea gardens, haor wetlands, and serene northeastern valleys.",
+    href: "/routes?to=sylhet",
+    image: "/Image/route_visual_sylhet_tea_valley/screen.jpeg",
+    alt: "Passenger train crossing misty emerald tea gardens in Sylhet",
+    highlights: ["Tea garden valleys", "Srimangal stop on Parabat Express"],
+    railNote: "Sample timetable includes Parabat Express via Srimangal.",
+    relatedScheduleIds: ["709"],
+  },
+  {
+    id: "chattogram",
+    title: "Chattogram",
+    hubCode: "CGP",
+    description:
+      "Bangladesh's vibrant port city surrounded by lush hills and Patenga coast.",
+    href: "/routes?to=chattogram",
+    image: "/Image/route_visual_chattogram_coast/screen.jpeg",
+    alt: "Intercity train curving along coastal hills near Chattogram at dusk",
+    highlights: ["Port city coastal corridor", "Frequent intercity services"],
+    railNote: "Sample timetable includes Suborno Express and Sonar Bangla Express.",
+    relatedScheduleIds: ["701", "788"],
+  },
+  {
+    id: "rajshahi",
+    title: "Rajshahi",
+    hubCode: "RJH",
+    description: "Historic Padma riverfront, silk heritage, and ancient terracotta temples.",
+    href: "/routes?to=rajshahi",
+    image: "/destination_rajshahi.jpeg",
+    alt: "Terracotta temples and boats on the Padma riverfront in Rajshahi",
+    highlights: ["Padma riverfront", "Silk and heritage circuit"],
+    railNote: "Sample timetable includes Banalata Express and Padma Express.",
+    relatedScheduleIds: ["791", "759"],
+  },
+  {
+    id: "khulna",
+    title: "Khulna",
+    hubCode: "KHL",
+    description:
+      "Gateway to the Sundarbans mangrove forest and Bagerhat's historic mosques.",
+    href: "/routes?to=khulna",
+    image: "/destination_khulna.jpeg",
+    alt: "Steel truss railway bridge over a southern Bangladesh river at sunset",
+    highlights: ["Gateway to the Sundarbans", "Padma Bridge crossing"],
+    railNote: "Sample timetable includes Sundarban Express via Padma Bridge.",
+    relatedScheduleIds: ["725"],
+  },
+  {
+    id: "rangpur",
+    title: "Rangpur",
+    hubCode: "RDP",
+    description: "Northern cultural hub home to Tajhat Palace and expansive green plains.",
+    href: "/routes?to=rangpur",
+    image: "/bangladesh_train.jpeg",
+    alt: "Train crossing green plains at sunrise in northern Bangladesh",
+    highlights: ["Northern plains", "Tajhat Palace heritage"],
+    railNote: "Rangpur services are not loaded in the sample timetable yet.",
+    relatedScheduleIds: [],
+  },
+  {
+    id: "mymensingh",
+    title: "Mymensingh",
+    hubCode: "MJA",
+    description:
+      "Scenic Brahmaputra riverbanks, Shashi Lodge, and historic university town.",
+    href: "/routes?to=mymensingh",
+    image: "/Image/forgot_password_visual_signal_viaduct/screen.jpeg",
+    alt: "Railway viaduct glowing across the river at night near Mymensingh",
+    highlights: ["Brahmaputra riverfront", "Historic university town"],
+    railNote: "Mymensingh services are not loaded in the sample timetable yet.",
+    relatedScheduleIds: [],
+  },
+  {
+    id: "srimangal",
+    title: "Srimangal",
+    hubCode: "SRM",
+    description: "Bangladesh's tea capital bordering Lawachara National Park's rainforest.",
+    href: "/routes?to=srimangal",
+    image: "/destination_srimangal.jpeg",
+    alt: "Train passing through tea gardens in Srimangal",
+    highlights: ["Tea capital", "Lawachara rainforest"],
+    railNote: "Parabat Express stops at Srimangal in the sample timetable.",
+    relatedScheduleIds: ["709"],
+  },
+];
+
+export type FleetStatus = "active" | "maintenance";
+
+export interface FleetTrain {
+  id: string;
+  name: string;
+  number: string;
+  fromCity: string;
+  toCity: string;
+  departure: string;
+  arrival: string;
+  arrivalNextDay?: boolean;
+  duration: string;
+  coaches: number;
+  seats: number;
+  fareFrom: number;
+  classes: string[];
+  status: FleetStatus;
+  statusNote: string;
+}
+
+export const FLEET_TRAINS: FleetTrain[] = [
+  {
+    id: "701",
+    name: "Suborno Express",
+    number: "701",
+    fromCity: "Dhaka (DAC)",
+    toCity: "Chattogram (CGP)",
+    departure: "07:00",
+    arrival: "12:15",
+    duration: "5h 15m",
+    coaches: 14,
+    seats: 820,
+    fareFrom: 405,
+    classes: ["AC Berth", "Snigdha", "Shovon Chair"],
+    status: "active",
+    statusNote: "In service",
+  },
+  {
+    id: "742",
+    name: "Turna Express",
+    number: "742",
+    fromCity: "Dhaka (DAC)",
+    toCity: "Chattogram (CGP)",
+    departure: "23:15",
+    arrival: "05:10",
+    arrivalNextDay: true,
+    duration: "5h 55m",
+    coaches: 16,
+    seats: 910,
+    fareFrom: 405,
+    classes: ["Snigdha", "AC Berth", "Shovon Chair"],
+    status: "active",
+    statusNote: "In service",
+  },
+  {
+    id: "788",
+    name: "Sonar Bangla Express",
+    number: "788",
+    fromCity: "Dhaka (DAC)",
+    toCity: "Chattogram (CGP)",
+    departure: "15:00",
+    arrival: "20:10",
+    duration: "5h 10m",
+    coaches: 16,
+    seats: 880,
+    fareFrom: 405,
+    classes: ["Snigdha", "AC Berth", "Shovon Chair"],
+    status: "active",
+    statusNote: "In service",
+  },
+  {
+    id: "709",
+    name: "Parabat Express",
+    number: "709",
+    fromCity: "Dhaka (DAC)",
+    toCity: "Sylhet (SYL)",
+    departure: "06:35",
+    arrival: "13:10",
+    duration: "6h 35m",
+    coaches: 12,
+    seats: 640,
+    fareFrom: 375,
+    classes: ["Snigdha", "Shovon Chair"],
+    status: "active",
+    statusNote: "Running with +15m notice",
+  },
+  {
+    id: "753",
+    name: "Silkcity Express",
+    number: "753",
+    fromCity: "Dhaka (DAC)",
+    toCity: "Rajshahi (RJH)",
+    departure: "14:30",
+    arrival: "20:20",
+    duration: "5h 50m",
+    coaches: 13,
+    seats: 760,
+    fareFrom: 415,
+    classes: ["Snigdha", "AC Berth", "Shovon Chair"],
+    status: "active",
+    statusNote: "In service",
+  },
+  {
+    id: "703",
+    name: "Mohanagar Godhuli",
+    number: "703",
+    fromCity: "Chattogram (CGP)",
+    toCity: "Dhaka (DAC)",
+    departure: "16:00",
+    arrival: "21:40",
+    duration: "5h 40m",
+    coaches: 14,
+    seats: 780,
+    fareFrom: 405,
+    classes: ["Snigdha", "AC Berth", "Shovon Chair"],
+    status: "maintenance",
+    statusNote: "Suspended today for track maintenance",
+  },
+];
