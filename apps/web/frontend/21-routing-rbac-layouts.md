@@ -1,6 +1,6 @@
 # Frontend 21 — Routing, Role Guards & Layouts
 
-**Status:** Public/auth/placeholder routes, server guards, role dashboards and security headers implemented.
+**Status:** Public/auth routes, server guards, role dashboards and security headers implemented.
 
 ## Actual route map (`src/app`)
 | Group/route | State |
@@ -8,13 +8,13 @@
 | Root `layout.tsx` | Fonts, Bengali-first metadata, theme script, `ToastContainer`, `SignOutProvider`. |
 | `(home)/` → `/` | Home page with Navbar/Footer. |
 | `(authentication)/` → `/sign-in`, `/sign-up`, `/verify-email`, `/forgot-password`, `/reset-password` | Live; layout redirects logged-in users to role dashboard. |
-| `(Service)/` → `/terms`, `/support`, `/securtiy` | Placeholder pages; `securtiy` typo path is currently live. |
+| `(Service)/layout.tsx` + routes | Shared Navbar/Footer layout; `/schedules`, `/train-status`, `/notices`, `/refunds`, `/support`, `/privacy`, `/securtiy` (+ `/security` alias), `/terms`, `/routes` (`?to=` filter), `/trains` implemented with labelled demo data. |
 | `dashboard/layout.tsx` | Shared sidebar/topbar shell + `requireServerUser()`. |
 | `/dashboard` | Server redirect to role dashboard. |
 | `/dashboard/passengers` | `requireServerRole("passengers")` + placeholder page. |
 | `/dashboard/operators` | `requireServerRole("operators")` + placeholder page. |
 | `/dashboard/admin` | `requireServerRole("admin")` + placeholder page. |
-| `not-found.tsx` | Custom 404. No 403/500 pages; no `/trains`, `/trains/search`, `/schedules` or nested dashboard pages yet. |
+| `not-found.tsx` | Custom 404. No 403/500 pages, `/trains/search`, `/railway-rules` or nested dashboard pages yet. |
 
 ## Guards and redirects
 - Roles: canonical docs `USER` (Passenger), `OPERATOR`, `ADMIN`; actual API DB/web values `passenger(s)`/`operator(s)`/`admin`; paths use **plural** `/dashboard/passengers`, `/dashboard/operators`, `/dashboard/admin` (not old `/dashboard/passenger/*`, `/operator`, `/admin` examples). Web normalizes singular/plural defensively.

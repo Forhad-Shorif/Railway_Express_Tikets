@@ -60,7 +60,7 @@ npm run test        # tests (phase A2 theke add hobe)
 
 ## Known limitations (current)
 
-- Authentication + session flow implemented (Better Auth on API, email OTP, password dry-check, web server session via `/api/v1/me`); Phase 1 Mongoose MVP schema implemented (9 collections); ADMIN master-data API for districts/stations/trains implemented (Zod validation + audit logs); booking, search, payment, operator and remaining admin routes/services are still pending.
+- Authentication + session flow implemented (Better Auth on API, email OTP, password dry-check, web server session via `/api/v1/me`); Phase 1 Mongoose MVP schema implemented (9 collections); ADMIN master-data API for districts/stations/trains implemented (Zod validation + audit logs); public pages built with clearly labelled demo data (`/`, `/schedules`, `/train-status`, `/notices`, `/refunds`, `/support`, `/privacy`, `/securtiy`, `/terms`, `/routes`, `/trains`); booking, live search/payment, operator and remaining admin routes/services are still pending.
 - ESLint config এবং automated test suite এখনো নেই; lint script later phase (A10) এ add হবে।
 - `.env.example` placeholder only — real secret কখনো commit হবে না।
 

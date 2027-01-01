@@ -1,7 +1,8 @@
 # Frontend 24 — Testing & Quality Assurance
 
 **Last verified (code unchanged by docs pass):**
-- `npm run typecheck` and `npm run build -w web` passed (Next.js 16.5.1 Turbopack, `NEXT_PUBLIC_API_BASE_URL` set); route table included home, auth, dashboard, service placeholders and 404.
+- `npm run typecheck` and `npm run build -w web` passed (Next.js 16.5.1 Turbopack, `NEXT_PUBLIC_API_BASE_URL` set); route table included home, auth, dashboard, public pages and 404.
+- Public route smoke after build: `/`, `/schedules`, `/train-status`, `/notices`, `/refunds`, `/support`, `/privacy`, `/securtiy`, `/security`, `/terms`, `/routes`, `/routes?to=sylhet`, `/trains` all returned HTTP 200 from the built server.
 - Built Next server + mock API `/api/v1/me` (cookie-driven roles) smoke:
   - unauthenticated `/dashboard`, `/dashboard/admin` → `307 /sign-in`;
   - passenger → `/dashboard/admin`, `/dashboard/operators` redirect to `/dashboard/passengers`; `/dashboard/passengers` → `200`;

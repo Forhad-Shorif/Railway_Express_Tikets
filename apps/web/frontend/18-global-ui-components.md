@@ -11,12 +11,13 @@
 **Current components**
 - `components/ui/*`: avatar, badge, button, card, dialog, dropdown-menu, input, label, select, separator, sheet, sidebar, skeleton, table, tabs, textarea, tooltip (shadcn-style, `@base-ui/react`).
 - Root layout: Bengali-first metadata, fonts, theme persistence, `ToastContainer`, `SignOutProvider`.
-- `(home)` Navbar/Footer (`components/Sheare/*`): theme toggle, profile menu, mobile menu.
+- Public Navbar/Footer (`components/Sheare/*`): Figma sticky glass header, theme-aware profile/auth menu, mobile drawer, floating Support link.
+- Public page components (`components/Public/*`): `PageHeader`, `DemoBanner`, `TrustShell`, schedule/status/notice/fleet/refund/support/privacy/safety widgets using Figma tokens.
 - Dashboard: `DashboardSidebar` (`app/components/Dashboards-Side-Bar.tsx`, role-based sections) + `DashboardTopbar` (`Dashboard-Top-Bar.tsx`: role chip, notifications/messages placeholders, theme, profile menu).
 - Toast: `lib/utils/toast.ts` (`showToast.error/success`) wrapping react-toastify; one host only.
 - Custom 404 (`app/not-found.tsx`).
 
 **Pending planned**
-`AppShell`, `MobileNavSheet` naming, `Breadcrumbs`, `PageHeader`, `StatCard`, `DataTable`, `MobileDataCard`, `StatusBadge`, `SearchField`, `StationCombobox`, `DatePicker`, `FilterBar`, `Pagination`, `FormField`, generic `ConfirmDialog`/`EditDialog`, shared empty/error/loading-state components. `components/test/file.tsx` is a stub, not part of the design system.
+`AppShell`, `MobileNavSheet` naming, `Breadcrumbs`, `StatCard`, `DataTable`, `MobileDataCard`, `StatusBadge`, `SearchField`, `StationCombobox`, `DatePicker`, `FilterBar`, `Pagination`, `FormField`, generic `ConfirmDialog`/`EditDialog`, shared empty/error/loading-state components. `components/test/file.tsx` is a stub, not part of the design system.
 
 **Rules:** semantic HTML, accessible shadcn primitives, consistent focus rings, keyboard operation, no horizontal overflow.

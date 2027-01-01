@@ -1,13 +1,16 @@
 # Frontend 16 — Public Information, Rules & Legal Pages
 
-**Status:** Placeholder pages only: `/terms`, `/support`, `/securtiy` under `(Service)` route group show stub text. The live path `securtiy` is a typo; fix only with an approved change and update links. No real legal/privacy/security/help content, footer links or last-updated metadata yet.
+**Status:** Implemented under `(Service)` with shared Navbar/Footer layout and `TrustShell` sidebar: `/support`, `/refunds`, `/notices`, `/privacy`, `/securtiy` (+ `/security` alias), `/terms`. `/railway-rules` is not built yet.
 
-**Figma:** `terms_of_service_world_railway`, `privacy_center_world_railway`, `security_trust_world_railway`, `railway_rules_penalties_world_railway`, `help_support_world_railway`, `global_footer_world_railway`.
+- `/support`: topic/FAQ filters + validated demo ticket form (messages are not sent).
+- `/refunds`: demo refund calculator, sample claim form (not submitted), filterable sample ledger.
+- `/privacy`: data-handling cards, local-only preference switches, data overview table.
+- `/securtiy` & `/security`: MVP security controls with honest status labels; no audit/certification claims.
+- `/terms`: sample policy sections, demo scope/no-affiliation statement, last-updated metadata.
+- Static guidance and demo forms are clearly labelled; no live support/refund APIs or official railway claims.
 
-**Target content**
-- Project scope, privacy/data handling, implemented security practices, demo-data limitations, project-defined booking/cancellation rules, support contact route.
-- State clearly this is **not** an official Bangladesh Railway service.
+**Figma:** `terms_of_service_world_railway`, `privacy_center_world_railway`, `security_trust_world_railway`, `railway_rules_penalties_world_railway`, `help_support_world_railway`, `refunds_claims_world_railway`, `global_footer_world_railway`.
 
 **Rules**
-- No unsupported legal claims, certifications or official railway policy statements.
-- Readable typography, anchor nav for long content, accessible contrast, mobile-friendly footer, last-updated metadata.
+- Keep `securtiy` working; `/security` is an alias. Do not add unsupported legal claims, certifications or official railway policy statements.
+- Keep readable typography, accessible contrast, mobile-friendly layout, and update last-updated metadata when content changes.

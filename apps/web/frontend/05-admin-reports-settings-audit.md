@@ -1,6 +1,6 @@
 # Frontend 05 — Admin Reports, Settings & Audit
 
-**Status:** Not implemented. No reports/settings/audit UI or APIs exist; `auditLogs` model pending. `/terms`, `/support` and `/securtiy` are placeholder pages, not a compliance showcase.
+**Status:** Not implemented. No reports/settings/audit UI or APIs exist; `auditLogs` model pending (audit writes exist for admin master data). Public `/terms`, `/support`, `/privacy`, `/securtiy` are demo info pages, not a compliance showcase.
 
 **Figma:** `admin_reports_world_railway`, `admin_system_settings_world_railway`, `security_trust_world_railway`.
 
