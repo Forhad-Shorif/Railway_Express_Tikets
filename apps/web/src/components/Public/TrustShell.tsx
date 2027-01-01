@@ -21,7 +21,7 @@ interface TrustShellProps {
   children: React.ReactNode;
 }
 
-// Shared two-column layout for support, legal, privacy, and security pages.
+// Shared two-column layout for support, notices, legal, privacy, and security pages.
 export default function TrustShell({ active, badge, children }: TrustShellProps) {
   return (
     <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-12 lg:items-start">

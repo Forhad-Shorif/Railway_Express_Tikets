@@ -5,6 +5,7 @@ import { Activity } from "lucide-react";
 import DemoBanner from "@/components/Public/DemoBanner";
 import NoticesBoard from "@/components/Public/NoticesBoard";
 import PageHeader from "@/components/Public/PageHeader";
+import TrustShell from "@/components/Public/TrustShell";
 import { SERVICE_NOTICES } from "@/lib/public-data";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export default function NoticesPage() {
   const activeAlertCount = SERVICE_NOTICES.filter((notice) => notice.category !== "normal").length;
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
+    <TrustShell active="notices" badge="ALERTS">
       <PageHeader
         eyebrow="NETWORK OPERATIONS FEED · DEMO DATA"
         title="Service notices & route alerts"
@@ -44,6 +45,6 @@ export default function NoticesPage() {
       </DemoBanner>
 
       <NoticesBoard notices={SERVICE_NOTICES} />
-    </div>
+    </TrustShell>
   );
 }
