@@ -28,7 +28,7 @@ import {
   operatorPrimaryButtonClass,
   operatorSecondaryButtonClass,
   type OperatorTone,
-} from "@/components/Operator/OperatorUi";
+} from "@/components/Dashboards/Operator/OperatorUi";
 import {
   OPERATOR_SCHEDULE_CHANGES,
   OPERATOR_SCHEDULES,

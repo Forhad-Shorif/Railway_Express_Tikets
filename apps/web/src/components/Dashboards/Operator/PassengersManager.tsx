@@ -9,7 +9,7 @@ import {
   operatorPanelTightClass,
   operatorPrimaryButtonClass,
   operatorSecondaryButtonClass,
-} from "@/components/Operator/OperatorUi";
+} from "@/components/Dashboards/Operator/OperatorUi";
 import {
   OPERATOR_MANIFESTS,
   OPERATOR_PASSENGERS,

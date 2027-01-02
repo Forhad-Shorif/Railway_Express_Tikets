@@ -27,7 +27,7 @@ import {
   operatorPrimaryButtonClass,
   operatorSecondaryButtonClass,
   type OperatorTone,
-} from "@/components/Operator/OperatorUi";
+} from "@/components/Dashboards/Operator/OperatorUi";
 import { OPERATOR_TRAINS, type OperatorTrain, type OperatorTrainStatus } from "@/lib/operator-data";
 import { cn } from "@/lib/utils";
 import { showToast } from "@/lib/utils/toast";

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import SchedulesManager from "@/components/Operator/SchedulesManager";
+import SchedulesManager from "@/components/Dashboards/Operator/SchedulesManager";
 
 export const metadata: Metadata = {
   title: "Operator Schedule Management | World Railway",

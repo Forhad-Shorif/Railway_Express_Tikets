@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import PassengersManager from "@/components/Operator/PassengersManager";
+import PassengersManager from "@/components/Dashboards/Operator/PassengersManager";
 
 export const metadata: Metadata = {
   title: "Operator Passenger Management | World Railway",

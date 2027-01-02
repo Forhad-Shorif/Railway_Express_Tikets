@@ -11,7 +11,7 @@ import {
   UsersRound,
 } from "lucide-react";
 
-import { OperatorBadge, operatorPanelTightClass } from "@/components/Operator/OperatorUi";
+import { OperatorBadge, operatorPanelTightClass } from "@/components/Dashboards/Operator/OperatorUi";
 import DemoBanner from "@/components/Public/DemoBanner";
 import PageHeader from "@/components/Public/PageHeader";
 import {
