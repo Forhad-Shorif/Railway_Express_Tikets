@@ -1,14 +1,17 @@
 import React from "react";
 import Image from "next/image";
 
-const HERO_STATS = [
-  { value: "42+", label: "Intercity Routes", tone: "text-dark-primary" },
-  { value: "Live", label: "Seat Maps", tone: "text-emerald" },
-  { value: "QR Pass", label: "Instant Boarding", tone: "text-dark-on-surface" },
-] as const;
+interface HeroBannerProps {
+  summary: { stations: number; trains: number; routes: number };
+}
 
-// Compact hero: copy and highlights on the left, 16:10 visual on the right from tablet up.
-export default function HeroBanner() {
+// Compact hero: live catalog counts on the left, 16:10 terminal visual on the right.
+export default function HeroBanner({ summary }: HeroBannerProps) {
+  const stats = [
+    { value: String(summary.routes), label: "Direct routes", tone: "text-dark-primary" },
+    { value: String(summary.stations), label: "Stations", tone: "text-emerald" },
+    { value: String(summary.trains), label: "Trains", tone: "text-dark-on-surface" },
+  ] as const;
   return (
     <section
       aria-label="Hero Banner"
@@ -18,21 +21,21 @@ export default function HeroBanner() {
         <div className="flex flex-col gap-4 sm:gap-5 lg:col-span-6">
           <span className="inline-flex items-center gap-2 self-start rounded-full border border-emerald/40 bg-emerald-container/70 px-3 py-1 font-label text-label-md text-on-emerald-container">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald" aria-hidden="true" />
-            Live Bangladesh Intercity Booking
+            Intercity booking pilot
           </span>
 
           <div className="flex flex-col gap-2.5">
             <h1 className="text-balance font-headline text-headline-lg text-dark-on-surface">
-              Next-generation intercity rail across Bangladesh
+              Book intercity rail journeys across Bangladesh
             </h1>
             <p className="max-w-prose text-pretty font-body text-body-md text-dark-on-surface-variant sm:text-body-lg">
-              Search live schedules, pick your exact coach seat on interactive car maps,
-              and board with verified QR e-tickets.
+              Search seeded intercity schedules, compare class fares with live seat counts,
+              and confirm a ticket with your passenger account. Online payment is not connected yet.
             </p>
           </div>
 
           <div className="grid grid-cols-3 gap-3 border-t border-dark-outline-variant pt-4">
-            {HERO_STATS.map((stat) => (
+            {stats.map((stat) => (
               <div key={stat.label}>
                 <p className={`font-mono text-mono-md tabular-nums sm:text-mono-lg ${stat.tone}`}>
                   {stat.value}

@@ -20,21 +20,21 @@ const BOOKING_STEPS: BookingStep[] = [
     stepNumber: "02",
     title: "Select train and class",
     description:
-      "Compare schedules, coach classes like Snigdha or Shovon Chair, and pick seats.",
+      "Compare departure times, duration, class fares, and seats left on direct routes.",
     icon: Armchair,
   },
   {
     stepNumber: "03",
-    title: "Complete booking and pay",
+    title: "Add passenger details",
     description:
-      "Enter passenger details and pay securely via cards or mobile banking with clear fares.",
+      "Enter 1–8 passengers and review the server-calculated fare. No payment is collected in this pilot.",
     icon: TicketCheck,
   },
   {
     stepNumber: "04",
-    title: "Get your digital ticket",
+    title: "Get your booking ticket",
     description:
-      "Receive instant e-ticket access right away and keep your NID ready at the station.",
+      "Confirmed bookings appear in My Bookings with a ticket number and auto-assigned seat references.",
     icon: QrCode,
   },
 ];

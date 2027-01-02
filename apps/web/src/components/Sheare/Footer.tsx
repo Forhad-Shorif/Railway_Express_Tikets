@@ -33,13 +33,8 @@ const FOOTER_GROUPS = [
   },
 ] as const;
 
-const PAYMENT_PARTNERS = [
-  "bKash",
-  "Nagad",
-  "Visa",
-  "Mastercard",
-  "SSLCommerz",
-] as const;
+const PAYMENT_NOTE =
+  "Payment gateway not connected — pilot bookings confirm with no payment collected.";
 
 // What: Global footer — brand, link groups, route alert form, payments bar.
 // Why: Mobile e footer jeno khub lomba na hoy (kom scroll), ar tablet/desktop e
@@ -91,17 +86,17 @@ export default function Footer() {
             </Link>
 
             <p className="hidden max-w-md text-pretty font-body text-body-sm text-dark-on-surface-variant sm:block sm:text-body-md lg:max-w-sm">
-              Real-time intercity &amp; commuter rail ticketing, single-coach
-              seat selection, and live corridor telemetry across Bangladesh.
+              Intercity schedule search and passenger booking pilot for Bangladesh, using
+              seeded demo timetable data. Not official Bangladesh Railway data.
             </p>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald/40 bg-emerald-container/45 px-2.5 py-1 font-mono text-[10px] text-on-emerald-container sm:text-mono-sm">
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald sm:h-2 sm:w-2"
+                  className="h-1.5 w-1.5 rounded-full bg-emerald sm:h-2 sm:w-2"
                 />
-                SYSTEMS OPERATIONAL · 99.98%
+                PILOT BUILD · BOOKING LIVE
               </span>
               <a
                 href="tel:131"
@@ -149,7 +144,7 @@ export default function Footer() {
               Route Alerts
             </h3>
             <p className="font-body text-body-sm text-dark-on-surface-variant">
-              Get Eid special &amp; corridor delay alerts.
+              Route alerts form is a demo — subscriptions are not connected.
             </p>
             <form
               onSubmit={handleSubscribe}
@@ -176,7 +171,7 @@ export default function Footer() {
             </form>
             {subscribed && (
               <p role="status" className="font-mono text-mono-sm text-emerald">
-                Subscribed — alerts are on the way.
+                Demo only — no alert subscription was saved.
               </p>
             )}
           </div>
@@ -188,23 +183,18 @@ export default function Footer() {
             <span className="mr-1 hidden font-mono text-[10px] text-dark-on-surface-variant sm:inline sm:text-mono-sm">
               PAYMENTS:
             </span>
-            {PAYMENT_PARTNERS.map((partner) => (
-              <span
-                key={partner}
-                className="rounded-lg border border-dark-outline-variant bg-dark-surface-container-low px-2 py-0.5 font-mono text-[10px] text-dark-on-surface sm:px-2.5 sm:py-1 sm:text-mono-sm"
-              >
-                {partner}
-              </span>
-            ))}
+            <span className="rounded-lg border border-amber/35 bg-amber-container/35 px-2.5 py-1 font-mono text-[10px] text-on-amber-container sm:text-mono-sm">
+              {PAYMENT_NOTE}
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] text-dark-on-surface-variant sm:gap-x-3 sm:text-mono-sm">
-            <span>© 2026 World Railway</span>
+            <span>© 2027 World Railway</span>
             <span className="sm:before:mr-2 sm:before:content-['·']">
               Asia/Dhaka (BST)
             </span>
             <span className="text-dark-primary sm:before:mr-2 sm:before:content-['·']">
-              RailPulse v2.4
+              Pilot build
             </span>
           </div>
         </div>
