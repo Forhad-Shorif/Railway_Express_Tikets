@@ -2,7 +2,12 @@ import { randomBytes } from "node:crypto";
 import { Types } from "mongoose";
 import type { z } from "zod";
 
-import { BookingModel, SeatInventoryModel, TicketModel } from "../../models/index.js";
+import {
+  AuditLogModel,
+  BookingModel,
+  SeatInventoryModel,
+  TicketModel,
+} from "../../models/index.js";
 import { AppError } from "../../utils/http-error.js";
 import {
   calculateSegmentFare,
@@ -79,6 +84,48 @@ interface TicketLike {
   issuedAt: Date;
   status: string;
   snapshot: TicketSnapshot;
+}
+
+type BookingAuditAction = "booking.created" | "booking.cancelled";
+
+// Append-only booking audit trail: references/amounts only, never passenger PII.
+async function writeBookingAudit(
+  userId: Types.ObjectId,
+  action: BookingAuditAction,
+  booking: {
+    _id: Types.ObjectId;
+    bookingCode: string;
+    status: string;
+    paymentStatus: string;
+    amount: number;
+    scheduleId: Types.ObjectId;
+    passengers: unknown[];
+    seatAssignments: Array<{ coachType: string }>;
+  },
+): Promise<void> {
+  try {
+    await AuditLogModel.create({
+      actorUserId: userId,
+      action,
+      entityType: "booking",
+      entityId: String(booking._id),
+      metadata: {
+        bookingCode: booking.bookingCode,
+        status: booking.status,
+        paymentStatus: booking.paymentStatus,
+        amount: booking.amount,
+        passengerCount: booking.passengers.length,
+        scheduleId: String(booking.scheduleId),
+        coachType: booking.seatAssignments[0]?.coachType ?? "",
+      },
+    });
+  } catch (error) {
+    // The booking is already committed at this point; log the audit gap without failing the response.
+    console.error(
+      "[booking] audit write failed:",
+      error instanceof Error ? error.message : error,
+    );
+  }
 }
 
 // Validates session user id (Better Auth Mongo user ids are ObjectId hex strings).
@@ -426,6 +473,17 @@ export async function createBooking(actorId: string, input: CreateBookingInput) 
     throw error;
   }
 
+  await writeBookingAudit(userId, "booking.created", {
+    _id: booking._id,
+    bookingCode: booking.bookingCode,
+    status: booking.status,
+    paymentStatus: booking.paymentStatus,
+    amount: booking.amount,
+    scheduleId: booking.scheduleId,
+    passengers: booking.passengers,
+    seatAssignments: booking.seatAssignments,
+  });
+
   const [formatted] = await formatBookings([
     booking.toObject() as unknown as BookingLike,
   ]);
@@ -529,6 +587,8 @@ export async function cancelBooking(actorId: string, bookingId: string) {
     { bookingId: updated._id },
     { $set: { status: "CANCELLED" } },
   );
+
+  await writeBookingAudit(userId, "booking.cancelled", updated);
 
   const [formatted] = await formatBookings([updated]);
   return formatted;
