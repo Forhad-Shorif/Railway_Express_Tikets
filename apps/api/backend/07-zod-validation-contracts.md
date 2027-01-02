@@ -1,6 +1,6 @@
 # Backend 07 — Zod Validation Contracts
 
-**Status:** Partial. Zod `^4.6.7` and shared `utils/validation.ts` exist; strict schemas for admin master data (districts/stations/trains) are live. Other schema inventory items are planned.
+**Status:** Partial. Zod `^4.6.7` and shared `utils/validation.ts` exist; strict schemas for admin master data (districts/stations/trains), public catalog/search/availability (`modules/catalog/catalog.schema.ts`) and passenger bookings (`modules/bookings/booking.schema.ts`) are live. Other schema inventory items are planned.
 
 ## Architecture (current for master data, repeat for other domains)
 - Schemas live in `modules/<domain>/*.schema.ts`; export `z.infer` input types.

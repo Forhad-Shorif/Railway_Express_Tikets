@@ -6,14 +6,14 @@
 | Route | State |
 |---|---|
 | `/dashboard` | Requires login; redirects by role. |
-| `/dashboard/passengers` | `requireServerRole("passengers")` + shared `DashboardLayout`; overview + nested `/bookings`, `/invoices`, `/saved`, `/travelers`, `/planner`, `/support`, `/profile` demo pages with labelled sample data (`lib/passenger-data.ts`); mutations local-only except live Better Auth password update on `/profile`. |
+| `/dashboard/passengers` | `requireServerRole("passengers")` + shared `DashboardLayout`; `/bookings` is live against the booking API (real ticket dialog + server cancellation); overview, `/invoices`, `/saved`, `/travelers`, `/planner`, `/support`, `/profile` remain demo pages with labelled sample data (`lib/passenger-data.ts`, local-only except live password update). |
 | `/profile` | Auth required; redirects to role profile (passengers → `/dashboard/passengers/profile`) or dashboard home. |
 | `/dashboard/operators` | `requireServerRole("operators")`; overview + nested `/trains`, `/schedules`, `/bookings`, `/passengers`, `/support` demo pages with labelled sample data (`lib/operator-data.ts`); mutations local-only. |
 | `/dashboard/admin` | `requireServerRole("admin")`; placeholder page. |
 
 - `/dashboard/layout.tsx` runs `requireServerUser()` → `/sign-in`; `(authentication)/layout.tsx` sends logged-in users to their dashboard. Role from API `/api/v1/me`; `getRole` normalizes singular/plural; unknown → `/`; mismatch → own dashboard. Admin guard currently requires exact `admin`.
 - Guards are UX only; API `requireAuth` + `requireRole` + future ownership/scope checks are authoritative. Role changes: Admin-only, audited, anti-self-escalation/last-admin protected (backend pending).
-- Canonical docs `USER`/`OPERATOR`/`ADMIN`; current code/DB/paths use lowercase plural values. No dashboard data APIs exist yet; operator and passenger pages run on local sample data (`lib/operator-data.ts`, `lib/passenger-data.ts`) and pending/occupancy/status/payment text is illustrative only.
+- Canonical docs `USER`/`OPERATOR`/`ADMIN`; current code/DB/paths use lowercase plural values. Live APIs cover public catalog/search/availability and passenger booking create/list/detail/cancel; other operator/passenger dashboard pages still run on local sample data (`lib/operator-data.ts`, `lib/passenger-data.ts`) and pending/occupancy/status/payment text is illustrative only.
 
 ## 2. Passenger dashboard (target)
 - **Shell:** sidebar Dashboard, My Bookings, Travel Planner, Support; topbar Notifications, Messages, Wishlist, Profile menu (My Profile, Account Settings, Security Settings, Logout).
@@ -22,8 +22,8 @@
 - **Profile/security:** edit personal info/emergency contact/preferences + password/verification links; updates cannot change role, verified email state or payment flag.
 - **Payments:** history, transactions, refunds (mock/manual labelled). **Support:** own tickets/conversations/reports/replies. **Reviews (optional):** only after completed journey.
 - **Saved items:** wishlist/saved searches/travel planner (§5).
-- **Current demo pages:** overview, bookings, payments/refunds, saved routes, saved passengers/travelers, travel planner (wishlist/saved searches/plans), support/reviews, profile/account settings with labelled sample data and local-only actions (password update is live via Better Auth); profile/planner/saved-passenger persistence, live search rerun, notifications/messages remain unbuilt.
-- **Planned APIs (owner-scoped):** `/api/v1/user/dashboard-summary`; own bookings; `/api/v1/me/profile`, `/payments`, `/refunds`, `/notifications`, `/messages`, `/wishlist`, `/saved-searches`, `/travel-plans`, `/support/tickets`, `/reviews`.
+- **Current state:** `/bookings` is live via owner-scoped `/api/v1/bookings` (list/detail/create/cancel; no payment gateway); overview, payments/refunds, saved routes, saved passengers/travelers, travel planner, support/reviews and profile/account settings remain labelled demo pages with local-only actions (password update live via Better Auth). Profile/planner/saved-passenger persistence, live search rerun, notifications/messages remain unbuilt.
+- **Planned APIs (owner-scoped):** `/api/v1/user/dashboard-summary`; `/api/v1/me/profile`, `/payments`, `/refunds`, `/notifications`, `/messages`, `/wishlist`, `/saved-searches`, `/travel-plans`, `/support/tickets`, `/reviews` (own bookings already live).
 - **Reuse data:** `bookings`, `tickets`, `payments`, `refunds`, `userProfiles`, `wishlistItems`, `savedSearches`, `travelPlans`, `notifications`, `conversations/messages`, `supportTickets`, `reviews`; no duplicate booking/payment collections.
 
 ## 3. Operator dashboard (target)
@@ -71,6 +71,6 @@
 |---|---|
 | `/dashboard` role redirect + shared shell/auth guard | Implemented |
 | `/dashboard/operators/*` | Guard + overview and workflow pages with labelled sample data; local-only mutations; APIs pending |
-| `/dashboard/passengers/*` | Guard + overview (`/`), bookings/ticket pass (`/bookings`), payments/refunds (`/invoices`), saved routes (`/saved`), saved passengers (`/travelers`), travel planner (`/planner`), support/reviews (`/support`), profile/settings (`/profile`) demo pages with labelled sample data; local-only mutations except live password update; APIs pending |
+| `/dashboard/passengers/*` | Guard + live `/bookings` wallet; overview (`/`), payments/refunds (`/invoices`), saved routes (`/saved`), saved passengers (`/travelers`), travel planner (`/planner`), support/reviews (`/support`), profile/settings (`/profile`) demo pages with labelled sample data and local-only actions except live password update; remaining APIs pending |
 | `/dashboard/admin` | Guard + placeholder page only |
 | Role pages/APIs, payments, planner, notifications, support, reviews | Not started |

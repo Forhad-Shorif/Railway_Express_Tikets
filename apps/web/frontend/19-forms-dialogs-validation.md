@@ -1,6 +1,6 @@
 # Frontend 19 — Forms, Dialogs & Client Validation
 
-**Status:** Auth forms + sign-out dialog implemented; other forms pending.
+**Status:** Auth forms, sign-out dialog and pilot booking checkout/booking cancel dialogs implemented; other dashboard forms remain local demo/pending.
 
 **Figma:** `edit_passenger_dialog_shadcn_world_railway`, `edit_posted_train_dialog_shadcn_world_railway`, `edit_profile_dialog_shadcn_world_railway`, `edit_schedule_booking_dialog_shadcn_world_railway`, `edit_user_train_pnr_dialog_shadcn_world_railway`.
 
@@ -14,4 +14,4 @@
 - Figma dialog pattern: clear title/description, logical tab order, focus trap, Escape handling, footer actions, destructive confirmation; avoid nested dialogs.
 - Disable duplicate submits, preserve input on recoverable failure, no optimistic success for booking/payment/admin actions, use idempotency keys where supported.
 
-**Pending:** Zod schemas on client, generic `EditDialog`/`ConfirmDialog`, profile/train/route/schedule/booking/support/settings forms, idempotency-key handling. Backend Zod validation currently covers admin master data; other modules remain manual/pending (Backend 07).
+**Current booking forms:** `BookingCheckout` validates passenger full name/age inline, limits 1–8 passengers, refreshes server availability/fare on passenger count change, uses an idempotency key and handles `401`/`409`/validation errors; `BookingsManager` uses a confirmation dialog for server cancellation. **Pending:** client Zod schemas, generic `EditDialog`/`ConfirmDialog`, profile/train/route/schedule/support/settings forms. Backend Zod covers admin master data, catalog and booking inputs; remaining modules pending (Backend 07).

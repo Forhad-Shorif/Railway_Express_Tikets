@@ -1,6 +1,6 @@
 # Frontend 15 — Passenger Profile, Saved Passengers, Payments & Support
 
-**Status:** Demo UI implemented for overview, payments/refunds, saved routes, saved passengers/travelers, travel planner (wishlist/saved searches/plans), support/reviews, and profile/account settings with labelled sample data (`lib/passenger-data.ts`, `components/Dashboards/Passenger/*`). Profile/booking/preference/planner/saved-passenger mutations are local-only and no passenger dashboard data APIs exist (`GET /api/v1/me` returns the safe session user); password update is the only live account mutation, through Better Auth. Topbar profile dropdown/sign-out dialog are shell interactions.
+**Status:** Demo UI implemented for overview, payments/refunds, saved routes, saved passengers/travelers, travel planner (wishlist/saved searches/plans), support/reviews, and profile/account settings with labelled sample data (`lib/passenger-data.ts`, `components/Dashboards/Passenger/*`). Live APIs exist for public catalog/search/booking and passenger bookings (`/dashboard/passengers/bookings` is live); overview/payment/saved/planner/support/profile mutations remain local-only (`GET /api/v1/me` returns the safe session user). Password update is the only live account mutation, through Better Auth. Topbar profile dropdown/sign-out dialog are shell interactions.
 
 **Figma:** `user_profile_world_railway`, `passenger_dashboard_world_railway`, `passenger_payments_world_railway`, `saved_passengers_world_railway`, `passenger_support_world_railway`, `edit_profile_dialog_shadcn_world_railway`.
 

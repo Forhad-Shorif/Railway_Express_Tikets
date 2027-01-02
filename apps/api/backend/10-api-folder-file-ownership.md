@@ -16,12 +16,23 @@
 | `GET` | `/api/v1/me` | `requireAuth` | Safe current user; suspended → `403` |
 | `GET/POST` | `/api/v1/admin/{districts,stations,trains}` | `requireAuth` + `ADMIN` | Bounded list (page/limit/search/isActive) / create (`201`, audit log) |
 | `GET/PATCH` | `/api/v1/admin/{districts,stations,trains}/:id` | `requireAuth` + `ADMIN` | Detail / partial update (audit log); deactivate via `PATCH { isActive: false }` |
+| `GET` | `/api/v1/public/catalog` | Public | Seeded stations, coach class options, popular direct routes |
+| `GET` | `/api/v1/trains/search` | Public | Direct train search (`fromStationId`, `toStationId`, `date`, `passengers` 1–8, optional `coachType`); server fares/availability |
+| `GET` | `/api/v1/schedules/:id/availability` | Public | Schedule segment availability/fares; `bookable` false for past/inactive/insufficient inventory |
+| `POST` | `/api/v1/bookings` | Passenger (`requireAuth` + `requireRole(passengers)`) | Create pilot booking (`201`; idempotent retry `200`); server-calculated fare/seat refs/ticket |
+| `GET` | `/api/v1/bookings`, `/api/v1/bookings/:id` | Passenger + owner | Own booking list (newest first) / owned detail (`404` for other users) |
+| `POST` | `/api/v1/bookings/:id/cancel` | Passenger + owner | Cancel once, release inventory, mark ticket `CANCELLED`; repeat cancel idempotent |
 
 ## File ownership (actual)
 | File | Responsibility |
 |---|---|
+| `app.ts` | Express app factory; mounts catalog/booking routers under `/api/v1` directly (keeps `routes/index.ts` untouched) |
 | `routes/index.ts` | `/api/v1` router; mounts `/auth`, `/me`, `/admin` |
 | `modules/master-data/*` | ADMIN districts/stations/trains routes, strict Zod schemas, CRUD service + audit writes |
+| `modules/catalog/*` | Public catalog, direct train search and schedule availability routes/schemas/service |
+| `modules/bookings/*` | Passenger booking create/list/detail/cancel routes/schemas/service (ownership, idempotency, atomic inventory, compensation) |
+| `utils/railway.ts` | `Asia/Dhaka` date/time helpers, coach metadata, distance-based segment fare calculation |
+| `scripts/seed-data.ts`, `scripts/seed-railway-data.ts` | Idempotent pilot master-data + 46-day schedule/inventory seeding (`npm run seed -w api`) |
 | `utils/validation.ts` | `parseInput(schema, input)` → normalized data or safe `400` AppError |
 | `modules/authentication/auth.route.ts` | Password dry-check + rate limit |
 | `modules/authentication/me.route.ts` | Current session user |
@@ -41,10 +52,10 @@
 | `models/*.model.ts` + `models/index.ts` | Phase 1 Mongoose schemas/validators/indexes: districts, stations, trains, routes, schedules, seatInventories, bookings, tickets, auditLogs |
 
 ## Planned ownership
-`modules/*/*.controller.ts` (HTTP mapping), `*.service.ts` (rules/state), `*.schema.ts` (Zod) for remaining domains, `modules/audit/*`, `utils/pagination.ts`, `middleware/request-id.ts`. Mongoose models and master-data module already exist. Public: districts/stations/train search/schedules. `USER`: profile/bookings/tickets. `OPERATOR`: scoped train/route/schedule/inventory/operational bookings. `ADMIN`: role governance, remaining master data, reports, audit.
+`modules/*/*.controller.ts` (HTTP mapping), `*.service.ts` (rules/state), `*.schema.ts` (Zod) for remaining domains, `modules/audit/*`, `utils/pagination.ts`, `middleware/request-id.ts`. Public catalog/search/schedules are live. `USER`: profile (GET live; PATCH pending), bookings/tickets (booking create/list/detail/cancel live; dedicated ticket download/email pending). `OPERATOR`: scoped train/route/schedule/inventory/operational bookings (pending). `ADMIN`: role governance, remaining master data, reports, audit (pending beyond districts/stations/trains).
 
 ## Implementation progress
-- Done: A1 foundation + A4 REST foundation (app factory, middleware, env, errors/404/response, rate limiter; request ID/OpenAPI/tests pending).
-- Partial: A2 DB (native + Mongoose connections, Better Auth adapter, MVP 9 models/indexes/validators; pending DB integration/index tests, extended/V2 models); A3 auth/RBAC (Better Auth + OTP, dry-check, `/me`, `requireAuth`, `requireRole`; pending role admin/audit, security events, sessions/recovery, tests); A5 admin master data (districts/stations/trains CRUD + Zod + audit; operator routes, routes/schedules, V2 coach/seat models pending).
-- Not started: remaining A5–A10 (operator/scoped modules, search, booking/ticketing, remaining dashboards, QA).
-- Decisions: DB values/web use lowercase `passengers`/`operators`/`admin` (canonical docs label `USER`/`OPERATOR`/`ADMIN`; explicit migration not approved). Auth flow is implemented: password dry-check → sign-in email OTP; signup email OTP → auto session. Passenger cap 1–8 reference; payment mock/manual; Stitch live/finance/refund/support screens are not MVP backend features by default.
+- Done: A1 foundation + A4 REST foundation (app factory, middleware, env, errors/404/response, rate limiter; request ID/OpenAPI/tests pending); public seeded catalog/search/availability module; passenger booking create/list/detail/cancel module (MVP pilot, no payment gateway); idempotent pilot seed scripts.
+- Partial: A2 DB (native + Mongoose connections, Better Auth adapter, MVP 9 models/indexes/validators + seeded schedules/inventories; pending DB integration/index tests, extended/V2 models); A3 auth/RBAC (Better Auth + OTP, dry-check, `/me`, `requireAuth`, `requireRole`; pending role admin/audit, security events, sessions/recovery, tests); A5 admin master data (districts/stations/trains CRUD + Zod + audit; operator routes, routes/schedules, V2 coach/seat models pending).
+- Not started: remaining A5–A10 (operator/scoped modules, payment gateway/payment API, refunds, saved passengers/support/notifications, remaining dashboards, QA/automated tests).
+- Decisions: DB values/web use lowercase `passengers`/`operators`/`admin` (canonical docs label `USER`/`OPERATOR`/`ADMIN`; explicit migration not approved). Auth flow is implemented: password dry-check → sign-in email OTP; signup email OTP → auto session. Passenger cap 1–8; MVP pilot payment is `NOT_REQUIRED` (no payment collected, gateway deferred); inventory is class-level with auto seat refs (no seat map/segment reuse); Stitch live/finance/refund/support screens are not MVP backend features by default.

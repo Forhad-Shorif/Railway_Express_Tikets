@@ -1,9 +1,9 @@
 # Frontend 11 — Passenger Public Home & Train Search
 
-**Status:** Home page live at `/` with Figma-style sticky glass Navbar; search flow not wired.
-- `app/(home)/page.tsx` inside `(home)/layout.tsx` (Navbar/Footer) renders `HeroBanner`, `SearchForm` (UI + form validation stub), `PopularDestinations`, `PopularRoutes`, `HowBooking`, `HeritageSection`.
-- Search submission still makes no API call and has no results page. Home links now resolve to `/schedules`, `/routes` (`?to=` filter), `/trains`, `/train-status`, `/notices`, `/refunds`, `/support`, `/privacy`, `/securtiy`, `/terms`; `/dashboard/passengers/bookings` remains a dashboard placeholder route.
-- `/trains` is a read-only demo fleet directory; `/trains/search` is not built. Public pages use clearly labelled static demo data (`lib/public-data.ts`); backend has no district/station/search APIs yet.
+**Status:** Home page and direct train search are live against the seeded pilot catalog API (not official Bangladesh Railway data).
+- `app/(home)/page.tsx` inside `(home)/layout.tsx` server-fetches `GET /api/v1/public/catalog` and renders `HeroBanner`, `SearchForm` (real stations/classes/popular routes), `PopularDestinations`, `PopularRoutes`, `HowBooking`, `HeritageSection`.
+- Search submits to `/search?fromStationId=&toStationId=&date=&passengers=&coachType=`, preserving state in the URL. `/search` server-renders direct results from `GET /api/v1/trains/search` with sorting, server-calculated fares/availability, error/empty states, and `Book` links to `/booking/[scheduleId]?...`.
+- `/schedules`, `/train-status`, `/notices`, `/refunds`, `/support`, `/privacy`, `/securtiy` (+ `/security` alias), `/terms`, `/routes` (`?to=` filter), `/trains` remain labelled static demo pages (`lib/public-data.ts`). `/trains/search` is not built; only direct seeded routes are shown, never invented connections.
 
 **Figma:** `home_page_world_railway`, `home_hero_dhaka_terminal`, `padma_bridge_hero_visual_world_railway`, `route_visual_chattogram_coast`, `route_visual_khulna_rail_bridge`, `route_visual_sylhet_tea_valley`, `welcome_splash_1s_entry_world_railway`, `search_trains_world_railway`, `all_trains_world_railway`, `travel_planner_world_railway`.
 

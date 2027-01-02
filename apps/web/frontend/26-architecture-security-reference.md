@@ -26,7 +26,7 @@ Canonical docs: `USER` (Passenger), `OPERATOR`, `ADMIN`. Current API DB/web valu
 | Roles/operators/station master/reports | No | Optional read-only/limited | Yes |
 
 - Public signup always passenger; privileged roles admin-assigned via backend only. Default deny; frontend guards/nav hiding are UX only, API authorization is mandatory.
-- Current routes: `/dashboard` role redirect; `/dashboard/operators` has overview + nested demo pages with labelled sample data and local-only actions (no APIs); `/dashboard/passengers` and `/dashboard/admin` are guard + placeholder pages. Admin guard requires exact `admin`. Planned features: 27.
+- Current routes: `/` + `/search` use the seeded catalog API; `/booking/[scheduleId]` and `/booking/confirmation/[bookingId]` are passenger-auth pilot booking pages; `/dashboard/passengers/bookings` is live. `/dashboard` role redirect; `/dashboard/operators` has overview + nested demo pages with labelled sample data and local-only actions (no APIs); other passenger pages are labelled demo and `/dashboard/admin` is a guard placeholder. Admin guard requires exact `admin`. Planned features: 27.
 
 ## 3. API & data
 - Envelopes as built: success `{ success: true, data }`; error `{ success: false, error: { message } }`. Planned `meta`, `error.code`, `error.details` are unavailable; parse defensively.
@@ -51,15 +51,15 @@ Canonical docs: `USER` (Passenger), `OPERATOR`, `ADMIN`. Current API DB/web valu
 - Mobile-first, no horizontal overflow; tables become cards/controlled-scroll; touch targets, sticky actions and dialogs work on narrow screens; desktop persistent sidebar, mobile accessible drawer/sheet.
 - Semantic landmarks/headings, labels, descriptive errors, keyboard navigation, visible focus, dialog focus management, contrast, reduced motion, status announcements.
 - Bengali-primary friendly copy; never raw errors. Data screens need skeleton, empty state with action, retryable error, validation and success feedback.
-- Booking UX: short steps (journey → passengers → review → confirm); clear fare/time/duration/availability; preserve journey across sign-in; hold expiry only when server provides it; label mock/manual payment.
+- Booking UX: short steps (journey → passengers → review → confirm); clear fare/time/duration/availability; preserve journey across sign-in; hold expiry only when server provides it; label no-payment pilot (`NOT_REQUIRED`) until a gateway is connected.
 - Lists: server-side pagination/filtering, bounded tables, allowlisted sort, safe columns, `Asia/Dhaka` display, freshness/demo labels.
 - Performance: optimize images, avoid unnecessary client components, lazy-load non-critical modules, paginate large tables, debounce search, prevent duplicate requests, lean dependencies.
 
 ## 7. Product invariants
 - API stores UTC, UI displays `Asia/Dhaka`; overnight routes use `dayOffset`.
-- Booking: 1–8 passengers; one snapshot + one seat allocation per passenger; multi-coach split needs explicit consent; fare/status/ticket number server-derived.
-- Booking states `PENDING_PAYMENT`, `CONFIRMED`, `CANCELLED`, `EXPIRED`, `FAILED`; MVP payment states `NOT_REQUIRED`, `PENDING`, `PAID`, `FAILED`, `REFUNDED`; MVP payment mock/manual only.
-- Availability is segment-aware: A→B + B→C may reuse a seat; A→C conflicts. Ticket shown/issued only after confirmation; explicit cancelled/expired/failed states; owner-only data.
+- Booking: 1–8 passengers; one snapshot + one seat assignment per passenger; fare/status/ticket number server-derived. Current checkout creates `CONFIRMED` + `NOT_REQUIRED` immediately (no online payment); cancellation releases inventory once and marks the ticket cancelled.
+- Booking states `PENDING_PAYMENT`, `CONFIRMED`, `CANCELLED`, `EXPIRED`, `FAILED`; payment states `NOT_REQUIRED`, `PENDING`, `PAID`, `FAILED`, `REFUNDED`. Current pilot uses `NOT_REQUIRED` only; no payment gateway.
+- Current MVP availability is class-level per schedule/coach with auto-assigned seat references (`coachCode-index`), not segment reuse. Target segment-aware rule: A→B + B→C may reuse a seat; A→C conflicts. Ticket shown/issued only after confirmation; explicit cancelled/expired/failed states; owner-only data.
 - Wishlist ≠ saved search ≠ saved booking ref ≠ confirmed booking ≠ travel plan; unbooked items never imply held seats (27).
 - Notifications in-app first-party; email only when backend provider configured and delivery confirmed. Reminders default 24h/4h (+ optional 1h). Support/report access participant/scope checked. No unsupported official railway/certification claims.
 

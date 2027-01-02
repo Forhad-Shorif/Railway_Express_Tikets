@@ -28,10 +28,10 @@ Cross-cutting: edit dialogs listed above are specified in 19; email previews in 
 | Area | Docs | State |
 |---|---|---|
 | Design foundation, shell, toast, theme, 404 | 18, 22, 23 | Partial: root layout/fonts/theme, shadcn primitives, Figma-style Navbar/Footer, public components, dashboard shell, toast, custom 404 |
-| Home public page | 11 | Static UI at `/`; search not wired; home links resolve to public pages |
-| Auth screens + sign-out | 12 | Implemented: password dry-check + email OTP sign-in; signup OTP verify auto-session; post-auth redirects to the role dashboard; no browser credential storage |
-| Server session/guards/layouts | 20, 21 | Implemented: `/api/v1/me` helper, role redirects, 3 role guards; operator + passenger demo pages; admin placeholder |
-| Passenger booking/seats/payment/tickets/profile/support | 13–15 | Booking/checkout (13) not started. Demo pages (14–15): `/dashboard/passengers` overview, `/bookings` wallet + ticket pass dialog, `/invoices` payment/refund ledger, `/saved` saved routes, `/travelers` saved passengers, `/planner` travel planner (wishlist, saved searches, plans/reminders), `/support` tickets + reviews, `/profile` profile + edit dialog + preferences with labelled sample data (`lib/passenger-data.ts`); all local-only except live Better Auth password update; shared `/profile` redirects to role profile. No passenger APIs. Server persistence/APIs pending |
+| Home public page | 11 | Live at `/` with seeded pilot catalog search; `/search` results + `/booking/[scheduleId]` checkout + `/booking/confirmation/[bookingId]` live (no payment gateway) |
+| Auth screens + sign-out | 12 | Implemented: password dry-check + email OTP sign-in; signup OTP verify auto-session; post-auth redirects to the role dashboard or safe `callbackUrl`; no browser credential storage |
+| Server session/guards/layouts | 20, 21 | Implemented: `/api/v1/me` helper, role redirects, 3 role guards; live booking routes; operator + passenger demo pages; admin placeholder |
+| Passenger booking/seats/payment/tickets/profile/support | 13–15 | Pilot booking flow (13) live: authenticated checkout, server fare/availability, idempotent booking create, confirmation + issued ticket with `NOT_REQUIRED`/no payment collected. `/dashboard/passengers/bookings` (14) live with real tickets + server cancellation. Overview, `/invoices`, `/saved`, `/travelers`, `/planner`, `/support`, `/profile` (15) remain labelled demo pages (`lib/passenger-data.ts`, local-only except live password update). Payment gateway, PDF/email, refunds, seat maps and dashboards APIs pending |
 | Operator workflows | 06–10 | Guard + demo pages: `/dashboard/operators` overview, `/trains`, `/schedules`, `/bookings`, `/passengers`, `/support` with labelled sample data and local-only actions; no operator APIs |
 | Admin workflows | 01–05 | `/dashboard/admin` shell/guard placeholder only |
 | Public info pages | 16 | `/support`, `/refunds`, `/privacy`, `/securtiy` (+ `/security` alias), `/terms` built with demo labels; `/railway-rules` not built |
@@ -39,9 +39,9 @@ Cross-cutting: edit dialogs listed above are specified in 19; email previews in 
 | Routes & fleet directory | 11, 17 | `/routes` (`?to=` filter) + `/trains` public read-only demo pages built |
 | Notifications/email/command palette/support/planner extras | 23, 27 | Not started; topbar icons static |
 | Forms/validation/dialogs | 19 | Auth forms + sign-out dialog done; others pending |
-| API client/data fetching | 20 | Helpers live; no dashboard data calls |
-| Tests/QA | 24 | Typecheck/build + mock-role smoke done; unit/E2E/real-API/a11y pending |
+| API client/data fetching | 20 | Helpers live; server/client railway helpers used by home, search, checkout, confirmation, My Bookings |
+| Tests/QA | 24 | Typecheck/build + manual live API/UI smoke (search → sign-in callback → booking → confirmation → bookings → cancel) done; automated unit/E2E/a11y pending |
 
 **Suggested order:** design foundation (18) → API/routing guards (20–21) → home/search + auth (11–12) → passenger booking/bookings/profile (13–15) → operator (06–10) → admin (01–05) → info/status/notifications (16–17, 23) → a11y/performance/tests (22, 24).
 
-**Feature boundary:** hide, label demo, or separately approve live train status, real payments, automatic refunds, email delivery, notifications, command palette, support tickets and advanced seat maps until their APIs/data sources exist.
+**Feature boundary:** seeded pilot timetable/booking is live without online payment; hide, label demo, or separately approve live train status, real payments, automatic refunds, email delivery, notifications, command palette, support tickets and advanced seat maps until their APIs/data sources exist.
