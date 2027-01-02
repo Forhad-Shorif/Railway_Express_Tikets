@@ -501,7 +501,7 @@ export const PASSENGER_PROFILE_DEFAULTS: PassengerProfile = {
   fullName: "Tanvir Ahmed",
   phone: "01712345678",
   locale: "en-BD",
-  avatarUrl: "https://cdn.worldrailway.com.bd/avatars/tanvir.jpg",
+  avatarUrl: "",
   emergencyName: "Nusrat Jahan",
   emergencyPhone: "01812345678",
   emergencyRelation: "Spouse",

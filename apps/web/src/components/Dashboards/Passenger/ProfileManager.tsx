@@ -630,7 +630,7 @@ export default function ProfileManager() {
           <div className="sm:col-span-2">
             <ProfileField
               label="Avatar URL (optional)"
-              value={profile.avatarUrl || "Not set"}
+              value={profile.avatarUrl || "Not set — initials shown"}
               mono
             />
           </div>
