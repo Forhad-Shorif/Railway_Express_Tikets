@@ -522,3 +522,144 @@ export const PASSENGER_CLASS_OPTIONS = [
   "S_Chair (Shovon Chair)",
   "F_Berth (First Berth)",
 ];
+
+export type SavedPassengerType = "ADULT" | "CHILD" | "SENIOR" | "STUDENT";
+
+export const SAVED_PASSENGER_TYPES: SavedPassengerType[] = [
+  "ADULT",
+  "CHILD",
+  "SENIOR",
+  "STUDENT",
+];
+
+export const SAVED_PASSENGER_GENDERS = [
+  "Prefer not to say",
+  "Male",
+  "Female",
+  "Other",
+];
+
+export interface SavedPassengerRecord {
+  id: string;
+  fullName: string;
+  type: SavedPassengerType;
+  age?: number;
+  gender: string;
+  phone?: string;
+  contactEmail?: string;
+  archived: boolean;
+  updatedAt: string;
+}
+
+// Sample companion records for the saved-passengers demo; no identity documents are stored.
+export const PASSENGER_SAVED_PASSENGERS: SavedPassengerRecord[] = [
+  {
+    id: "SP-01",
+    fullName: "Nusrat Jahan",
+    type: "ADULT",
+    age: 29,
+    gender: "Female",
+    phone: "01812345678",
+    contactEmail: "nusrat.jahan@example.com",
+    archived: false,
+    updatedAt: "2026-11-28",
+  },
+  {
+    id: "SP-02",
+    fullName: "Rayan Ahmed",
+    type: "CHILD",
+    age: 8,
+    gender: "Male",
+    archived: false,
+    updatedAt: "2026-10-14",
+  },
+  {
+    id: "SP-03",
+    fullName: "Kamal Uddin",
+    type: "SENIOR",
+    age: 66,
+    gender: "Male",
+    phone: "01911223344",
+    contactEmail: "01911223344",
+    archived: false,
+    updatedAt: "2026-09-02",
+  },
+  {
+    id: "SP-04",
+    fullName: "Farhan Hossain",
+    type: "STUDENT",
+    age: 21,
+    gender: "Male",
+    archived: true,
+    updatedAt: "2026-08-19",
+  },
+];
+
+export interface PlannerWishlistItem {
+  id: string;
+  trainName: string;
+  trainNumber: string;
+  route: string;
+  className: string;
+}
+
+export const PASSENGER_PLANNER_WISHLIST: PlannerWishlistItem[] = [
+  {
+    id: "WL-01",
+    trainName: "Suborno Express",
+    trainNumber: "701",
+    route: "DAC ↔ CGP",
+    className: "Snigdha",
+  },
+  {
+    id: "WL-02",
+    trainName: "Parabat Express",
+    trainNumber: "709",
+    route: "DAC ↔ SYL",
+    className: "S_Chair",
+  },
+];
+
+export interface PlannerSavedSearch {
+  id: string;
+  fromCity: string;
+  fromCode: string;
+  toCity: string;
+  toCode: string;
+  date: string;
+  className: string;
+  passengers: number;
+}
+
+export const PASSENGER_PLANNER_SAVED_SEARCHES: PlannerSavedSearch[] = [
+  {
+    id: "SS-01",
+    fromCity: "Dhaka",
+    fromCode: "DAC",
+    toCity: "Khulna",
+    toCode: "KHL",
+    date: "14 Dec 2026",
+    className: "Snigdha",
+    passengers: 2,
+  },
+];
+
+export interface PlannerTravelPlan {
+  id: string;
+  title: string;
+  date: string;
+  route?: string;
+  note?: string;
+  reminder: boolean;
+}
+
+export const PASSENGER_PLANNER_TRAVEL_PLANS: PlannerTravelPlan[] = [
+  {
+    id: "TP-01",
+    title: "Sylhet Tea Valley Weekend",
+    date: "20 Dec 2026",
+    route: "Dhaka → Sylhet",
+    note: "Reminder set for 24h & 4h before departure (Asia/Dhaka)",
+    reminder: true,
+  },
+];

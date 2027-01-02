@@ -11,7 +11,7 @@
 | `(Service)/layout.tsx` + routes | Shared Navbar/Footer layout; `/schedules`, `/train-status`, `/notices`, `/refunds`, `/support`, `/privacy`, `/securtiy` (+ `/security` alias), `/terms`, `/routes` (`?to=` filter), `/trains` implemented with labelled demo data. |
 | `dashboard/layout.tsx` | Shared sidebar/topbar shell + `requireServerUser()`. |
 | `/dashboard` | Server redirect to role dashboard (auth forms redirect directly to the role dashboard). |
-| `/dashboard/passengers` | `requireServerRole("passengers")`; overview + nested `/bookings`, `/invoices`, `/saved`, `/support`, `/profile` demo pages with labelled sample data (`lib/passenger-data.ts`); mutations local-only except live Better Auth password update on `/profile`. |
+| `/dashboard/passengers` | `requireServerRole("passengers")`; overview + nested `/bookings`, `/invoices`, `/saved`, `/travelers`, `/planner`, `/support`, `/profile` demo pages with labelled sample data (`lib/passenger-data.ts`); mutations local-only except live Better Auth password update on `/profile`. |
 | `/profile` | `requireServerUser()`; redirects passengers → `/dashboard/passengers/profile`, other roles → own dashboard home. |
 | `/dashboard/operators` | `requireServerRole("operators")` + shared shell; overview + nested `/trains`, `/schedules`, `/bookings`, `/passengers`, `/support` demo pages using labelled sample data (no APIs). |
 | `/dashboard/admin` | `requireServerRole("admin")` + placeholder page. |

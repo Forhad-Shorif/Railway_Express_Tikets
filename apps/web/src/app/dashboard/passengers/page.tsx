@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Bookmark,
   CalendarCheck2,
+  CalendarClock,
   CheckCircle2,
   Clock,
   CreditCard,
@@ -14,6 +15,7 @@ import {
   ShieldCheck,
   Ticket,
   TrainFront,
+  UsersRound,
   XCircle,
 } from "lucide-react";
 
@@ -335,6 +337,26 @@ export default function PassengerOverviewPage() {
               <span className="inline-flex items-center gap-2">
                 <CreditCard className="h-4 w-4 text-dark-primary" aria-hidden="true" />
                 Payments & invoices
+              </span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/dashboard/passengers/planner"
+              className="flex items-center justify-between gap-2 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low px-3.5 py-2.5 font-label text-label-md text-dark-on-surface transition-colors hover:border-dark-primary/50 hover:text-dark-primary"
+            >
+              <span className="inline-flex items-center gap-2">
+                <CalendarClock className="h-4 w-4 text-dark-primary" aria-hidden="true" />
+                Travel planner &amp; wishlist
+              </span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/dashboard/passengers/travelers"
+              className="flex items-center justify-between gap-2 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low px-3.5 py-2.5 font-label text-label-md text-dark-on-surface transition-colors hover:border-dark-primary/50 hover:text-dark-primary"
+            >
+              <span className="inline-flex items-center gap-2">
+                <UsersRound className="h-4 w-4 text-dark-primary" aria-hidden="true" />
+                Saved travelers
               </span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
