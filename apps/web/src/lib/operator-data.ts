@@ -167,6 +167,7 @@ export interface OperatorSchedule {
   trainName: string;
   trainNumber: string;
   date: string;
+  serviceDate: string;
   fromCity: string;
   fromCode: string;
   toCity: string;
@@ -188,6 +189,7 @@ export const OPERATOR_SCHEDULES: OperatorSchedule[] = [
     trainName: "Suborno Express",
     trainNumber: "701",
     date: "05 Dec 2026",
+    serviceDate: "2026-12-05",
     fromCity: "Dhaka",
     fromCode: "DAC",
     toCity: "Chattogram",
@@ -212,6 +214,7 @@ export const OPERATOR_SCHEDULES: OperatorSchedule[] = [
     trainName: "Parabat Express",
     trainNumber: "709",
     date: "06 Dec 2026",
+    serviceDate: "2026-12-06",
     fromCity: "Dhaka",
     fromCode: "DAC",
     toCity: "Sylhet",
@@ -236,6 +239,7 @@ export const OPERATOR_SCHEDULES: OperatorSchedule[] = [
     trainName: "Sundarban Express",
     trainNumber: "725",
     date: "05 Dec 2026",
+    serviceDate: "2026-12-05",
     fromCity: "Dhaka",
     fromCode: "DAC",
     toCity: "Khulna",
@@ -260,6 +264,7 @@ export const OPERATOR_SCHEDULES: OperatorSchedule[] = [
     trainName: "Mohanagar Godhuli",
     trainNumber: "703",
     date: "05 Dec 2026",
+    serviceDate: "2026-12-05",
     fromCity: "Chattogram",
     fromCode: "CGP",
     toCity: "Dhaka",
@@ -276,6 +281,34 @@ export const OPERATOR_SCHEDULES: OperatorSchedule[] = [
       { sequence: 2, code: "CML", station: "Cumilla", arrival: "18:10", departure: "18:13" },
       { sequence: 3, code: "DAC", station: "Dhaka Kamalapur", arrival: "21:40" },
     ],
+  },
+];
+
+export interface OperatorScheduleChange {
+  id: string;
+  scheduleId: string;
+  title: string;
+  detail: string;
+  status: "pending_approval" | "applied";
+  impact: string;
+}
+
+export const OPERATOR_SCHEDULE_CHANGES: OperatorScheduleChange[] = [
+  {
+    id: "CHG-709",
+    scheduleId: "SCH-709-1206",
+    title: "Schedule departure offset · Parabat Express (709)",
+    detail: "06 Dec 2026 · Departure +15m (06:20 → 06:35)",
+    status: "pending_approval",
+    impact: "Notifies 142 confirmed bookings after approval.",
+  },
+  {
+    id: "CHG-725",
+    scheduleId: "SCH-725-1205",
+    title: "Platform reassignment · Sundarban Express (725)",
+    detail: "05 Dec 2026 · DAC Platform 4 → Platform 6",
+    status: "applied",
+    impact: "Operational note logged; no fare impact.",
   },
 ];
 
