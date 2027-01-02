@@ -312,7 +312,7 @@ export const OPERATOR_SCHEDULE_CHANGES: OperatorScheduleChange[] = [
   },
 ];
 
-export type OperatorBookingStatus = "confirmed" | "pending_review" | "cancelled";
+export type OperatorBookingStatus = "confirmed" | "checked_in" | "pending_review" | "cancelled";
 export type OperatorPaymentStatus = "paid" | "refunded" | "pending";
 
 export interface OperatorBooking {
