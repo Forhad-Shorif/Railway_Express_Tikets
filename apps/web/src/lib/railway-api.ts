@@ -5,6 +5,7 @@ import type {
   ApiEnvelope,
   BookingRecord,
   PublicCatalog,
+  PublicSchedulesResponse,
   ScheduleAvailability,
   TrainSearchResponse,
 } from "./railway-types";
@@ -64,6 +65,13 @@ export function searchTrains(params: {
     query.set("coachType", params.coachType);
   }
   return requestJson<TrainSearchResponse>(`/api/v1/trains/search?${query.toString()}`);
+}
+
+export function getPublicSchedules(
+  date?: string,
+): Promise<FetchResult<PublicSchedulesResponse>> {
+  const query = date ? `?date=${encodeURIComponent(date)}` : "";
+  return requestJson<PublicSchedulesResponse>(`/api/v1/schedules${query}`);
 }
 
 export function getScheduleAvailability(

@@ -7,6 +7,15 @@ const objectId = z
 
 export const scheduleIdParamsSchema = z.strictObject({ id: objectId });
 
+// Public schedules board query — optional Dhaka calendar date (defaults to today).
+export const publicSchedulesQuerySchema = z.strictObject({
+  date: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD date")
+    .optional(),
+});
+
 // Public search query — direct routes only, 1–8 passengers, optional class filter.
 export const trainSearchQuerySchema = z.strictObject({
   fromStationId: objectId,

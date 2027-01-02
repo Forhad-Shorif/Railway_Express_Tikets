@@ -24,12 +24,14 @@ import {
   toServiceDate,
 } from "../../utils/railway.js";
 import type {
+  publicSchedulesQuerySchema,
   scheduleAvailabilityQuerySchema,
   trainSearchQuerySchema,
 } from "./catalog.schema.js";
 
 type TrainSearchQuery = z.infer<typeof trainSearchQuerySchema>;
 type AvailabilityQuery = z.infer<typeof scheduleAvailabilityQuerySchema>;
+type PublicSchedulesQuery = z.infer<typeof publicSchedulesQuerySchema>;
 
 interface RouteStopLike {
   stationId: Types.ObjectId;
@@ -549,5 +551,159 @@ export async function getScheduleAvailability(
     passengers: query.passengers,
     stops,
     classes,
+  };
+}
+
+// Public timetable board for one Dhaka date — full-route schedules with class fares/availability.
+export async function listPublicSchedules(query: PublicSchedulesQuery) {
+  const today = getDhakaDateString();
+  const date = query.date ? parseDateString(query.date) : today;
+  if (date < today) {
+    throw new AppError("Date cannot be in the past", 400);
+  }
+
+  const schedules = await ScheduleModel.find({
+    serviceDate: toServiceDate(date),
+    status: { $in: ["SCHEDULED", "DELAYED"] },
+  })
+    .sort({ departureAt: 1 })
+    .lean();
+
+  if (schedules.length === 0) {
+    return {
+      timezone: "Asia/Dhaka",
+      date,
+      summary: { schedules: 0, trains: 0, routes: 0, bookable: 0 },
+      schedules: [],
+    };
+  }
+
+  const [trains, routes, inventories] = await Promise.all([
+    TrainModel.find({
+      _id: { $in: [...new Set(schedules.map((schedule) => String(schedule.trainId)))] },
+      isActive: true,
+    }).lean(),
+    RouteModel.find({
+      _id: { $in: [...new Set(schedules.map((schedule) => String(schedule.routeId)))] },
+    }).lean(),
+    SeatInventoryModel.find({
+      scheduleId: { $in: schedules.map((schedule) => schedule._id) },
+    }).lean(),
+  ]);
+
+  const trainMap = new Map(trains.map((train) => [String(train._id), train]));
+  const routeMap = new Map(routes.map((route) => [String(route._id), route]));
+
+  const inventoryMap = new Map<string, typeof inventories>();
+  for (const inventory of inventories) {
+    const key = String(inventory.scheduleId);
+    const list = inventoryMap.get(key) ?? [];
+    list.push(inventory);
+    inventoryMap.set(key, list);
+  }
+
+  const allStopStationIds = routes.flatMap((route) =>
+    route.stops.map((stop) => String(stop.stationId)),
+  );
+  const stopStations = await StationModel.find({
+    _id: { $in: [...new Set(allStopStationIds)] },
+    isActive: true,
+  }).lean();
+  const stopStationMap = new Map(
+    stopStations.map((station) => [String(station._id), station]),
+  );
+
+  const now = Date.now();
+  const scheduleViews: Array<Record<string, unknown>> = [];
+  const routeKeys = new Set<string>();
+
+  for (const schedule of schedules) {
+    const train = trainMap.get(String(schedule.trainId));
+    const route = routeMap.get(String(schedule.routeId));
+    if (!train || !route) continue;
+
+    const ordered = [...route.stops].sort((a, b) => a.stopOrder - b.stopOrder);
+    if (ordered.length < 2) continue;
+
+    const origin = stopStationMap.get(String(ordered[0].stationId));
+    const destination = stopStationMap.get(
+      String(ordered[ordered.length - 1].stationId),
+    );
+    if (!origin || !destination) continue;
+
+    const totalDistanceKm = Math.max(
+      0,
+      (ordered[ordered.length - 1].distanceKm ?? 0) - (ordered[0].distanceKm ?? 0),
+    );
+    const futureDeparture = schedule.departureAt.getTime() > now;
+    const classes = (inventoryMap.get(String(schedule._id)) ?? [])
+      .sort((a, b) => coachTypeSortIndex(a.coachType) - coachTypeSortIndex(b.coachType))
+      .map((inventory) => {
+        const farePerPassenger = calculateSegmentFare(
+          inventory.fare,
+          Math.max(1, totalDistanceKm),
+          Math.max(1, totalDistanceKm),
+        );
+        return {
+          coachType: inventory.coachType,
+          coachLabel: getCoachMeta(inventory.coachType).label,
+          farePerPassenger,
+          availableSeats: inventory.availableSeats,
+          totalSeats: inventory.totalSeats,
+          bookable: futureDeparture && inventory.availableSeats >= 1,
+        };
+      });
+    const bookable = classes.some((coachClass) => coachClass.bookable);
+    const routeKey = `${String(origin._id)}-${String(destination._id)}`;
+    routeKeys.add(routeKey);
+
+    scheduleViews.push({
+      scheduleId: String(schedule._id),
+      status: schedule.status,
+      bookable,
+      journeyDate: fromServiceDate(schedule.serviceDate),
+      train: {
+        id: String(train._id),
+        number: train.trainNumber,
+        nameEn: train.nameEn,
+        nameBn: train.nameBn,
+        type: train.trainType,
+      },
+      fromStation: stationView(origin),
+      toStation: stationView(destination),
+      departureAt: schedule.departureAt.toISOString(),
+      arrivalAt: schedule.arrivalAt.toISOString(),
+      departureTime: formatDhakaTime(schedule.departureAt),
+      arrivalTime: formatDhakaTime(schedule.arrivalAt),
+      arrivalDayOffset: getDhakaDayOffset(schedule.serviceDate, schedule.arrivalAt),
+      durationMinutes: getDurationMinutes(schedule.departureAt, schedule.arrivalAt),
+      fullRouteDistanceKm: totalDistanceKm,
+      stops: ordered.map((stop) => {
+        const station = stopStationMap.get(String(stop.stationId));
+        return {
+          stationId: String(stop.stationId),
+          code: station?.stationCode ?? "",
+          nameEn: station?.nameEn ?? "",
+          nameBn: station?.nameBn ?? "",
+          stopOrder: stop.stopOrder,
+          arrivalTime: stop.arrivalTime ?? null,
+          departureTime: stop.departureTime ?? null,
+          dayOffset: stop.dayOffset ?? 0,
+        };
+      }),
+      classes,
+    });
+  }
+
+  return {
+    timezone: "Asia/Dhaka",
+    date,
+    summary: {
+      schedules: scheduleViews.length,
+      trains: new Set(scheduleViews.map((view) => (view.train as { id: string }).id)).size,
+      routes: routeKeys.size,
+      bookable: scheduleViews.filter((view) => view.bookable).length,
+    },
+    schedules: scheduleViews,
   };
 }

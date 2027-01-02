@@ -106,6 +106,52 @@ export interface TrainSearchResponse {
   results: TrainSearchResult[];
 }
 
+export interface PublicScheduleStop {
+  stationId: string;
+  code: string;
+  nameEn: string;
+  nameBn: string;
+  stopOrder: number;
+  arrivalTime: string | null;
+  departureTime: string | null;
+  dayOffset: number;
+}
+
+export interface PublicScheduleClass {
+  coachType: string;
+  coachLabel: string;
+  farePerPassenger: number;
+  availableSeats: number;
+  totalSeats: number;
+  bookable: boolean;
+}
+
+export interface PublicSchedule {
+  scheduleId: string;
+  status: string;
+  bookable: boolean;
+  journeyDate: string;
+  train: TrainSummary;
+  fromStation: StationSummary;
+  toStation: StationSummary;
+  departureAt: string;
+  arrivalAt: string;
+  departureTime: string;
+  arrivalTime: string;
+  arrivalDayOffset: number;
+  durationMinutes: number;
+  fullRouteDistanceKm: number;
+  stops: PublicScheduleStop[];
+  classes: PublicScheduleClass[];
+}
+
+export interface PublicSchedulesResponse {
+  timezone: string;
+  date: string;
+  summary: { schedules: number; trains: number; routes: number; bookable: number };
+  schedules: PublicSchedule[];
+}
+
 export interface ScheduleAvailability {
   scheduleId: string;
   status: string;
