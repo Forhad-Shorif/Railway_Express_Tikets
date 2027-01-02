@@ -26,7 +26,7 @@ Canonical docs: `USER` (Passenger), `OPERATOR`, `ADMIN`. Current API DB/web valu
 | Roles/operators/station master/reports | No | Optional read-only/limited | Yes |
 
 - Public signup always passenger; privileged roles admin-assigned via backend only. Default deny; frontend guards/nav hiding are UX only, API authorization is mandatory.
-- Current routes: `/dashboard` role redirect; `/dashboard/passengers`, `/dashboard/operators`, `/dashboard/admin` (guards + placeholder pages). Admin guard requires exact `admin`. Planned features: 27.
+- Current routes: `/dashboard` role redirect; `/dashboard/operators` has overview + nested demo pages with labelled sample data and local-only actions (no APIs); `/dashboard/passengers` and `/dashboard/admin` are guard + placeholder pages. Admin guard requires exact `admin`. Planned features: 27.
 
 ## 3. API & data
 - Envelopes as built: success `{ success: true, data }`; error `{ success: false, error: { message } }`. Planned `meta`, `error.code`, `error.details` are unavailable; parse defensively.

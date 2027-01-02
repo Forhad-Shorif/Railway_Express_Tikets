@@ -30,9 +30,9 @@ Cross-cutting: edit dialogs listed above are specified in 19; email previews in 
 | Design foundation, shell, toast, theme, 404 | 18, 22, 23 | Partial: root layout/fonts/theme, shadcn primitives, Figma-style Navbar/Footer, public components, dashboard shell, toast, custom 404 |
 | Home public page | 11 | Static UI at `/`; search not wired; home links resolve to public pages; `/dashboard/passengers/bookings` still placeholder |
 | Auth screens + sign-out | 12 | Implemented: password dry-check + email OTP sign-in; signup OTP verify auto-session; no browser credential storage |
-| Server session/guards/layouts | 20, 21 | Implemented: `/api/v1/me` helper, `/dashboard` role redirect, 3 role guards; pages placeholder |
+| Server session/guards/layouts | 20, 21 | Implemented: `/api/v1/me` helper, `/dashboard` role redirect, 3 role guards; operator pages built as demo; passenger/admin placeholder |
 | Passenger booking/seats/payment/tickets/profile/support | 13–15 | Not started (no APIs/pages) |
-| Operator workflows | 06–10 | `/dashboard/operators` shell/guard placeholder only |
+| Operator workflows | 06–10 | Guard + demo pages: `/dashboard/operators` overview, `/trains`, `/schedules`, `/bookings`, `/passengers`, `/support` with labelled sample data and local-only actions; no operator APIs |
 | Admin workflows | 01–05 | `/dashboard/admin` shell/guard placeholder only |
 | Public info pages | 16 | `/support`, `/refunds`, `/privacy`, `/securtiy` (+ `/security` alias), `/terms` built with demo labels; `/railway-rules` not built |
 | Schedules/status/notices | 17 | `/schedules`, `/train-status`, `/notices` built with labelled demo data; live APIs pending |

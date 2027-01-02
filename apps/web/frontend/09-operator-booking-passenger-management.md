@@ -1,6 +1,6 @@
 # Frontend 09 — Operator Booking & Passenger Management
 
-**Status:** Not implemented. No operator booking/passenger pages or APIs exist; `/dashboard/operators` shell placeholder only.
+**Status:** Demo implementations at `/dashboard/operators/bookings` and `/dashboard/operators/passengers` (`BookingsManager.tsx`, `PassengersManager.tsx`). Bookings: tabs/search/local pagination, detail panel, edit dialog with reason requirement, local approve-release action, and permissioned payment-verification sample list. Passengers: manifest selector, coach filter/search, masked IDs/phones, and local boarded toggle. No APIs, audit persistence, or refunds.
 
 **Figma:** `operator_booking_management_world_railway`, `operator_passenger_management_world_railway`.
 

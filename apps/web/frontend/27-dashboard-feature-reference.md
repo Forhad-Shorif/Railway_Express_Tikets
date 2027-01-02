@@ -7,12 +7,12 @@
 |---|---|
 | `/dashboard` | Requires login; redirects by role. |
 | `/dashboard/passengers` | `requireServerRole("passengers")` + shared `DashboardLayout`; placeholder page. |
-| `/dashboard/operators` | `requireServerRole("operators")`; placeholder page. |
+| `/dashboard/operators` | `requireServerRole("operators")`; overview + nested `/trains`, `/schedules`, `/bookings`, `/passengers`, `/support` demo pages with labelled sample data (`lib/operator-data.ts`); mutations local-only. |
 | `/dashboard/admin` | `requireServerRole("admin")`; placeholder page. |
 
 - `/dashboard/layout.tsx` runs `requireServerUser()` → `/sign-in`; `(authentication)/layout.tsx` sends logged-in users to their dashboard. Role from API `/api/v1/me`; `getRole` normalizes singular/plural; unknown → `/`; mismatch → own dashboard. Admin guard currently requires exact `admin`.
 - Guards are UX only; API `requireAuth` + `requireRole` + future ownership/scope checks are authoritative. Role changes: Admin-only, audited, anti-self-escalation/last-admin protected (backend pending).
-- Canonical docs `USER`/`OPERATOR`/`ADMIN`; current code/DB/paths use lowercase plural values. No dashboard data APIs or nested pages exist yet.
+- Canonical docs `USER`/`OPERATOR`/`ADMIN`; current code/DB/paths use lowercase plural values. No dashboard data APIs exist yet; operator pages run on local sample data and pending/occupancy/status text is illustrative only.
 
 ## 2. Passenger dashboard (target)
 - **Shell:** sidebar Dashboard, My Bookings, Travel Planner, Support; topbar Notifications, Messages, Wishlist, Profile menu (My Profile, Account Settings, Security Settings, Logout).
@@ -68,5 +68,6 @@
 | Area | State |
 |---|---|
 | `/dashboard` role redirect + shared shell/auth guard | Implemented |
-| `/dashboard/passengers`, `/dashboard/operators`, `/dashboard/admin` | Guard + placeholder page only |
+| `/dashboard/operators/*` | Guard + overview and workflow pages with labelled sample data; local-only mutations; APIs pending |
+| `/dashboard/passengers`, `/dashboard/admin` | Guard + placeholder page only |
 | Role pages/APIs, payments, planner, notifications, support, reviews | Not started |

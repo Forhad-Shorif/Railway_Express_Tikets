@@ -1,6 +1,6 @@
 # Frontend 06 — Operator Dashboard Shell
 
-**Status:** Guard + placeholder only. Actual route is `/dashboard/operators` (plural) with `operators/layout.tsx` (`requireServerRole("operators")` + shared `DashboardLayout`); page is a stub. No operator summary APIs/nested pages; sidebar links are missing routes. Admin is not implicitly included.
+**Status:** Overview page implemented at `/dashboard/operators` with labelled sample data (`apps/web/src/lib/operator-data.ts`); nested operator pages exist with local demo state. Role guard stays in `operators/layout.tsx` (`requireServerRole("operators")` + shared `DashboardLayout`); admin is not implicitly included. No operator summary APIs are connected; actions and changes stay in the browser tab.
 
 **Figma:** `operator_dashboard_world_railway`.
 

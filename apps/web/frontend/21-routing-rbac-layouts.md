@@ -12,9 +12,9 @@
 | `dashboard/layout.tsx` | Shared sidebar/topbar shell + `requireServerUser()`. |
 | `/dashboard` | Server redirect to role dashboard. |
 | `/dashboard/passengers` | `requireServerRole("passengers")` + placeholder page. |
-| `/dashboard/operators` | `requireServerRole("operators")` + placeholder page. |
+| `/dashboard/operators` | `requireServerRole("operators")` + shared shell; overview + nested `/trains`, `/schedules`, `/bookings`, `/passengers`, `/support` demo pages using labelled sample data (no APIs). |
 | `/dashboard/admin` | `requireServerRole("admin")` + placeholder page. |
-| `not-found.tsx` | Custom 404. No 403/500 pages, `/trains/search`, `/railway-rules` or nested dashboard pages yet. |
+| `not-found.tsx` | Custom 404. No 403/500 pages, `/trains/search`, `/railway-rules`, or nested passenger/admin dashboard pages yet. |
 
 ## Guards and redirects
 - Roles: canonical docs `USER` (Passenger), `OPERATOR`, `ADMIN`; actual API DB/web values `passenger(s)`/`operator(s)`/`admin`; paths use **plural** `/dashboard/passengers`, `/dashboard/operators`, `/dashboard/admin` (not old `/dashboard/passenger/*`, `/operator`, `/admin` examples). Web normalizes singular/plural defensively.

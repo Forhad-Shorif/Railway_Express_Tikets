@@ -1,6 +1,6 @@
 # Frontend 07 — Operator Train Management
 
-**Status:** Not implemented. No operator train pages or APIs exist; `/dashboard/operators` shell placeholder only.
+**Status:** Demo implementation at `/dashboard/operators/trains` (`components/Dashboards/Operator/TrainsManager.tsx`): sample roster with search/status filters, create/edit form (metadata, route/timing, coach rows), inline validation, unique train number check, and delete confirmation. Local state only; no operator API persistence; bilingual names and server-side checks remain target work.
 
 **Figma:** `operator_train_management_world_railway`, `edit_posted_train_dialog_shadcn_world_railway`.
 

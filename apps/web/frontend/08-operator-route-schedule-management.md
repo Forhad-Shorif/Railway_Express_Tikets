@@ -1,6 +1,6 @@
 # Frontend 08 — Operator Route & Schedule Management
 
-**Status:** Not implemented. No operator route/schedule pages or APIs exist; `/dashboard/operators` shell placeholder only.
+**Status:** Demo implementation at `/dashboard/operators/schedules` (`components/Dashboards/Operator/SchedulesManager.tsx`): schedule list, ordered stop timeline with day offsets, create/edit dialog with searchable station add/reorder/remove, chronology and origin/destination validation, local publish workflow for sample changes, and linked sample coach snapshot. No operator API, fare editing, reminder recalculation, or passenger notifications yet.
 
 **Figma:** `operator_schedule_management_world_railway`, `train_schedules_world_railway`, `edit_schedule_booking_dialog_shadcn_world_railway`.
 
