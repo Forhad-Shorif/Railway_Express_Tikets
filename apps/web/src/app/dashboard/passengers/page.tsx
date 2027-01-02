@@ -38,7 +38,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Passenger Dashboard | World Railway",
-  description: "Sample passenger overview with journeys, tickets, payments, and support.",
+  description: "Passenger overview with sample journey widgets and live booking access.",
 };
 
 const STATUS_TONE: Record<PassengerBookingStatus, PassengerTone> = {
@@ -121,8 +121,9 @@ export default function PassengerOverviewPage() {
       />
 
       <DemoBanner>
-        Sample passenger dashboard — journeys, tickets, payments, and support details are static
-        demo records. No live booking, payment, or ticketing API is connected in the browser.
+        Overview cards, the next journey, payments, and travel profile below are sample records.
+        Live ticket search, booking, tickets, and cancellation are available from My Bookings and
+        the home page search.
       </DemoBanner>
 
       {/* Summary metrics */}

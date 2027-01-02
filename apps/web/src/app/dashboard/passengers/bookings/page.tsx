@@ -4,7 +4,7 @@ import BookingsManager from "@/components/Dashboards/Passenger/BookingsManager";
 
 export const metadata: Metadata = {
   title: "My Bookings | World Railway",
-  description: "Sample passenger booking wallet with tickets, filters, and demo-only actions.",
+  description: "Live passenger bookings with ticket records and cancellation.",
 };
 
 export default function PassengerBookingsPage() {
