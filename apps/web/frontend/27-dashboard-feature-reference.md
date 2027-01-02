@@ -6,13 +6,13 @@
 | Route | State |
 |---|---|
 | `/dashboard` | Requires login; redirects by role. |
-| `/dashboard/passengers` | `requireServerRole("passengers")` + shared `DashboardLayout`; placeholder page. |
+| `/dashboard/passengers` | `requireServerRole("passengers")` + shared `DashboardLayout`; overview + nested `/bookings`, `/invoices`, `/saved`, `/support` demo pages with labelled sample data (`lib/passenger-data.ts`); mutations local-only. |
 | `/dashboard/operators` | `requireServerRole("operators")`; overview + nested `/trains`, `/schedules`, `/bookings`, `/passengers`, `/support` demo pages with labelled sample data (`lib/operator-data.ts`); mutations local-only. |
 | `/dashboard/admin` | `requireServerRole("admin")`; placeholder page. |
 
 - `/dashboard/layout.tsx` runs `requireServerUser()` → `/sign-in`; `(authentication)/layout.tsx` sends logged-in users to their dashboard. Role from API `/api/v1/me`; `getRole` normalizes singular/plural; unknown → `/`; mismatch → own dashboard. Admin guard currently requires exact `admin`.
 - Guards are UX only; API `requireAuth` + `requireRole` + future ownership/scope checks are authoritative. Role changes: Admin-only, audited, anti-self-escalation/last-admin protected (backend pending).
-- Canonical docs `USER`/`OPERATOR`/`ADMIN`; current code/DB/paths use lowercase plural values. No dashboard data APIs exist yet; operator pages run on local sample data and pending/occupancy/status text is illustrative only.
+- Canonical docs `USER`/`OPERATOR`/`ADMIN`; current code/DB/paths use lowercase plural values. No dashboard data APIs exist yet; operator and passenger pages run on local sample data (`lib/operator-data.ts`, `lib/passenger-data.ts`) and pending/occupancy/status/payment text is illustrative only.
 
 ## 2. Passenger dashboard (target)
 - **Shell:** sidebar Dashboard, My Bookings, Travel Planner, Support; topbar Notifications, Messages, Wishlist, Profile menu (My Profile, Account Settings, Security Settings, Logout).
@@ -21,6 +21,7 @@
 - **Profile/security:** edit personal info/emergency contact/preferences + password/verification links; updates cannot change role, verified email state or payment flag.
 - **Payments:** history, transactions, refunds (mock/manual labelled). **Support:** own tickets/conversations/reports/replies. **Reviews (optional):** only after completed journey.
 - **Saved items:** wishlist/saved searches/travel planner (§5).
+- **Current demo pages:** overview, bookings, payments/refunds, saved routes, support/reviews with labelled sample data and local-only actions; profile edit, saved passengers, travel planner, wishlist/saved searches, notifications/messages remain unbuilt.
 - **Planned APIs (owner-scoped):** `/api/v1/user/dashboard-summary`; own bookings; `/api/v1/me/profile`, `/payments`, `/refunds`, `/notifications`, `/messages`, `/wishlist`, `/saved-searches`, `/travel-plans`, `/support/tickets`, `/reviews`.
 - **Reuse data:** `bookings`, `tickets`, `payments`, `refunds`, `userProfiles`, `wishlistItems`, `savedSearches`, `travelPlans`, `notifications`, `conversations/messages`, `supportTickets`, `reviews`; no duplicate booking/payment collections.
 
@@ -69,5 +70,6 @@
 |---|---|
 | `/dashboard` role redirect + shared shell/auth guard | Implemented |
 | `/dashboard/operators/*` | Guard + overview and workflow pages with labelled sample data; local-only mutations; APIs pending |
-| `/dashboard/passengers`, `/dashboard/admin` | Guard + placeholder page only |
+| `/dashboard/passengers/*` | Guard + overview (`/`), bookings/ticket pass (`/bookings`), payments/refunds (`/invoices`), saved routes (`/saved`), support/reviews (`/support`) demo pages with labelled sample data; local-only mutations; APIs pending |
+| `/dashboard/admin` | Guard + placeholder page only |
 | Role pages/APIs, payments, planner, notifications, support, reviews | Not started |
