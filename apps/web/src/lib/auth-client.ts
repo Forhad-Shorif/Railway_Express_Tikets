@@ -9,6 +9,16 @@ import { API_BASE } from "@/lib/api"
 // Re-export: Sign-In-Form er moto direct import chole jay.
 export { API_BASE }
 
+// Maps the Better Auth role string to its dashboard home path.
+// Used after sign-in/verification because `/dashboard` no longer has a page.
+export function getDashboardPathForRole(role?: string | null): string {
+  const value = String(role ?? "").toLowerCase()
+  if (value === "operators" || value === "operator") return "/dashboard/operators"
+  if (value === "admin") return "/dashboard/admin"
+  if (value === "passengers" || value === "passenger") return "/dashboard/passengers"
+  return "/"
+}
+
 export const authClient = createAuthClient({
   baseURL: API_BASE,
   // Cookie cross-origin pathate gele `credentials: "include"` MUST.

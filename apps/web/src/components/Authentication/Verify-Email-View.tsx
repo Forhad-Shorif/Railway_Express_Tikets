@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 
-import { authClient } from "@/lib/auth-client";
+import { authClient, getDashboardPathForRole } from "@/lib/auth-client";
 import { isValidOtp } from "@/lib/validators";
 import { showToast } from "@/lib/utils/toast";
 
@@ -55,7 +55,7 @@ const VerifyEmailView = () => {
 
     setLoading(true);
     try {
-      const { error } = await authClient.emailOtp.verifyEmail({
+      const { data, error } = await authClient.emailOtp.verifyEmail({
         email,
         otp: otp.trim(),
       });
@@ -69,9 +69,8 @@ const VerifyEmailView = () => {
       // Figma script: badge Pending → Verified, input + actions row hide.
       setVerified(true);
 
-      // API verify-email response-ei session cookie set kore
-      // (autoSignInAfterVerification), tai extra password/sign-in lage na.
-      router.push("/dashboard");
+      // Auto sign-in sets the session cookie, so go straight to the role dashboard.
+      router.push(getDashboardPathForRole(data?.user?.role));
       router.refresh();
     } catch {
       showToast.error("Something went wrong. Please try again.");

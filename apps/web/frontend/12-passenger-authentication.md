@@ -8,17 +8,17 @@
 | Route | Component | Behavior |
 |---|---|---|
 | `/sign-up` | `Sign-Up-Form.tsx` | `authClient.signUp.email({ name, email, password, phone })`; client validation (email/BD phone/password); → `/verify-email?email=...`; never stores password in browser storage. |
-| `/verify-email` | `Verify-Email-View.tsx` | `emailOtp.verifyEmail({ email, otp })`; success → `/dashboard` (API `autoSignInAfterVerification` sets cookie); 30s resend cooldown. |
-| `/sign-in` | `Sign-In-Form.tsx` | Step 1: validate → `POST ${API_BASE}/api/v1/auth/verify-password` (no session) → `emailOtp.sendVerificationOtp({ type: "sign-in" })`. Step 2: `signIn.emailOtp` → safe `callbackUrl` or `/dashboard`; resend/back supported. |
+| `/verify-email` | `Verify-Email-View.tsx` | `emailOtp.verifyEmail({ email, otp })`; success → role dashboard via `getDashboardPathForRole(data.user.role)` (API `autoSignInAfterVerification` sets cookie); 30s resend cooldown. |
+| `/sign-in` | `Sign-In-Form.tsx` | Step 1: validate → `POST ${API_BASE}/api/v1/auth/verify-password` (no session) → `emailOtp.sendVerificationOtp({ type: "sign-in" })`. Step 2: `signIn.emailOtp` → safe `callbackUrl` or role dashboard via `getDashboardPathForRole(data.user.role)`; resend/back supported. |
 | `/forgot-password` | `Forgot-Password-View.tsx` | Email → `emailOtp.sendVerificationOtp({ type: "forget-password" })` → `/reset-password?email=...`. |
 | `/reset-password` | `Reset-Password.tsx` | 6-digit OTP + new password (≥8, confirm match) → `emailOtp.resetPassword` → success state → `/sign-in`; handles missing email / `state=expired`; resend supported. |
 | sign-out | `Sign-Out.tsx` | `SignOutProvider` + `useSignOutConfirm` + `SignOutButton` dialog in root layout → `authClient.signOut()` → toast → `/`. |
 
 ## Session & routing
-- `lib/auth-client.ts`: `createAuthClient({ baseURL: API_BASE, fetchOptions: { credentials: "include" }, plugins: [inferAdditionalFields(local user schema), emailOTPClient()] })`; re-exports `API_BASE`.
+- `lib/auth-client.ts`: `createAuthClient({ baseURL: API_BASE, fetchOptions: { credentials: "include" }, plugins: [inferAdditionalFields(local user schema), emailOTPClient()] })`; re-exports `API_BASE`; exports `getDashboardPathForRole(role)` → `/dashboard/passengers`, `/dashboard/operators`, `/dashboard/admin` or `/` for unknown role.
 - `lib/server-auth.ts`: server session via incoming `cookie` → `GET ${API_BASE}/api/v1/me` (`cache: "no-store"`), fail-closed `null`; web has no MongoDB or Better Auth server code.
 - `(authentication)/layout.tsx`: logged-in user redirected via `getDashboardPath(user.role)` to role dashboard.
-- `callbackUrl`: `isSafeInternalPath()` rejects non-`/` starts, `//host`, backslash, non-local origin; default `/dashboard` lets the role redirect choose destination.
+- `callbackUrl`: `isSafeInternalPath()` rejects non-`/` starts, `//host`, backslash, non-local origin; without a safe callback the client lands on the role dashboard from the sign-in/verify response.
 
 ## Rules & gaps
 - Generic auth errors, duplicate-submit disabled, accessible labels/focus, password-manager/autofill friendly; never store credentials/OTP/session tokens in browser storage.

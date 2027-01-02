@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 
-import { authClient, API_BASE } from "@/lib/auth-client";
+import { authClient, API_BASE, getDashboardPathForRole } from "@/lib/auth-client";
 import { isSafeInternalPath } from "@/lib/validators";
 import { showToast } from "@/lib/utils/toast";
 
@@ -131,7 +131,7 @@ const SignInPage = () => {
 
     setBusy(true);
     try {
-      const { error } = await authClient.signIn.emailOtp({
+      const { data, error } = await authClient.signIn.emailOtp({
         email: email.trim(),
         otp: code,
       });
@@ -140,13 +140,12 @@ const SignInPage = () => {
         return;
       }
 
-      // Success → /dashboard (role onujayi redirect hobe); callbackUrl
-      // shudhu safe internal path hole use hobe (open redirect block).
+      // Success → role dashboard; callbackUrl only when it is a safe internal path.
       const callbackUrl = searchParams.get("callbackUrl");
       const nextPath =
         callbackUrl && isSafeInternalPath(callbackUrl)
           ? callbackUrl
-          : "/dashboard";
+          : getDashboardPathForRole(data?.user?.role);
       router.push(nextPath);
       router.refresh();
     } catch {
