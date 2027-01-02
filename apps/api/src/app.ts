@@ -6,6 +6,8 @@ import { toNodeHandler } from "better-auth/node";
 import { auth } from "./config/auth.js";
 import { env } from "./config/env.js";
 import { apiV1Router } from "./routes/index.js";
+import { bookingRouter } from "./modules/bookings/booking.route.js";
+import { catalogRouter } from "./modules/catalog/catalog.route.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import { notFound } from "./middleware/not-found.js";
 
@@ -48,7 +50,10 @@ export function createApp() {
     res.json({ success: true, service: "railway-api" });
   });
 
-  // 4) Versioned REST modules — sob module routes/index.ts e wired (docs §5).
+  // 4) Versioned REST modules — public catalog/booking routers live here;
+  //    existing auth/master-data modules remain wired through routes/index.ts.
+  app.use("/api/v1", catalogRouter);
+  app.use("/api/v1", bookingRouter);
   app.use("/api/v1", apiV1Router);
 
   // 5) Kono route match na → 404 JSON, tarpor central error handler.
