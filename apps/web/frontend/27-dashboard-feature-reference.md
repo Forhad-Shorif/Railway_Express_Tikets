@@ -6,7 +6,8 @@
 | Route | State |
 |---|---|
 | `/dashboard` | Requires login; redirects by role. |
-| `/dashboard/passengers` | `requireServerRole("passengers")` + shared `DashboardLayout`; overview + nested `/bookings`, `/invoices`, `/saved`, `/support` demo pages with labelled sample data (`lib/passenger-data.ts`); mutations local-only. |
+| `/dashboard/passengers` | `requireServerRole("passengers")` + shared `DashboardLayout`; overview + nested `/bookings`, `/invoices`, `/saved`, `/support`, `/profile` demo pages with labelled sample data (`lib/passenger-data.ts`); mutations local-only except live Better Auth password update on `/profile`. |
+| `/profile` | Auth required; redirects to role profile (passengers → `/dashboard/passengers/profile`) or dashboard home. |
 | `/dashboard/operators` | `requireServerRole("operators")`; overview + nested `/trains`, `/schedules`, `/bookings`, `/passengers`, `/support` demo pages with labelled sample data (`lib/operator-data.ts`); mutations local-only. |
 | `/dashboard/admin` | `requireServerRole("admin")`; placeholder page. |
 
@@ -21,7 +22,7 @@
 - **Profile/security:** edit personal info/emergency contact/preferences + password/verification links; updates cannot change role, verified email state or payment flag.
 - **Payments:** history, transactions, refunds (mock/manual labelled). **Support:** own tickets/conversations/reports/replies. **Reviews (optional):** only after completed journey.
 - **Saved items:** wishlist/saved searches/travel planner (§5).
-- **Current demo pages:** overview, bookings, payments/refunds, saved routes, support/reviews with labelled sample data and local-only actions; profile edit, saved passengers, travel planner, wishlist/saved searches, notifications/messages remain unbuilt.
+- **Current demo pages:** overview, bookings, payments/refunds, saved routes, support/reviews, profile/account settings with labelled sample data and local-only actions (password update is live via Better Auth); profile persistence, saved passengers, travel planner, wishlist/saved searches, notifications/messages remain unbuilt.
 - **Planned APIs (owner-scoped):** `/api/v1/user/dashboard-summary`; own bookings; `/api/v1/me/profile`, `/payments`, `/refunds`, `/notifications`, `/messages`, `/wishlist`, `/saved-searches`, `/travel-plans`, `/support/tickets`, `/reviews`.
 - **Reuse data:** `bookings`, `tickets`, `payments`, `refunds`, `userProfiles`, `wishlistItems`, `savedSearches`, `travelPlans`, `notifications`, `conversations/messages`, `supportTickets`, `reviews`; no duplicate booking/payment collections.
 
@@ -70,6 +71,6 @@
 |---|---|
 | `/dashboard` role redirect + shared shell/auth guard | Implemented |
 | `/dashboard/operators/*` | Guard + overview and workflow pages with labelled sample data; local-only mutations; APIs pending |
-| `/dashboard/passengers/*` | Guard + overview (`/`), bookings/ticket pass (`/bookings`), payments/refunds (`/invoices`), saved routes (`/saved`), support/reviews (`/support`) demo pages with labelled sample data; local-only mutations; APIs pending |
+| `/dashboard/passengers/*` | Guard + overview (`/`), bookings/ticket pass (`/bookings`), payments/refunds (`/invoices`), saved routes (`/saved`), support/reviews (`/support`), profile/settings (`/profile`) demo pages with labelled sample data; local-only mutations except live password update; APIs pending |
 | `/dashboard/admin` | Guard + placeholder page only |
 | Role pages/APIs, payments, planner, notifications, support, reviews | Not started |

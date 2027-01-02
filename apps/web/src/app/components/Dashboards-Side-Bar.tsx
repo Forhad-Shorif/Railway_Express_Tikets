@@ -16,6 +16,7 @@ import {
     Settings,
     Ticket,
     TrainFront,
+    UserCircle,
     UsersRound,
     Wallet,
 } from "lucide-react"
@@ -67,6 +68,7 @@ const SECTIONS_BY_ROLE: Record<UserRole, NavSection[]> = {
             items: [
                 { label: "Saved routes", href: "/dashboard/passengers/saved", icon: Bookmark },
                 { label: "Support", href: "/dashboard/passengers/support", icon: LifeBuoy },
+                { label: "Profile", href: "/dashboard/passengers/profile", icon: UserCircle },
             ],
         },
     ],

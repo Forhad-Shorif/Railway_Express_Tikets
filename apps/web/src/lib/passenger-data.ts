@@ -469,3 +469,56 @@ export const PASSENGER_REVIEWS: PassengerReview[] = PASSENGER_BOOKINGS.filter(
   date: booking.date,
   reviewed: Boolean(booking.reviewed),
 }));
+
+export interface PassengerProfileChannelPrefs {
+  email: boolean;
+  sms: boolean;
+  push: boolean;
+}
+
+export interface PassengerProfileReminderPrefs {
+  departure: boolean;
+  delay: boolean;
+  refund: boolean;
+}
+
+export interface PassengerProfile {
+  fullName: string;
+  phone: string;
+  locale: string;
+  avatarUrl: string;
+  emergencyName: string;
+  emergencyPhone: string;
+  emergencyRelation: string;
+  preferredClass: string;
+  channels: PassengerProfileChannelPrefs;
+  reminders: PassengerProfileReminderPrefs;
+}
+
+// Sample profile defaults for the demo profile page; real account name/email/phone
+// come from the live auth session, and edits stay in browser tab state only.
+export const PASSENGER_PROFILE_DEFAULTS: PassengerProfile = {
+  fullName: "Tanvir Ahmed",
+  phone: "01712345678",
+  locale: "en-BD",
+  avatarUrl: "https://cdn.worldrailway.com.bd/avatars/tanvir.jpg",
+  emergencyName: "Nusrat Jahan",
+  emergencyPhone: "01812345678",
+  emergencyRelation: "Spouse",
+  preferredClass: "Snigdha (AC Chair)",
+  channels: { email: true, sms: true, push: false },
+  reminders: { departure: true, delay: true, refund: true },
+};
+
+export const PASSENGER_LOCALE_OPTIONS = [
+  { value: "en-BD", label: "en-BD — English (Bangladesh)" },
+  { value: "bn-BD", label: "bn-BD — বাংলা (বাংলাদেশ)" },
+];
+
+export const PASSENGER_CLASS_OPTIONS = [
+  "No preference",
+  "Snigdha (AC Chair)",
+  "AC_B (AC Berth)",
+  "S_Chair (Shovon Chair)",
+  "F_Berth (First Berth)",
+];
